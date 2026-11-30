@@ -139,6 +139,12 @@ const CustomButton = ({
           borderRadius: coastal.radius.control,
           color: coastal.colors.text,
           backgroundColor: variant === 'primary' || variant === 'save' ? coastal.colors.primary : 'transparent',
+          ...(variant === 'tab' ? {
+            borderRadius: 0,
+            borderBottom: active ? `2px solid ${coastal.colors.focus}` : '2px solid transparent',
+            color: active ? coastal.colors.text : coastal.colors.secondary,
+            backgroundColor: active ? coastal.colors.hover : 'transparent',
+          } : {}),
           boxShadow: 'none',
           transition: 'background-color 160ms ease',
           '&:hover': {

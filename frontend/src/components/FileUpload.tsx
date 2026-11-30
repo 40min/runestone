@@ -5,6 +5,7 @@ import {
   FormControl,
   IconButton,
   MenuItem,
+  type MenuProps,
   Select,
   type SelectChangeEvent,
   Typography,
@@ -18,10 +19,48 @@ import {
   ZoomIn,
 } from "lucide-react";
 import {
+  coastal,
+  coastalBorder,
+  coastalControlBorder,
+  coastalFocus,
+} from "../theme/coastalStone";
+import {
   CustomButton,
   analyzerShellGradients,
   buildAnalyzerShellSx,
 } from "./ui";
+
+const modeSelectSx = {
+  bgcolor: coastal.colors.inputSurface,
+  color: coastal.colors.text,
+  borderRadius: coastal.radius.control,
+  "& .MuiOutlinedInput-notchedOutline": { borderColor: coastal.colors.controlBorder },
+  "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: coastal.colors.secondary },
+  "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: coastal.colors.focus },
+  "&.Mui-focused": coastalFocus,
+  "&.Mui-disabled .MuiOutlinedInput-notchedOutline": { borderColor: coastal.colors.border },
+  "& .MuiSelect-icon": { color: coastal.colors.text },
+  "& .MuiSelect-icon.Mui-disabled": { color: coastal.colors.disabled },
+};
+
+const modeMenuProps: Partial<MenuProps> = {
+  slotProps: {
+    paper: {
+      sx: {
+        border: coastalBorder,
+        borderRadius: coastal.radius.control,
+        boxShadow: "none",
+        "& .MuiMenuItem-root.Mui-selected, & .MuiMenuItem-root.Mui-selected:hover, & .MuiMenuItem-root.Mui-selected.Mui-focusVisible": {
+          backgroundColor: coastal.colors.selected,
+        },
+        "& .MuiMenuItem-root.Mui-focusVisible": {
+          ...coastalFocus,
+          outlineOffset: "-2px",
+        },
+      },
+    },
+  },
+};
 
 interface DimmedContentProps {
   children: React.ReactNode;
@@ -142,7 +181,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
       fullWidth
       sx={{
         "& .MuiBackdrop-root": {
-          bgcolor: "rgba(2, 6, 23, 0.85)",
+          bgcolor: coastal.colors.backdrop,
           backdropFilter: "blur(12px)",
         },
       }}
@@ -168,10 +207,10 @@ const FileUpload: React.FC<FileUploadProps> = ({
             position: "absolute",
             top: 12,
             right: 12,
-            color: "white",
-            bgcolor: "rgba(15, 23, 42, 0.6)",
+            color: coastal.colors.text,
+            bgcolor: coastal.colors.surface,
             "&:hover": {
-              bgcolor: "rgba(15, 23, 42, 0.8)",
+              bgcolor: coastal.colors.hover,
             },
             zIndex: 10,
           }}
@@ -187,7 +226,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
               maxHeight: "90vh",
               objectFit: "contain",
               borderRadius: "0.75rem",
-              border: "1px solid rgba(255, 255, 255, 0.15)",
+              border: coastalBorder,
             }}
           />
         )}
@@ -223,17 +262,17 @@ const FileUpload: React.FC<FileUploadProps> = ({
                 sx={{
                   width: 98,
                   height: 98,
-                  borderRadius: "0.9rem",
-                  border: "1px solid rgba(140, 160, 220, 0.35)",
+                  borderRadius: coastal.radius.control,
+                  border: coastalBorder,
                   overflow: "hidden",
                   flexShrink: 0,
-                  bgcolor: "rgba(18, 24, 64, 0.75)",
+                  bgcolor: coastal.colors.inputSurface,
                   p: 0,
                   transition: "transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease",
                   "&:hover": {
                     transform: "scale(1.04)",
-                    borderColor: "rgba(140, 160, 220, 0.7)",
-                    boxShadow: "0 0 12px rgba(110, 135, 207, 0.3)",
+                    borderColor: coastal.colors.focus,
+                    boxShadow: "none",
                   },
                 }}
               >
@@ -249,23 +288,23 @@ const FileUpload: React.FC<FileUploadProps> = ({
                 sx={{
                   width: 98,
                   height: 98,
-                  borderRadius: "0.9rem",
-                  border: "1px solid rgba(140, 160, 220, 0.35)",
+                  borderRadius: coastal.radius.control,
+                  border: coastalBorder,
                   overflow: "hidden",
                   flexShrink: 0,
-                  bgcolor: "rgba(18, 24, 64, 0.75)",
+                  bgcolor: coastal.colors.inputSurface,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                 }}
               >
-                <CloudUpload size={26} color="#6d87cf" />
+                <CloudUpload size={26} color={coastal.colors.secondary} />
               </Box>
             )}
             <Box sx={{ minWidth: 0 }}>
               <Typography
                 sx={{
-                  color: "#f0f4ff",
+                  color: coastal.colors.text,
                   fontWeight: 800,
                   lineHeight: 1.25,
                   fontSize: "1rem",
@@ -274,7 +313,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
               >
                 {selectedFile?.name ?? "No file selected"}
               </Typography>
-              <Typography sx={{ color: "#8ea0d0", mt: 0.6, fontSize: "0.9rem" }}>
+              <Typography sx={{ color: coastal.colors.secondary, mt: 0.6, fontSize: "0.9rem" }}>
                 {selectedFile ? "Uploaded" : "Upload a textbook page"}
               </Typography>
             </Box>
@@ -286,7 +325,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
               mt: 2.25,
             }}
           >
-            <Typography sx={{ color: "#9fb0de", mb: 0.75, fontSize: "0.85rem" }}>
+            <Typography sx={{ color: coastal.colors.secondary, mb: 0.75, fontSize: "0.85rem" }}>
               Analysis mode
             </Typography>
             <FormControl fullWidth>
@@ -295,17 +334,8 @@ const FileUpload: React.FC<FileUploadProps> = ({
                 onChange={handleModeChange}
                 size="small"
                 disabled={isProcessing}
-                sx={{
-                  bgcolor: "rgba(9, 14, 48, 0.85)",
-                  color: "#eef4ff",
-                  borderRadius: "0.5rem",
-                  "& .MuiOutlinedInput-notchedOutline": {
-                    borderColor: "rgba(111, 133, 192, 0.5)",
-                  },
-                  "& .MuiSvgIcon-root": {
-                    color: "#9fc0ff",
-                  },
-                }}
+                sx={modeSelectSx}
+                MenuProps={modeMenuProps}
               >
                 <MenuItem value="full">Full analysis</MenuItem>
                 <MenuItem value="ocr">OCR only</MenuItem>
@@ -329,12 +359,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
               sx={{
                 flex: 1,
                 minHeight: "3.6rem",
-                color: "#d8e2ff",
-                border: "1px solid rgba(127, 148, 205, 0.6)",
-                borderRadius: "0.85rem",
-                "&:hover": {
-                  backgroundColor: "rgba(65, 84, 142, 0.22)",
-                },
+                border: coastalControlBorder,
               }}
             >
               Replace File
@@ -343,7 +368,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
               onClick={triggerReanalyze}
               disabled={isProcessing || !selectedFile}
               startIcon={<RefreshCw size={16} />}
-              sx={{ flex: 1, minHeight: "3.6rem", borderRadius: "0.85rem" }}
+              sx={{ flex: 1, minHeight: "3.6rem" }}
             >
               Re-analyze
             </CustomButton>
@@ -355,8 +380,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
               sx={{
                 position: "absolute",
                 inset: 0,
-                background:
-                  "linear-gradient(180deg, rgba(9, 14, 48, 0.18), rgba(9, 14, 48, 0.52))",
+                background: coastal.colors.backdrop,
                 backdropFilter: "blur(6px)",
                 pointerEvents: "auto",
               }}
@@ -387,13 +411,13 @@ const FileUpload: React.FC<FileUploadProps> = ({
     >
       <Box
         sx={{
-          border: "1px dashed rgba(111, 133, 192, 0.48)",
-          borderRadius: "1rem",
+          border: `1px dashed ${coastal.colors.controlBorder}`,
+          borderRadius: coastal.radius.control,
           px: 2.5,
           py: 4,
           textAlign: "center",
           transition: "all 0.2s ease",
-          bgcolor: isDragging ? "rgba(31, 56, 122, 0.45)" : "transparent",
+          bgcolor: isDragging ? coastal.colors.hover : "transparent",
         }}
         onDragOver={(e) => {
           e.preventDefault();
@@ -418,10 +442,10 @@ const FileUpload: React.FC<FileUploadProps> = ({
                   position: "absolute",
                   top: 8,
                   right: 8,
-                  color: "white",
-                  bgcolor: "rgba(15, 23, 42, 0.6)",
+                  color: coastal.colors.text,
+                  bgcolor: coastal.colors.surface,
                   "&:hover": {
-                    bgcolor: "rgba(15, 23, 42, 0.8)",
+                    bgcolor: coastal.colors.hover,
                   },
                 }}
               >
@@ -431,7 +455,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
             <Typography
               sx={{
                 mt: 1.5,
-                color: "#ecf2ff",
+                color: coastal.colors.text,
                 fontWeight: 700,
                 wordBreak: "break-word",
               }}
@@ -441,18 +465,18 @@ const FileUpload: React.FC<FileUploadProps> = ({
           </Box>
         ) : (
           <>
-            <CloudUpload size={52} color="#31df85" />
+            <CloudUpload size={52} color={coastal.colors.text} />
             <Typography
               sx={{
                 mt: 2,
-                color: "#ecf2ff",
+                color: coastal.colors.text,
                 fontWeight: 600,
                 fontSize: "1.15rem",
               }}
             >
               Drag and drop an image here
             </Typography>
-            <Typography sx={{ mt: 0.8, color: "#96a6cf" }}>or</Typography>
+            <Typography sx={{ mt: 0.8, color: coastal.colors.secondary }}>or</Typography>
           </>
         )}
 
@@ -464,7 +488,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
             minWidth: 150,
             height: "3rem",
             fontSize: "1rem",
-            borderRadius: "0.85rem",
+            borderRadius: coastal.radius.control,
           }}
         >
           Choose File
@@ -472,7 +496,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
       </Box>
 
       <Box sx={{ mt: 2 }}>
-        <Typography sx={{ color: "#9fb0de", mb: 0.75, fontSize: "0.85rem" }}>
+        <Typography sx={{ color: coastal.colors.secondary, mb: 0.75, fontSize: "0.85rem" }}>
           Analysis mode
         </Typography>
         <FormControl fullWidth>
@@ -481,24 +505,15 @@ const FileUpload: React.FC<FileUploadProps> = ({
             onChange={handleModeChange}
             size="small"
             disabled={isProcessing}
-            sx={{
-              bgcolor: "rgba(9, 14, 48, 0.85)",
-              color: "#eef4ff",
-              borderRadius: "0.5rem",
-              "& .MuiOutlinedInput-notchedOutline": {
-                borderColor: "rgba(111, 133, 192, 0.5)",
-              },
-              "& .MuiSvgIcon-root": {
-                color: "#9fc0ff",
-              },
-            }}
+            sx={modeSelectSx}
+            MenuProps={modeMenuProps}
           >
             <MenuItem value="full">Full analysis</MenuItem>
             <MenuItem value="ocr">OCR only</MenuItem>
           </Select>
         </FormControl>
 
-        <Typography sx={{ mt: 1, color: "#95a7d5", fontSize: "0.92rem" }}>
+        <Typography sx={{ mt: 1, color: coastal.colors.secondary, fontSize: "0.92rem" }}>
           {modeDescription}
         </Typography>
       </Box>
@@ -513,7 +528,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
           height: "3.1rem",
           fontSize: "1.05rem",
           fontWeight: 700,
-          borderRadius: "0.85rem",
+          borderRadius: coastal.radius.control,
         }}
       >
         Analyze Page
@@ -526,7 +541,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
           alignItems: "center",
           justifyContent: "center",
           gap: 0.75,
-          color: "#8ea0d1",
+          color: coastal.colors.secondary,
           textAlign: "center",
           fontSize: "0.9rem",
           px: 1,

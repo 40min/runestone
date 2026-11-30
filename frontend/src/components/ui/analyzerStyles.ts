@@ -1,4 +1,5 @@
 import type { SxProps, Theme } from "@mui/material";
+import { coastal, coastalBorder } from "../../theme/coastalStone";
 
 export const analyzerShellBorder = "1px solid rgba(99, 114, 173, 0.35)";
 export const analyzerShellShadow = "inset 0 1px 0 rgba(255,255,255,0.04)";
@@ -31,9 +32,9 @@ export const buildAnalyzerShellSx = (
   background: string,
   sx: SxProps<Theme> = {}
 ): SxProps<Theme> => ({
-  borderRadius: analyzerShellRadius,
-  border: analyzerShellBorder,
-  background,
-  boxShadow: analyzerShellShadow,
+  borderRadius: (theme: Theme) => theme.coastalStone ? coastal.radius.panel : analyzerShellRadius,
+  border: (theme: Theme) => theme.coastalStone ? coastalBorder : analyzerShellBorder,
+  background: (theme: Theme) => theme.coastalStone ? coastal.colors.surface : background,
+  boxShadow: (theme: Theme) => theme.coastalStone ? "none" : analyzerShellShadow,
   ...sx,
 });

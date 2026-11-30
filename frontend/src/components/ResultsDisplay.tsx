@@ -9,6 +9,7 @@ import {
 } from "@mui/material";
 import type { AlertColor } from "@mui/material";
 import { ArrowRight, Copy, Save, Sparkles } from "lucide-react";
+import { coastal, coastalBorder, coastalFocus } from "../theme/coastalStone";
 import { generateId } from "../utils/id";
 import {
   CustomButton,
@@ -335,20 +336,21 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
               width: 76,
               height: 76,
               borderRadius: "999px",
-              border: "1px solid rgba(129, 149, 218, 0.38)",
+              border: coastalBorder,
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              background: "rgba(14, 21, 64, 0.7)",
-              boxShadow: "0 0 0 10px rgba(50, 69, 145, 0.12)",
+              background: coastal.colors.inputSurface,
+              boxShadow: "none",
             }}
           >
-            <CircularProgress size={32} sx={{ color: "var(--primary-color)" }} />
+            <CircularProgress size={32} sx={{ color: coastal.colors.success }} />
           </Box>
           <Typography
             sx={{
-              color: "#f4f7ff",
-              fontWeight: 800,
+              color: coastal.colors.text,
+              fontFamily: coastal.fonts.heading,
+              fontWeight: 700,
               fontSize: { xs: "1.6rem", md: "2rem" },
               lineHeight: 1.15,
               mb: 1.25,
@@ -358,7 +360,7 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
           </Typography>
           <Typography
             sx={{
-              color: "#bcc8e7",
+              color: coastal.colors.secondary,
               fontSize: { xs: "1rem", md: "1.1rem" },
               lineHeight: 1.75,
             }}
@@ -390,7 +392,7 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
           onTabChange={setActiveTab}
           containerSx={{
             px: { xs: 1.5, md: 2.5 },
-            borderColor: "rgba(106, 120, 178, 0.4)",
+            borderColor: coastal.colors.border,
           }}
           tabsSx={{ gap: { xs: 0.75, md: 3.5 } }}
           buttonSx={{
@@ -411,24 +413,24 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
               mb: 2.5,
               px: 1.5,
               py: 1.25,
-              borderRadius: "0.9rem",
-              border: "1px solid rgba(93, 210, 137, 0.22)",
-              background: "rgba(25, 38, 88, 0.56)",
-              boxShadow: "inset 0 1px 0 rgba(255,255,255,0.03)",
+              borderRadius: coastal.radius.panel,
+              border: coastalBorder,
+              background: coastal.colors.infoSurface,
+              boxShadow: "none",
             }}
           >
             <CircularProgress
               size={20}
-              sx={{ color: "var(--primary-color)", flexShrink: 0, mt: { xs: 0.2, sm: 0 } }}
+              sx={{ color: coastal.colors.success, flexShrink: 0, mt: { xs: 0.2, sm: 0 } }}
             />
             <Box>
               <Typography
-                sx={{ color: "#edf4ff", fontWeight: 700, lineHeight: 1.25 }}
+                sx={{ color: coastal.colors.text, fontWeight: 700, lineHeight: 1.25 }}
               >
                 {processingHeadline}
               </Typography>
               <Typography
-                sx={{ color: "#9fb0d9", fontSize: "0.94rem", mt: 0.35 }}
+                sx={{ color: coastal.colors.secondary, fontSize: "0.94rem", mt: 0.35 }}
               >
                 OCR is ready. We are turning it into the final analysis now.
               </Typography>
@@ -451,7 +453,8 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
               <Box>
                 <Typography
                   sx={{
-                    color: "#f0f4ff",
+                    color: coastal.colors.text,
+                    fontFamily: coastal.fonts.heading,
                     fontWeight: 700,
                     fontSize: { xs: "1.15rem", md: "1.25rem" },
                   }}
@@ -459,7 +462,7 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
                   Recognized text
                 </Typography>
                 <Typography
-                  sx={{ color: "#92a5d6", fontSize: "0.92rem", mt: 0.5 }}
+                  sx={{ color: coastal.colors.secondary, fontSize: "0.92rem", mt: 0.5 }}
                 >
                   Review the OCR output or continue into grammar and vocabulary
                   analysis.
@@ -482,7 +485,7 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
                     endIcon={<ArrowRight size={16} />}
                     sx={{
                       minHeight: "3rem",
-                      borderRadius: "0.85rem",
+                      borderRadius: coastal.radius.control,
                       px: 2.25,
                       fontWeight: 700,
                     }}
@@ -493,11 +496,11 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
                 <IconButton
                   onClick={handleCopyOCRText}
                   sx={{
-                    color: "var(--primary-color)",
-                    border: "1px solid rgba(93, 210, 137, 0.32)",
-                    borderRadius: "0.8rem",
+                    color: coastal.colors.success,
+                    border: `1px solid ${coastal.colors.controlBorder}`,
+                    borderRadius: coastal.radius.control,
                     "&:hover": {
-                      backgroundColor: "rgba(61, 221, 136, 0.08)",
+                      backgroundColor: coastal.colors.hover,
                     },
                   }}
                   title={copyButtonText}
@@ -508,7 +511,22 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
             </Box>
             <SurfaceCard sx={{ minHeight: 240 }}>
               <Box
-                sx={{ color: "white" }}
+                sx={{
+                  color: coastal.colors.text,
+                  "& li": { color: coastal.colors.text },
+                  "& ol > li::marker, & ul > li::marker, & strong": {
+                    color: coastal.colors.success,
+                  },
+                  "& h1, & h2, & h3, & h4, & h5, & h6": {
+                    color: coastal.colors.text,
+                    fontFamily: coastal.fonts.heading,
+                  },
+                  "& th, & td": { borderColor: coastal.colors.border },
+                  "& th": { backgroundColor: coastal.colors.tableHeader, color: coastal.colors.text },
+                  "& code": { backgroundColor: coastal.colors.hover },
+                  "& a": { color: coastal.colors.success, textDecoration: "underline" },
+                  "& a:focus-visible": coastalFocus,
+                }}
                 className="markdown-content"
                 dangerouslySetInnerHTML={{
                   // parseMarkdown is the single DOMPurify sanitization boundary.
@@ -524,14 +542,15 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
             <Box sx={{ mb: 2.5 }}>
               <Typography
                 sx={{
-                  color: "#f0f4ff",
+                  color: coastal.colors.text,
+                  fontFamily: coastal.fonts.heading,
                   fontWeight: 800,
                   fontSize: { xs: "1.35rem", md: "1.6rem" },
                 }}
               >
                 Grammar focus
               </Typography>
-              <Typography sx={{ color: "#94a7d7", mt: 0.5 }}>
+              <Typography sx={{ color: coastal.colors.secondary, mt: 0.5 }}>
                 Key concept, explanation, and support notes from the analyzed
                 page.
               </Typography>
@@ -541,14 +560,14 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
               <SurfaceCard>
                 <Typography
                   sx={{
-                    color: "var(--primary-color)",
+                    color: coastal.colors.success,
                     fontWeight: "bold",
                     mb: 1,
                   }}
                 >
                   Topic:
                 </Typography>
-                <Typography sx={{ color: "white" }}>
+                <Typography sx={{ color: coastal.colors.text }}>
                   {analysisResult.grammar_focus.topic}
                 </Typography>
               </SurfaceCard>
@@ -556,14 +575,14 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
               <SurfaceCard>
                 <Typography
                   sx={{
-                    color: "var(--primary-color)",
+                    color: coastal.colors.success,
                     fontWeight: "bold",
                     mb: 1,
                   }}
                 >
                   Explanation:
                 </Typography>
-                <Typography sx={{ color: "white" }}>
+                <Typography sx={{ color: coastal.colors.text }}>
                   {analysisResult.grammar_focus.explanation}
                 </Typography>
               </SurfaceCard>
@@ -572,14 +591,14 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
                 <SurfaceCard>
                   <Typography
                     sx={{
-                      color: "var(--primary-color)",
+                      color: coastal.colors.success,
                       fontWeight: "bold",
                       mb: 1,
                     }}
                   >
                     Rules:
                   </Typography>
-                  <Typography sx={{ color: "white", whiteSpace: "pre-wrap" }}>
+                  <Typography sx={{ color: coastal.colors.text, whiteSpace: "pre-wrap" }}>
                     {analysisResult.grammar_focus.rules}
                   </Typography>
                 </SurfaceCard>
@@ -588,14 +607,14 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
               <SurfaceCard>
                 <Typography
                   sx={{
-                    color: "var(--primary-color)",
+                    color: coastal.colors.success,
                     fontWeight: "bold",
                     mb: 1,
                   }}
                 >
                   Has Explicit Rules:
                 </Typography>
-                <Typography sx={{ color: "white" }}>
+                <Typography sx={{ color: coastal.colors.text }}>
                   {analysisResult.grammar_focus.has_explicit_rules
                     ? "Yes"
                     : "No"}
@@ -620,14 +639,15 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
               <Box>
                 <Typography
                   sx={{
-                    color: "#f0f4ff",
+                    color: coastal.colors.text,
+                    fontFamily: coastal.fonts.heading,
                     fontWeight: 800,
                     fontSize: { xs: "1.4rem", md: "1.75rem" },
                   }}
                 >
                   Vocabulary
                 </Typography>
-                <Typography sx={{ color: "#94a7d7", mt: 0.5 }}>
+                <Typography sx={{ color: coastal.colors.secondary, mt: 0.5 }}>
                   Select words to copy or save, then refine the list with the
                   filters on the right.
                 </Typography>
@@ -658,7 +678,7 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
                       sx={{
                         minWidth: { xs: "100%", sm: 0 },
                         minHeight: "3rem",
-                        borderRadius: "0.85rem",
+                        borderRadius: coastal.radius.control,
                         px: 2.4,
                         fontWeight: 700,
                       }}
@@ -672,7 +692,7 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
                       sx={{
                         minWidth: { xs: "100%", sm: 0 },
                         minHeight: "3rem",
-                        borderRadius: "0.85rem",
+                        borderRadius: coastal.radius.control,
                         px: 2.4,
                         fontWeight: 700,
                       }}
@@ -690,7 +710,7 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
                       gap: 1.5,
                       borderLeft: {
                         xs: "none",
-                        lg: "1px solid rgba(106, 120, 178, 0.28)",
+                        lg: coastalBorder,
                       },
                       pl: { xs: 0, lg: 2 },
                     }}
@@ -701,7 +721,7 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
                         checked={enrichVocabulary}
                         onChange={(checked) => setEnrichVocabulary(checked)}
                       />
-                      <Typography sx={{ color: "white", lineHeight: 1.4 }}>
+                      <Typography sx={{ color: coastal.colors.text, lineHeight: 1.4 }}>
                         Enrich with grammar info
                       </Typography>
                     </Box>
@@ -711,7 +731,7 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
                         checked={hideKnown}
                         onChange={(checked) => setHideKnown(checked)}
                       />
-                      <Typography sx={{ color: "white", lineHeight: 1.4 }}>
+                      <Typography sx={{ color: coastal.colors.text, lineHeight: 1.4 }}>
                         Hide known words
                       </Typography>
                     </Box>
@@ -743,7 +763,13 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
         <Alert
           onClose={() => setSnackbar({ ...snackbar, open: false })}
           severity={snackbar.severity}
-          sx={{ width: "100%" }}
+          sx={{
+            width: "100%",
+            color: coastal.colors[snackbar.severity],
+            backgroundColor: coastal.colors[`${snackbar.severity}Surface`],
+            border: coastalBorder,
+            "& .MuiAlert-icon": { color: "inherit" },
+          }}
         >
           {snackbar.message}
         </Alert>

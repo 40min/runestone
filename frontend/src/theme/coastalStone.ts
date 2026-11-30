@@ -5,7 +5,7 @@ declare module '@mui/material/styles' {
   interface ThemeOptions { coastalStone?: boolean }
 }
 
-/** Phase 1 tokens: only Header and the Vocabulary subtree opt into this theme. */
+/** Coastal Stone tokens for the Header, Vocabulary and Analyzer subtrees. */
 export const coastal = {
   colors: {
     background: '#ECF1EE',
