@@ -5,7 +5,7 @@ declare module '@mui/material/styles' {
   interface ThemeOptions { coastalStone?: boolean }
 }
 
-/** Coastal Stone tokens for the Header, Vocabulary and Analyzer subtrees. */
+/** Coastal Stone tokens for the Header, Vocabulary, Analyzer and Recall subtrees. */
 export const coastal = {
   colors: {
     background: '#ECF1EE',
@@ -22,6 +22,9 @@ export const coastal = {
     primary: '#E8DDCC',
     primaryHover: '#DFD1BC',
     primaryPressed: '#DACBB4',
+    oliveAction: '#CBD1AF',
+    oliveActionHover: '#BEC69F',
+    oliveActionPressed: '#B2BC90',
     secondaryAction: '#DAE4DE',
     secondaryActionHover: '#CEDDD4',
     secondaryActionPressed: '#C2D2C8',

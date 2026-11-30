@@ -11,6 +11,7 @@ import {
 import { Save } from "@mui/icons-material";
 import type { RecallPendingAction, RecallState } from "../../types/recall";
 import { CustomButton } from "../ui";
+import { coastal, coastalBorder, coastalFieldStyles } from "../../theme/coastalStone";
 
 interface RecallDeliveryScheduleProps {
   recall: RecallState;
@@ -36,46 +37,28 @@ const normalizeHour = (hour: number, fallback: number): number =>
   Number.isInteger(hour) && hour >= 0 && hour <= 23 ? hour : fallback;
 
 const selectSx = {
-  color: "#f3f6ff",
-  backgroundColor: "rgba(9, 15, 51, 0.55)",
-  borderRadius: "0.75rem",
-  "& .MuiOutlinedInput-notchedOutline": {
-    borderColor: "rgba(99, 114, 173, 0.45)",
-  },
-  "&:hover .MuiOutlinedInput-notchedOutline": {
-    borderColor: "rgba(99, 114, 173, 0.8)",
-  },
-  "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
-    borderColor: "#38e07b",
-  },
-  "& .MuiSvgIcon-root": { color: "#a8b6d8" },
+  "& .MuiSvgIcon-root": { color: coastal.colors.secondary },
   "&.Mui-disabled": {
-    color: "#c2cee6",
-    opacity: 1,
-    backgroundColor: "rgba(25, 37, 72, 0.82)",
+    backgroundColor: coastal.colors.disabledSurface,
     "& .MuiOutlinedInput-notchedOutline": {
-      borderColor: "rgba(126, 145, 194, 0.55)",
+      borderColor: coastal.colors.border,
     },
-    "& .MuiSvgIcon-root": { color: "#9eafd3" },
+    "& .MuiSvgIcon-root": { color: coastal.colors.disabled },
   },
 };
 
 const fieldSx = {
+  ...coastalFieldStyles,
   "& .MuiInputLabel-root.Mui-disabled": {
-    color: "#9eafd3",
-    opacity: 1,
+    color: coastal.colors.disabled,
   },
 };
 
-const disabledButtonSx = {
-  "&.Mui-disabled": {
-    opacity: 1,
-    color: "#b9c6e2",
-    backgroundColor: "rgba(29, 42, 77, 0.82)",
-    border: "1px solid rgba(126, 145, 194, 0.48)",
-    boxShadow: "none",
-  },
-  "&.Mui-disabled .MuiSvgIcon-root": { color: "#9eafd3" },
+const scheduleButtonSx = {
+  ...coastal.type.action,
+  minHeight: coastal.layout.actionHeight,
+  borderRadius: coastal.layout.actionRadius,
+  border: coastalBorder,
 };
 
 const RecallDeliverySchedule = ({
@@ -146,22 +129,22 @@ const RecallDeliverySchedule = ({
       component="section"
       aria-labelledby="recall-delivery-schedule-title"
       sx={{
-        mt: { xs: 2.5, lg: 3 },
+        mt: 2.5,
+        "@media (min-width: 1200px)": { mt: 3 },
         p: { xs: 2.25, sm: 3 },
-        border: "1px solid rgba(126,145,194,0.28)",
-        borderRadius: "1rem",
-        background:
-          "radial-gradient(circle at 12% 5%, rgba(27, 42, 101, 0.38), rgba(6, 11, 40, 0.88))",
+        border: coastalBorder,
+        borderRadius: coastal.radius.panel,
+        backgroundColor: coastal.colors.surface,
       }}
     >
       <Typography
         id="recall-delivery-schedule-title"
         component="h3"
-        sx={{ color: "#f8fafc", fontSize: "1.3rem", fontWeight: 700 }}
+        sx={{ color: coastal.colors.text, fontFamily: coastal.fonts.heading, fontSize: "1.3rem", fontWeight: 700 }}
       >
         Delivery schedule
       </Typography>
-      <Typography sx={{ color: "#aebbd8", lineHeight: 1.65, mt: 0.75 }}>
+      <Typography sx={{ color: coastal.colors.secondary, lineHeight: 1.65, mt: 0.75 }}>
         Delivery runs on the global cadence. The start hour is inclusive and
         the end hour is exclusive; windows can run overnight.
       </Typography>
@@ -220,14 +203,14 @@ const RecallDeliverySchedule = ({
           <Typography
             id="recall-schedule-error"
             role="alert"
-            sx={{ color: "#ff9a9f", mt: 1, fontSize: "0.9rem" }}
+            sx={{ color: coastal.colors.error, mt: 1, ...coastal.type.helper }}
           >
             Start and end times must be different.
           </Typography>
         )}
       </Box>
 
-      <Typography sx={{ color: "#bdc9e4", mt: 2, fontSize: "0.94rem" }}>
+      <Typography sx={{ color: coastal.colors.secondary, mt: 2, ...coastal.type.label }}>
         Effective timezone: <strong>{recall.timezone || "UTC"}</strong>. Change it in
         Profile.
       </Typography>
@@ -244,7 +227,7 @@ const RecallDeliverySchedule = ({
           disabled={isDisabled || !isDirty || equalHours}
           onClick={handleSave}
           aria-label="Save times"
-          sx={disabledButtonSx}
+          sx={scheduleButtonSx}
         >
           Save times
         </CustomButton>
@@ -256,22 +239,19 @@ const RecallDeliverySchedule = ({
           aria-label={
             recall.delivery_enabled ? "Stop delivery" : "Start delivery"
           }
-          sx={{
-            border: "1px solid rgba(156,173,216,0.34)",
-            ...disabledButtonSx,
-          }}
+          sx={scheduleButtonSx}
         >
           {recall.delivery_enabled ? "Stop delivery" : "Start delivery"}
         </CustomButton>
       </Stack>
 
       {settingsSuccess && (
-        <Box role="status" aria-live="polite" sx={{ color: "#65eaa0", mt: 2 }}>
+        <Box role="status" aria-live="polite" sx={{ color: coastal.colors.success, mt: 2 }}>
           {settingsSuccess}
         </Box>
       )}
       {settingsError && (
-        <Box role="alert" aria-live="assertive" sx={{ color: "#ff9a9f", mt: 2 }}>
+        <Box role="alert" aria-live="assertive" sx={{ color: coastal.colors.error, mt: 2 }}>
           {settingsError}
         </Box>
       )}

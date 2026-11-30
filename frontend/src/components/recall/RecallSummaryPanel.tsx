@@ -11,7 +11,8 @@ import {
   Refresh,
   ShieldOutlined,
 } from "@mui/icons-material";
-import { CustomButton, buildAnalyzerShellSx } from "../ui";
+import { CustomButton } from "../ui";
+import { coastal, coastalBorder } from "../../theme/coastalStone";
 
 const REFRESH_TOOLTIP =
   "Refresh selection: lowers the priority of all current words and replaces the selection.";
@@ -42,23 +43,23 @@ const RecallSummaryPanel = ({
       component="aside"
       aria-label="Recall session summary"
       sx={{
-        ...buildAnalyzerShellSx(
-          "radial-gradient(circle at 20% 8%, rgba(32, 48, 112, 0.54), rgba(7, 12, 42, 0.98))"
-        ),
+        backgroundColor: coastal.colors.surface,
+        border: coastalBorder,
+        borderRadius: coastal.radius.panel,
         p: { xs: 3, md: 4 },
-        minHeight: { lg: 520 },
         display: "flex",
         flexDirection: "column",
-        position: { lg: "sticky" },
-        top: { lg: 96 },
+        "@media (min-width: 1200px)": {
+          minHeight: 520,
+          position: "sticky",
+          top: 96,
+        },
       }}
     >
       <Typography
         sx={{
-          color: "#9cadd4",
-          fontSize: "0.78rem",
-          fontWeight: 600,
-          letterSpacing: "0.08em",
+          color: coastal.colors.secondary,
+          ...coastal.type.eyebrow,
           textTransform: "uppercase",
         }}
       >
@@ -73,7 +74,8 @@ const RecallSummaryPanel = ({
       >
         <Typography
           sx={{
-            color: "#f8fafc",
+            color: coastal.colors.text,
+            fontFamily: coastal.fonts.heading,
             fontSize: { xs: "4rem", md: "4.5rem" },
             fontWeight: 700,
             letterSpacing: "-0.06em",
@@ -84,7 +86,8 @@ const RecallSummaryPanel = ({
         </Typography>
         <Typography
           sx={{
-            color: "#f8fafc",
+            color: coastal.colors.text,
+            fontFamily: coastal.fonts.heading,
             fontSize: { xs: "1.6rem", md: "1.8rem" },
             fontWeight: 700,
           }}
@@ -102,11 +105,10 @@ const RecallSummaryPanel = ({
           mt: 3,
           height: 42,
           px: 1,
-          color: deliveryEnabled ? "#51e58e" : "#b7c2dd",
-          borderColor: deliveryEnabled
-            ? "rgba(81,229,142,0.86)"
-            : "rgba(155,171,211,0.38)",
-          fontSize: "0.95rem",
+          color: deliveryEnabled ? coastal.colors.success : coastal.colors.secondary,
+          backgroundColor: deliveryEnabled ? coastal.colors.successSurface : coastal.colors.navigation,
+          border: coastalBorder,
+          ...coastal.type.status,
           "& .MuiChip-icon": {
             color: "inherit",
           },
@@ -115,8 +117,8 @@ const RecallSummaryPanel = ({
 
       <Typography
         sx={{
-          color: "#bdc9e4",
-          fontSize: "0.98rem",
+          color: coastal.colors.secondary,
+          ...coastal.type.translation,
           lineHeight: 1.65,
           mt: 3.5,
         }}
@@ -145,12 +147,14 @@ const RecallSummaryPanel = ({
             sx={{
               mt: 4.5,
               minHeight: 54,
-              fontSize: "1rem",
-              boxShadow: "0 12px 28px rgba(56,224,123,0.16)",
+              ...coastal.type.action,
+              borderRadius: coastal.layout.actionRadius,
+              border: coastalBorder,
+              backgroundColor: coastal.colors.oliveAction,
               "&:hover": {
-                transform: "translateY(-1px)",
-                boxShadow: "0 16px 32px rgba(56,224,123,0.24)",
+                backgroundColor: coastal.colors.oliveActionHover,
               },
+              "&:active": { backgroundColor: coastal.colors.oliveActionPressed },
             }}
           >
             Refresh selection
@@ -162,15 +166,15 @@ const RecallSummaryPanel = ({
         sx={{
           mt: "auto",
           pt: 3.5,
-          borderTop: "1px solid rgba(126,145,194,0.24)",
+          borderTop: coastalBorder,
           display: "flex",
           alignItems: "center",
           gap: 1.25,
-          color: "#9cadd4",
+          color: coastal.colors.secondary,
         }}
       >
         <ShieldOutlined fontSize="small" />
-        <Typography sx={{ fontSize: "0.86rem" }}>
+        <Typography sx={coastal.type.meta}>
           Changes sync with Telegram.
         </Typography>
       </Box>

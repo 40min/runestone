@@ -16,7 +16,17 @@ import type {
   RecallPendingAction,
   RecallWord,
 } from "../../types/recall";
-import { buildAnalyzerShellSx } from "../ui";
+import { coastal, coastalBorder } from "../../theme/coastalStone";
+
+const queueActionSx = {
+  color: coastal.colors.secondary,
+  border: "1px solid transparent",
+  "&:hover": {
+    color: coastal.colors.text,
+    borderColor: coastal.colors.border,
+    backgroundColor: coastal.colors.hover,
+  },
+};
 
 const EDIT_TOOLTIP =
   "Edit vocabulary item: open the full editor for this word.";
@@ -42,14 +52,14 @@ const QueueEmptyState = ({ configured }: { configured: boolean }) => (
     spacing={1.5}
     sx={{ minHeight: 360, px: 3, py: 7, textAlign: "center" }}
   >
-    <InfoOutlined sx={{ color: "#8799c4", fontSize: 38 }} />
+    <InfoOutlined sx={{ color: coastal.colors.secondary, fontSize: 38 }} />
     <Typography
       component="h3"
-      sx={{ color: "#f8fafc", fontSize: "1.35rem", fontWeight: 700 }}
+      sx={{ color: coastal.colors.text, fontFamily: coastal.fonts.heading, fontSize: "1.35rem", fontWeight: 700 }}
     >
       {configured ? "No words selected" : "Recall is not configured"}
     </Typography>
-    <Typography sx={{ color: "#aebbd8", maxWidth: 560, lineHeight: 1.7 }}>
+    <Typography sx={{ color: coastal.colors.secondary, maxWidth: 560, lineHeight: 1.7 }}>
       {configured ? (
         "There are currently no eligible vocabulary words for recall."
       ) : (
@@ -57,7 +67,7 @@ const QueueEmptyState = ({ configured }: { configured: boolean }) => (
           Link your Telegram username in Profile, then send{" "}
           <Box
             component="span"
-            sx={{ color: "#f8fafc", fontFamily: "monospace" }}
+            sx={{ color: coastal.colors.text, fontFamily: "monospace" }}
           >
             /start
           </Box>{" "}
@@ -81,9 +91,9 @@ const RecallQueuePanel = ({
     component="section"
     aria-labelledby="recall-queue-title"
     sx={{
-      ...buildAnalyzerShellSx(
-        "radial-gradient(circle at 12% 5%, rgba(27, 42, 101, 0.46), rgba(6, 11, 40, 0.98))"
-      ),
+      backgroundColor: coastal.colors.surface,
+      border: coastalBorder,
+      borderRadius: coastal.radius.panel,
       overflow: "hidden",
       minWidth: 0,
     }}
@@ -92,7 +102,7 @@ const RecallQueuePanel = ({
       sx={{
         px: { xs: 2.25, sm: 3 },
         py: 2.5,
-        borderBottom: "1px solid rgba(126,145,194,0.25)",
+        borderBottom: coastalBorder,
         display: "flex",
         alignItems: "baseline",
         gap: 1.5,
@@ -102,11 +112,11 @@ const RecallQueuePanel = ({
       <Typography
         id="recall-queue-title"
         component="h3"
-        sx={{ color: "#f8fafc", fontSize: "1.3rem", fontWeight: 700 }}
+        sx={{ color: coastal.colors.text, fontFamily: coastal.fonts.heading, fontSize: "1.3rem", fontWeight: 700 }}
       >
         Selected words
       </Typography>
-      <Typography sx={{ color: "#9cadd4", fontSize: "0.92rem" }}>
+      <Typography sx={{ color: coastal.colors.secondary, ...coastal.type.meta }}>
         {words.length} in queue
       </Typography>
     </Box>
@@ -139,19 +149,19 @@ const RecallQueuePanel = ({
                 py: { xs: 2.25, sm: 2.75 },
                 borderBottom:
                   index < words.length - 1
-                    ? "1px solid rgba(126,145,194,0.24)"
+                    ? coastalBorder
                     : "none",
                 transition: "background-color 160ms ease",
                 "&:hover": {
-                  backgroundColor: "rgba(88,109,174,0.07)",
+                  backgroundColor: coastal.colors.hover,
                 },
               }}
             >
               <Typography
                 aria-hidden="true"
                 sx={{
-                  color: "#7181a9",
-                  fontSize: "0.84rem",
+                  color: coastal.colors.secondary,
+                  ...coastal.type.meta,
                   fontWeight: 700,
                 }}
               >
@@ -166,9 +176,9 @@ const RecallQueuePanel = ({
                 >
                   <Typography
                     sx={{
-                      color: "#f8fafc",
-                      fontSize: "1.06rem",
-                      fontWeight: 700,
+                      color: coastal.colors.text,
+                      fontFamily: coastal.fonts.heading,
+                      ...coastal.type.word,
                       overflowWrap: "anywhere",
                     }}
                   >
@@ -177,8 +187,8 @@ const RecallQueuePanel = ({
                   {word.translation && (
                     <Typography
                       sx={{
-                        color: "#b8c4df",
-                        fontSize: "0.92rem",
+                        color: coastal.colors.secondary,
+                        ...coastal.type.translation,
                         overflowWrap: "anywhere",
                       }}
                     >
@@ -189,8 +199,8 @@ const RecallQueuePanel = ({
                 {word.example_phrase && (
                   <Typography
                     sx={{
-                      color: "#8999bd",
-                      fontSize: "0.88rem",
+                      color: coastal.colors.secondary,
+                      ...coastal.type.example,
                       fontStyle: "italic",
                       lineHeight: 1.55,
                       mt: 0.6,
@@ -209,15 +219,7 @@ const RecallQueuePanel = ({
                       aria-label={`Edit ${word.word_phrase}`}
                       disabled={isMutating}
                       onClick={() => onEdit(word)}
-                      sx={{
-                        color: "#9dadd4",
-                        border: "1px solid transparent",
-                        "&:hover": {
-                          color: "#dbe5ff",
-                          borderColor: "rgba(156,173,216,0.34)",
-                          backgroundColor: "rgba(101,124,190,0.12)",
-                        },
-                      }}
+                      sx={queueActionSx}
                     >
                       <EditOutlined fontSize="small" />
                     </IconButton>
@@ -229,15 +231,7 @@ const RecallQueuePanel = ({
                       aria-label={`Postpone ${word.word_phrase}`}
                       disabled={isMutating}
                       onClick={() => onPostpone(word.id, word.word_phrase)}
-                      sx={{
-                        color: "#9dadd4",
-                        border: "1px solid transparent",
-                        "&:hover": {
-                          color: "#dbe5ff",
-                          borderColor: "rgba(156,173,216,0.34)",
-                          backgroundColor: "rgba(101,124,190,0.12)",
-                        },
-                      }}
+                      sx={queueActionSx}
                     >
                       {postponing ? (
                         <CircularProgress size={20} color="inherit" />
@@ -254,12 +248,12 @@ const RecallQueuePanel = ({
                       disabled={isMutating}
                       onClick={() => onRemove(word.id, word.word_phrase)}
                       sx={{
-                        color: "#ff656d",
+                        color: coastal.colors.error,
                         border: "1px solid transparent",
                         "&:hover": {
-                          color: "#ff848a",
-                          borderColor: "rgba(255,101,109,0.34)",
-                          backgroundColor: "rgba(255,83,93,0.09)",
+                          color: coastal.colors.error,
+                          borderColor: coastal.colors.error,
+                          backgroundColor: coastal.colors.errorSurface,
                         },
                       }}
                     >
