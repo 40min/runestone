@@ -1,6 +1,7 @@
 import React from 'react';
-import { Button, CircularProgress } from '@mui/material';
+import { Button, CircularProgress, useTheme } from '@mui/material';
 import type { SxProps, Theme } from '@mui/material';
+import CustomButton from '../ui/CustomButton';
 
 interface AuthButtonProps {
   loading?: boolean;
@@ -23,6 +24,28 @@ const AuthButton: React.FC<AuthButtonProps> = ({
   fullWidth = true,
   sx: customSx = {},
 }) => {
+  const isCoastal = useTheme().coastalStone;
+
+  if (isCoastal) {
+    return (
+      <CustomButton
+        type={type}
+        onClick={onClick}
+        disabled={loading}
+        fullWidth={fullWidth}
+        variant={variant}
+        sx={[{ minHeight: 52, fontSize: 16, fontWeight: 600 }, ...(Array.isArray(customSx) ? customSx : [customSx])]}
+      >
+        {loading ? (
+          <>
+            <CircularProgress size={18} sx={{ mr: 1, color: "inherit" }} />
+            {loadingText || 'Loading...'}
+          </>
+        ) : children}
+      </CustomButton>
+    );
+  }
+
   const primarySx = {
     backgroundColor: '#38e07b',
     color: '#0a1a10',

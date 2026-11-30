@@ -8,7 +8,7 @@ interface CustomButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement
   variant?: 'primary' | 'secondary' | 'tab' | 'save';
   size?: 'small' | 'medium' | 'large';
   children: React.ReactNode;
-  onClick?: () => void;
+  onClick?: React.MouseEventHandler<HTMLButtonElement>;
   disabled?: boolean;
   startIcon?: React.ReactNode;
   endIcon?: React.ReactNode;
@@ -132,9 +132,9 @@ const CustomButton = ({
       startIcon={startIcon}
       endIcon={endIcon}
       fullWidth={fullWidth}
-      sx={{
-        ...getVariantStyles(),
-        ...(theme.coastalStone ? {
+      sx={[
+        getVariantStyles(),
+        theme.coastalStone ? {
           fontFamily: coastal.fonts.ui,
           borderRadius: coastal.radius.control,
           color: coastal.colors.text,
@@ -154,9 +154,9 @@ const CustomButton = ({
           },
           '&:active': { backgroundColor: variant === 'primary' || variant === 'save' ? coastal.colors.primaryPressed : coastal.colors.secondaryActionPressed, transform: 'none' },
           '&.Mui-disabled': { color: coastal.colors.disabled, backgroundColor: coastal.colors.disabledSurface },
-        } : {}),
-        ...(sx || {}),
-      } as SxProps<Theme>}
+        } : {},
+        ...(Array.isArray(sx) ? sx : sx ? [sx] : []),
+      ]}
       {...props}
     >
       {children}

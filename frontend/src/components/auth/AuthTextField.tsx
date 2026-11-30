@@ -1,7 +1,8 @@
 import React, { useState } from "react";
-import { TextField, InputAdornment, IconButton } from "@mui/material";
+import { TextField, InputAdornment, IconButton, useTheme } from "@mui/material";
 import type { SxProps, Theme } from "@mui/material";
 import { Eye, EyeOff } from "lucide-react";
+import { coastal, coastalFieldStyles } from "../../theme/coastalStone";
 
 interface AuthTextFieldProps {
   label: string;
@@ -37,6 +38,7 @@ const AuthTextField: React.FC<AuthTextFieldProps> = ({
   placeholder,
   sx = {},
 }) => {
+  const isCoastal = useTheme().coastalStone;
   const isPassword = type === "password";
   const [showPassword, setShowPassword] = useState(false);
 
@@ -72,7 +74,7 @@ const AuthTextField: React.FC<AuthTextFieldProps> = ({
       slotProps={{
         input: {
           startAdornment: startIcon ? (
-            <InputAdornment position="start" sx={{ color: "rgba(255,255,255,0.4)", mr: 0.5 }}>
+            <InputAdornment position="start" sx={{ color: isCoastal ? coastal.colors.secondary : "rgba(255,255,255,0.4)", mr: 0.5 }}>
               {startIcon}
             </InputAdornment>
           ) : undefined,
@@ -83,7 +85,7 @@ const AuthTextField: React.FC<AuthTextFieldProps> = ({
                 onClick={() => setShowPassword((v) => !v)}
                 edge="end"
                 size="small"
-                sx={{ color: "rgba(255,255,255,0.4)", "&:hover": { color: "rgba(255,255,255,0.8)" } }}
+                sx={isCoastal ? { color: coastal.colors.secondary, minWidth: 44, minHeight: 44, "&:hover": { color: coastal.colors.text } } : { color: "rgba(255,255,255,0.4)", "&:hover": { color: "rgba(255,255,255,0.8)" } }}
               >
                 {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
               </IconButton>
@@ -91,7 +93,7 @@ const AuthTextField: React.FC<AuthTextFieldProps> = ({
           ) : undefined,
         },
       }}
-      sx={[defaultSx, ...(Array.isArray(sx) ? sx : [sx])]}
+      sx={[isCoastal ? coastalFieldStyles : defaultSx, ...(Array.isArray(sx) ? sx : [sx])]}
     />
   );
 };
