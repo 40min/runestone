@@ -14,6 +14,7 @@ import { BrainCircuit } from "lucide-react";
 import { Box } from "@mui/material";
 import { useAuth } from "./context/AuthContext";
 import { analyzerShellGradients, buildAnalyzerShellSx } from "./components/ui";
+import { coastal } from "./theme/coastalStone";
 import type { ViewType } from "./types/navigation";
 
 type AuthView = "login" | "register";
@@ -127,12 +128,14 @@ function App() {
   return (
     <div
       className={`${currentView === "chat" ? "h-dvh overflow-hidden" : "min-h-screen"} bg-[#060b26]`}
+      style={currentView === "vocabulary" ? { backgroundColor: coastal.colors.background } : undefined}
     >
       <div className="layout-container flex h-full grow flex-col">
         <Header currentView={currentView} onViewChange={setCurrentView} />
-        <main className={`flex flex-1 justify-center ${currentView === "chat" ? "min-h-0" : "py-4 px-2 sm:py-12 sm:px-6 lg:px-8"}`}>
+        <main className={`flex flex-1 justify-center ${currentView === "chat" ? "min-h-0" : currentView === "vocabulary" ? "pt-5 pb-8 px-2 sm:pt-9 sm:px-6" : "py-4 px-2 sm:py-12 sm:px-6 lg:px-8"}`}>
           <div
-            className={`w-full ${currentView === "chat" ? "max-w-screen-2xl h-full" : "max-w-7xl space-y-10"}`}
+            className={`w-full ${currentView === "chat" ? "max-w-screen-2xl h-full" : currentView === "vocabulary" ? "space-y-10" : "max-w-7xl space-y-10"}`}
+            style={currentView === "vocabulary" ? { maxWidth: coastal.layout.contentWidth } : undefined}
           >
             {currentView === "analyzer" ? (
               <>

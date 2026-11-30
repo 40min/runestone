@@ -1,3 +1,4 @@
+import { coastal, coastalBorder, coastalControlBorder, coastalFocus } from "../../theme/coastalStone";
 import React from "react";
 import {
   Box,
@@ -36,7 +37,21 @@ interface VocabularyLedgerProps {
   ) => void;
 }
 
-const ledgerBorder = "1px solid rgba(99, 114, 173, 0.38)";
+const ledgerBorder = coastalBorder;
+const desktopColumns = {
+  gridTemplateColumns: coastal.layout.ledgerColumns,
+  columnGap: 2,
+  px: 2.75,
+};
+
+const iconButtonSize = {
+  width: { xs: coastal.layout.actionHeight, lg: 32 },
+  height: { xs: coastal.layout.actionHeight, lg: 32 },
+  "@media (pointer: coarse)": {
+    width: coastal.layout.actionHeight,
+    height: coastal.layout.actionHeight,
+  },
+};
 
 const priorityLabels = [
   "highest",
@@ -84,7 +99,7 @@ const VocabularyLedger: React.FC<VocabularyLedgerProps> = ({
   onBoostPriority,
 }) => {
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
+  const isMobile = useMediaQuery(theme.breakpoints.down("lg"));
 
   return (
     <Box
@@ -93,18 +108,19 @@ const VocabularyLedger: React.FC<VocabularyLedgerProps> = ({
       sx={{
         overflow: "hidden",
         border: ledgerBorder,
-        borderRadius: 2.25,
-        backgroundColor: "rgba(9, 15, 51, 0.86)",
-        boxShadow: "inset 0 1px 0 rgba(255,255,255,0.025)",
+        borderRadius: coastal.layout.ledgerRadius,
+        backgroundColor: coastal.colors.surface,
+        boxShadow: "none",
       }}
     >
       <Box
         sx={{
           display: "flex",
-          alignItems: { xs: "stretch", sm: "center" },
-          flexDirection: { xs: "column", sm: "row" },
-          gap: 1.25,
-          p: { xs: 1.5, md: 2.25 },
+          alignItems: { xs: "stretch", lg: "center" },
+          flexDirection: { xs: "column", lg: "row" },
+          gap: { xs: 1, lg: 2.25 },
+          px: { xs: 1.5, lg: 2 },
+          py: { xs: 1.25, lg: 2.5 },
           borderBottom: ledgerBorder,
         }}
       >
@@ -116,37 +132,53 @@ const VocabularyLedger: React.FC<VocabularyLedgerProps> = ({
           onClear={onClearSearch}
           sx={{
             mb: 0,
-            maxWidth: 650,
+            maxWidth: 520,
+            width: "100%",
+            gap: 1.25,
             flex: 1,
             "& .MuiButton-root": {
-              minHeight: 48,
-              backgroundColor: "transparent",
-              color: "#e4eaff",
-              border: ledgerBorder,
+              minHeight: coastal.layout.actionHeight,
+              minWidth: 86,
+              ...coastal.type.action,
+              fontWeight: 400,
+              ml: 0,
+              px: { xs: 1.5, lg: 2 },
+              py: 0.75,
+              borderRadius: coastal.layout.actionRadius,
+              backgroundColor: coastal.colors.secondaryAction,
+              color: coastal.colors.text,
               "&:hover": {
-                backgroundColor: "rgba(255,255,255,0.05)",
+                backgroundColor: coastal.colors.secondaryActionHover,
                 transform: "none",
               },
+              "&:active, &:hover:active": { backgroundColor: coastal.colors.secondaryActionPressed },
             },
           }}
           inputSx={{
             "& .MuiOutlinedInput-root": {
-              minHeight: 48,
-              color: "#f4f7ff",
-              backgroundColor: "rgba(7, 12, 43, 0.78)",
-              borderRadius: 1.5,
-              "& fieldset": { borderColor: "rgba(111, 133, 192, 0.52)" },
-              "&:hover fieldset": { borderColor: "rgba(138, 158, 216, 0.72)" },
-              "&.Mui-focused fieldset": { borderColor: "#38e07b" },
+              minHeight: coastal.layout.actionHeight,
+              color: coastal.colors.text,
+              backgroundColor: coastal.colors.inputSurface,
+              borderRadius: coastal.layout.actionRadius,
+              "& fieldset": { borderColor: coastal.colors.controlBorder },
+              "&:hover fieldset": { borderColor: coastal.colors.secondary },
+              "&.Mui-focused fieldset": { borderColor: coastal.colors.focus },
             },
             "& .MuiInputBase-input": {
-              color: "#f4f7ff",
-              WebkitTextFillColor: "#f4f7ff",
-              caretColor: "#38e07b",
+              ...coastal.type.action,
+              px: { xs: 1.25, lg: 1.75 },
+              py: 1,
+              color: coastal.colors.text,
+              WebkitTextFillColor: coastal.colors.text,
+              caretColor: coastal.colors.focus,
             },
             "& .MuiInputBase-input::placeholder": {
-              color: "#9aa8c8",
-              opacity: 0.72,
+              color: coastal.colors.secondary,
+              opacity: 1,
+            },
+            "& .MuiIconButton-root": {
+              ...iconButtonSize,
+              "& .MuiSvgIcon-root": { fontSize: 16 },
             },
           }}
         />
@@ -159,19 +191,33 @@ const VocabularyLedger: React.FC<VocabularyLedgerProps> = ({
               onChange={(event) => onPreciseSearchChange(event.target.checked)}
               size="small"
               sx={{
-                "& .MuiSwitch-switchBase.Mui-checked": { color: "#38e07b" },
+                width: coastal.layout.actionHeight,
+                height: coastal.layout.actionHeight,
+                padding: "13px 5px",
+                "& .MuiSwitch-switchBase": { padding: "14px 6px", color: coastal.colors.inputSurface },
+                "& .MuiSwitch-thumb": { width: 16, height: 16, boxShadow: "none", border: coastalControlBorder, boxSizing: "border-box" },
+                "& .MuiSwitch-switchBase.Mui-checked": { color: coastal.colors.text, transform: "translateX(16px)" },
                 "& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track": {
-                  backgroundColor: "#38e07b",
+                  backgroundColor: coastal.colors.selected,
+                  opacity: 1,
                 },
-                "& .MuiSwitch-track": { backgroundColor: "#7788b3" },
+                "& .MuiSwitch-track": {
+                  borderRadius: "9px",
+                  backgroundColor: coastal.colors.track,
+                  border: coastalControlBorder,
+                  boxSizing: "border-box",
+                  opacity: 1,
+                },
               }}
             />
           }
           sx={{
             m: 0,
-            color: "#d1d9ed",
+            columnGap: coastal.spacing.preciseSearchGap,
+            color: coastal.colors.text,
+            alignSelf: { xs: "flex-start", lg: "auto" },
             whiteSpace: "nowrap",
-            "& .MuiFormControlLabel-label": { fontSize: "0.78rem" },
+            "& .MuiFormControlLabel-label": coastal.type.action,
           }}
         />
       </Box>
@@ -180,13 +226,12 @@ const VocabularyLedger: React.FC<VocabularyLedgerProps> = ({
         <Box
           sx={{
             display: "grid",
-            gridTemplateColumns:
-              "minmax(190px, 1.1fr) minmax(280px, 1.65fr) minmax(140px, .68fr) minmax(210px, .95fr) 130px 38px",
-            gap: 3,
+            ...desktopColumns,
             alignItems: "center",
-            px: 2.75,
-            py: 1.65,
+            minHeight: coastal.layout.ledgerHeaderHeight,
+            py: 1.25,
             borderBottom: ledgerBorder,
+            backgroundColor: coastal.colors.tableHeader,
           }}
         >
           {["Word", "Usage & grammar", "Study status", "Learning progress", "Updated", ""].map(
@@ -194,10 +239,8 @@ const VocabularyLedger: React.FC<VocabularyLedgerProps> = ({
               <Typography
                 key={label || "actions"}
                 sx={{
-                  color: "#8493bb",
-                  fontSize: "0.75rem",
-                  fontWeight: 700,
-                  letterSpacing: "0.08em",
+                  color: coastal.colors.secondary,
+                  ...coastal.type.tableLabel,
                   textTransform: "uppercase",
                   justifySelf: index === 4 ? "center" : "start",
                   textAlign: index === 4 ? "center" : "left",
@@ -212,13 +255,13 @@ const VocabularyLedger: React.FC<VocabularyLedgerProps> = ({
       )}
 
       {items.length === 0 && !loading ? (
-        <Box sx={{ textAlign: "center", px: 3, py: 8 }}>
-          <Typography sx={{ color: "#c2cee8", mb: 1 }}>
+        <Box sx={{ textAlign: "center", px: 2, py: 5 }}>
+          <Typography sx={{ color: coastal.colors.text, ...coastal.type.action, mb: 0.5 }}>
             {hasActiveSearch
               ? "No vocabulary matches your search."
               : "No vocabulary saved yet."}
           </Typography>
-          <Typography sx={{ color: "#7180a7", fontSize: "0.85rem" }}>
+          <Typography sx={{ color: coastal.colors.secondary, ...coastal.type.meta }}>
             {hasActiveSearch
               ? "Try a different search term."
               : "Analyze some text and save vocabulary items to see them here."}
@@ -238,37 +281,39 @@ const VocabularyLedger: React.FC<VocabularyLedgerProps> = ({
                 display: "grid",
                 gridTemplateColumns: {
                   xs: "1fr auto",
-                  md: "minmax(190px, 1.1fr) minmax(280px, 1.65fr) minmax(140px, .68fr) minmax(210px, .95fr) 130px 38px",
+                  lg: desktopColumns.gridTemplateColumns,
                 },
-                gap: { xs: 2, md: 3 },
+                rowGap: 1.25,
+                columnGap: { xs: 1.5, lg: desktopColumns.columnGap },
                 alignItems: "center",
-                minHeight: { xs: 0, md: 126 },
-                px: { xs: 2, md: 2.75 },
-                py: { xs: 2.25, md: 2 },
+                minHeight: { xs: 0, lg: coastal.layout.rowHeight },
+                px: { xs: 1.5, lg: desktopColumns.px },
+                py: { xs: 1.5, lg: 2 },
+                "& p, & time": { overflowWrap: "anywhere" },
                 borderBottom: ledgerBorder,
                 cursor: "pointer",
                 outline: "none",
+                "&:focus-visible, &:focus-within": { ...coastalFocus, outlineOffset: "-2px" },
                 transition: "background-color 160ms ease, box-shadow 160ms ease",
                 "&:hover": {
-                  backgroundColor: "rgba(39, 51, 105, 0.22)",
-                  boxShadow: "inset 3px 0 0 rgba(56, 224, 123, 0.72)",
+                  backgroundColor: coastal.colors.hover,
+                  boxShadow: "none",
                 },
               }}
             >
               <Box sx={{ minWidth: 0 }}>
                 <Typography
                   sx={{
-                    color: "#f3f6ff",
-                    fontWeight: 700,
-                    fontSize: "1.1rem",
-                    lineHeight: 1.25,
+                    color: coastal.colors.text,
+                    fontFamily: coastal.fonts.heading,
+                    ...coastal.type.word,
                     overflowWrap: "anywhere",
                   }}
                 >
                   {item.word_phrase}
                 </Typography>
                 <Typography
-                  sx={{ color: "#b8c4df", fontSize: "0.9rem", mt: 0.5 }}
+                  sx={{ color: coastal.colors.secondary, ...coastal.type.translation, mt: 0.5 }}
                 >
                   {item.translation}
                 </Typography>
@@ -277,74 +322,75 @@ const VocabularyLedger: React.FC<VocabularyLedgerProps> = ({
               <Box
                 sx={{
                   minWidth: 0,
-                  gridColumn: { xs: "1 / -1", md: "auto" },
-                  gridRow: { xs: 2, md: "auto" },
+                  gridColumn: { xs: "1 / -1", lg: "auto" },
+                  gridRow: { xs: 2, lg: "auto" },
                 }}
               >
                 <Typography
-                  sx={{ color: "#e1e7f7", fontSize: "0.9rem", mb: 0.7 }}
+                  sx={{ color: coastal.colors.text, fontFamily: coastal.fonts.heading, ...coastal.type.example, mb: 0.5 }}
                 >
                   {item.example_phrase || "—"}
                 </Typography>
                 <Typography
-                  sx={{ color: "#93a1c4", fontSize: "0.82rem", lineHeight: 1.5 }}
+                  sx={{ color: coastal.colors.secondary, ...coastal.type.grammar }}
                 >
                   {item.extra_info || "—"}
                 </Typography>
               </Box>
 
-              <Box sx={{ gridRow: { xs: 3, md: "auto" } }}>
+              <Box sx={{ gridRow: { xs: 3, lg: "auto" } }}>
                 <Box
                   sx={{
                     display: "inline-flex",
                     alignItems: "center",
                     gap: 0.75,
-                    px: 1.1,
-                    py: 0.5,
-                    borderRadius: 99,
-                    color: item.in_learn ? "#65eaa0" : "#a8b3cf",
+                    px: 1,
+                    py: 0.4,
+                    borderRadius: coastal.layout.actionRadius,
+                    color: coastal.colors.text,
                     backgroundColor: item.in_learn
-                      ? "rgba(56, 224, 123, 0.08)"
-                      : "rgba(148, 163, 184, 0.08)",
-                    border: item.in_learn
-                      ? "1px solid rgba(56, 224, 123, 0.28)"
-                      : "1px solid rgba(148, 163, 184, 0.22)",
+                      ? coastal.colors.successSurface
+                      : coastal.colors.background,
+                    border: coastalBorder,
                   }}
                 >
                   <Box
                     aria-hidden="true"
                     sx={{
-                      width: 6,
-                      height: 6,
+                      width: 7,
+                      height: 7,
+                      flexShrink: 0,
                       borderRadius: "50%",
-                      backgroundColor: item.in_learn ? "#38e07b" : "#94a3b8",
+                      backgroundColor: item.in_learn ? coastal.colors.statusDot : coastal.colors.secondary,
                     }}
                   />
-                  <Typography sx={{ fontSize: "0.76rem", fontWeight: 700 }}>
+                  <Typography sx={{ ...coastal.type.status }}>
                     {item.in_learn ? "In Learning" : "Skipped"}
                   </Typography>
                 </Box>
-                <Typography sx={{ color: "#8290b3", fontSize: "0.76rem", mt: 0.7 }}>
+                <Typography sx={{ color: coastal.colors.secondary, ...coastal.type.meta, mt: 0.5 }}>
                   {item.in_learn ? "Active queue" : "Outside study flow"}
                 </Typography>
               </Box>
 
               <Box
                 sx={{
-                  gridRow: { xs: 3, md: "auto" },
-                  width: { xs: 170, md: "auto" },
-                  justifySelf: { xs: "end", md: "stretch" },
+                  gridRow: { xs: 4, sm: 3, lg: "auto" },
+                  gridColumn: { xs: "1 / -1", sm: 2, lg: "auto" },
+                  minWidth: 0,
+                  width: { xs: "100%", sm: 176, lg: "auto" },
+                  justifySelf: { xs: "stretch", sm: "end", lg: "stretch" },
                 }}
               >
                 <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
                   <Typography
-                    sx={{ color: "#b6c2dd", fontSize: "0.8rem", flex: 1 }}
+                    sx={{ color: coastal.colors.text, ...coastal.type.priority, flex: 1 }}
                   >
                     Priority{" "}
                     <Box
                       component="span"
                       sx={{
-                        color: item.priority_learn <= 2 ? "#ffb14e" : "#aebbd9",
+                        color: item.priority_learn <= 3 ? coastal.colors.priorityText : coastal.colors.secondary,
                         fontWeight: 700,
                       }}
                     >
@@ -373,25 +419,24 @@ const VocabularyLedger: React.FC<VocabularyLedgerProps> = ({
                           disabled={isHighestPriority || isBoosting}
                           onClick={(event) => onBoostPriority(event, item)}
                           sx={{
-                            width: 30,
-                            height: 30,
-                            color: "#9fb2e8",
-                            border: ledgerBorder,
-                            borderRadius: 1,
-                            "&:hover": { backgroundColor: "rgba(159,178,232,.1)" },
+                            ...iconButtonSize,
+                            color: coastal.colors.secondary,
+                            border: coastalControlBorder,
+                            borderRadius: coastal.radius.small,
+                            "&:hover": { backgroundColor: coastal.colors.hover },
                             "&.Mui-disabled": {
-                              color: "rgba(159,178,232,.3)",
-                              borderColor: "rgba(99,114,173,.18)",
+                              color: coastal.colors.disabled,
+                              borderColor: coastal.colors.border,
                             },
                           }}
                         >
-                          <TrendingUpIcon sx={{ fontSize: 15 }} />
+                          <TrendingUpIcon sx={{ fontSize: 16 }} />
                         </IconButton>
                       </span>
                     </Tooltip>
                   </Box>
                 </Box>
-                <Typography sx={{ color: "#8290b3", fontSize: "0.76rem", mt: 0.7 }}>
+                <Typography sx={{ color: coastal.colors.secondary, ...coastal.type.meta, mt: 0.5 }}>
                   {learningNote(item)}
                 </Typography>
               </Box>
@@ -399,9 +444,10 @@ const VocabularyLedger: React.FC<VocabularyLedgerProps> = ({
               <Typography
                 component="time"
                 sx={{
-                  color: "#aab6d3",
-                  fontSize: "0.8rem",
+                  color: coastal.colors.secondary,
+                  ...coastal.type.date,
                   display: { xs: "none", md: "block" },
+                  gridColumn: { md: "1 / -1", lg: "auto" },
                   justifySelf: "center",
                   textAlign: "center",
                   width: "100%",
@@ -417,13 +463,14 @@ const VocabularyLedger: React.FC<VocabularyLedgerProps> = ({
                   onItemClick(item);
                 }}
                 sx={{
-                  color: "#7482a8",
+                  color: coastal.colors.secondary,
+                  ...iconButtonSize,
                   justifySelf: "end",
-                  gridColumn: { xs: 2, md: "auto" },
-                  gridRow: { xs: 1, md: "auto" },
+                  gridColumn: { xs: 2, lg: "auto" },
+                  gridRow: { xs: 1, lg: "auto" },
                 }}
               >
-                <ChevronRightIcon fontSize="small" />
+                <ChevronRightIcon sx={{ fontSize: 16 }} />
               </IconButton>
             </Box>
           );
@@ -431,8 +478,8 @@ const VocabularyLedger: React.FC<VocabularyLedgerProps> = ({
       )}
 
       {loading && (
-        <Box sx={{ textAlign: "center", py: 1.5 }}>
-          <Typography sx={{ color: "#8190b4", fontSize: "0.75rem" }}>
+        <Box sx={{ textAlign: "center", py: 1 }}>
+          <Typography sx={{ color: coastal.colors.secondary, ...coastal.type.meta }}>
             Loading...
           </Typography>
         </Box>
@@ -449,13 +496,13 @@ const VocabularyLedger: React.FC<VocabularyLedgerProps> = ({
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          gap: 2,
-          px: 2.75,
-          py: 1.4,
-          color: "#7180a7",
+          gap: 1.5,
+          px: { xs: 1.5, lg: desktopColumns.px },
+          py: 1,
+          color: coastal.colors.secondary,
         }}
       >
-        <Typography sx={{ fontSize: "0.68rem" }}>
+        <Typography sx={coastal.type.meta}>
           {loadingMore
             ? "Loading more..."
             : hasMore
@@ -464,7 +511,7 @@ const VocabularyLedger: React.FC<VocabularyLedgerProps> = ({
                 ? "All vocabulary loaded."
                 : "Ready"}
         </Typography>
-        <Typography sx={{ fontSize: "0.68rem" }}>
+        <Typography sx={coastal.type.meta}>
           {items.length.toLocaleString()} shown
         </Typography>
       </Box>
@@ -472,7 +519,7 @@ const VocabularyLedger: React.FC<VocabularyLedgerProps> = ({
       {error && items.length > 0 && (
         <Typography
           role="alert"
-          sx={{ color: "#fda4af", textAlign: "center", px: 2, pb: 1.5, fontSize: "0.78rem" }}
+          sx={{ color: coastal.colors.error, textAlign: "center", px: 1.5, pb: 1, ...coastal.type.meta }}
         >
           {error}
         </Typography>

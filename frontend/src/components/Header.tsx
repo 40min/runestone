@@ -1,18 +1,23 @@
 import React, { useState } from 'react';
-import { Typography, Box, IconButton, Drawer, List, ListItem, ListItemButton, ListItemIcon, ListItemText } from '@mui/material';
+import { ThemeProvider, Typography, Box, IconButton, Drawer, List, ListItem, ListItemButton, ListItemIcon, ListItemText } from '@mui/material';
 import { Diamond, User, LogOut, MessageCircle, BookOpen, ScrollText, Menu, X, Repeat2 } from 'lucide-react';
 import { CustomButton } from './ui';
 import { useAuth } from '../context/AuthContext';
 import type { ViewType } from '../types/navigation';
 
-const headerFontFamily = '"Space Grotesk", "Noto Sans", sans-serif';
-const headerBackground = 'linear-gradient(180deg, rgba(15, 24, 58, 0.98) 0%, rgba(6, 11, 38, 0.96) 100%)';
-const headerBorder = '1px solid rgba(99, 114, 173, 0.35)';
-const headerTextColor = '#f3f6ff';
-const headerMutedTextColor = '#a8b6d8';
-const activeNavBackground = 'rgba(56, 224, 123, 0.12)';
-const activeNavHoverBackground = 'rgba(56, 224, 123, 0.18)';
-const navHoverBackground = 'rgba(148, 163, 184, 0.08)';
+import { coastal, coastalBorder, coastalTheme } from "../theme/coastalStone";
+
+const headerFontFamily = coastal.fonts.ui;
+const headerBackground = coastal.colors.navigation;
+const headerBorder = coastalBorder;
+const headerTextColor = coastal.colors.text;
+const headerMutedTextColor = coastal.colors.text;
+const activeNavBackground = coastal.colors.navigationSelected;
+const activeNavHoverBackground = coastal.colors.primaryHover;
+const navHoverBackground = coastal.colors.hover;
+const mobileTargetSize = 44;
+const mobileNavIconSize = 16;
+const desktopNavIconSize = 19;
 
 interface HeaderProps {
   currentView: ViewType;
@@ -28,12 +33,12 @@ const Header: React.FC<HeaderProps> = ({ currentView, onViewChange }) => {
   };
 
   const navItems: { id: ViewType; label: string; icon: React.ReactNode }[] = [
-    { id: 'analyzer', label: 'Analyzer', icon: <Diamond size={20} /> },
-    { id: 'vocabulary', label: 'Vocabulary', icon: <BookOpen size={20} /> },
-    { id: 'recall', label: 'Recall', icon: <Repeat2 size={20} /> },
-    { id: 'grammar', label: 'Grammar', icon: <ScrollText size={20} /> },
-    { id: 'chat', label: 'Chat', icon: <MessageCircle size={20} /> },
-    { id: 'profile', label: 'Profile', icon: <User size={20} /> },
+    { id: 'analyzer', label: 'Analyzer', icon: <Diamond size={mobileNavIconSize} /> },
+    { id: 'vocabulary', label: 'Vocabulary', icon: <BookOpen size={mobileNavIconSize} /> },
+    { id: 'recall', label: 'Recall', icon: <Repeat2 size={mobileNavIconSize} /> },
+    { id: 'grammar', label: 'Grammar', icon: <ScrollText size={mobileNavIconSize} /> },
+    { id: 'chat', label: 'Chat', icon: <MessageCircle size={mobileNavIconSize} /> },
+    { id: 'profile', label: 'Profile', icon: <User size={mobileNavIconSize} /> },
   ];
 
   const drawer = (
@@ -49,37 +54,43 @@ const Header: React.FC<HeaderProps> = ({ currentView, onViewChange }) => {
         flexDirection: 'column',
       }}
     >
-      <Box sx={{ py: 2, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 2, borderBottom: headerBorder }}>
-        <Diamond size={24} style={{ color: 'var(--primary-color)' }} />
-        <Typography variant="h6" sx={{ color: headerTextColor, fontFamily: headerFontFamily, fontWeight: 700, letterSpacing: '-0.02em' }}>
+      <Box sx={{ py: 1.6, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 1.6, borderBottom: headerBorder }}>
+        <Diamond size={coastal.layout.headerBrandIcon} style={{ color: coastal.colors.brandMark, flexShrink: 0 }} />
+        <Typography variant="h6" sx={{ ...coastal.type.brand, fontSize: 16, color: headerTextColor, fontFamily: coastal.fonts.heading }}>
           Runestone
         </Typography>
       </Box>
-      <List sx={{ flexGrow: 1, px: 2, py: 3 }}>
+      <List sx={{ flexGrow: 1, px: 1.6, py: 2.4 }}>
         {navItems.map((item) => (
-          <ListItem key={item.id} disablePadding sx={{ mb: 1 }}>
+          <ListItem key={item.id} disablePadding sx={{ mb: 0.8 }}>
             <ListItemButton
               onClick={() => onViewChange(item.id)}
               sx={{
                 textAlign: 'left',
-                borderRadius: '0.5rem',
+                borderRadius: coastal.layout.navigationRadius,
                 backgroundColor: currentView === item.id ? activeNavBackground : 'transparent',
-                color: currentView === item.id ? 'var(--primary-color)' : headerMutedTextColor,
+                color: currentView === item.id ? coastal.colors.text : headerMutedTextColor,
                 fontFamily: headerFontFamily,
+                px: coastal.spacing.navX,
+                py: coastal.spacing.navY,
+                minHeight: mobileTargetSize,
                 '&:hover': {
                   backgroundColor: currentView === item.id ? activeNavHoverBackground : navHoverBackground,
                   color: headerTextColor,
                 },
+                '&:active, &:hover:active': {
+                  backgroundColor: currentView === item.id ? coastal.colors.primaryPressed : coastal.colors.secondaryActionPressed,
+                },
               }}
             >
-              <ListItemIcon sx={{ color: 'inherit', minWidth: 40 }}>
+              <ListItemIcon sx={{ color: 'inherit', minWidth: 32 }}>
                 {item.icon}
               </ListItemIcon>
               <ListItemText
                 primary={item.label}
                 primaryTypographyProps={{
                   fontWeight: currentView === item.id ? 'bold' : 'medium',
-                  fontSize: '1rem',
+                  fontSize: 14,
                   fontFamily: headerFontFamily,
                 }}
               />
@@ -87,18 +98,23 @@ const Header: React.FC<HeaderProps> = ({ currentView, onViewChange }) => {
           </ListItem>
         ))}
       </List>
-      <Box sx={{ p: 2, borderTop: headerBorder }}>
+      <Box sx={{ p: 1.6, borderTop: headerBorder }}>
         <CustomButton
           variant="secondary"
           onClick={logout}
           fullWidth
           sx={{
-            color: '#ef4444',
+            color: coastal.colors.error,
             justifyContent: 'flex-start',
-            '&:hover': { backgroundColor: 'rgba(239, 68, 68, 0.1)' },
+            fontSize: 14,
+            minHeight: mobileTargetSize,
+            borderRadius: '8px',
+            px: 2.4,
+            py: 1.2,
+            '&:hover': { backgroundColor: coastal.colors.errorSurface },
           }}
         >
-          <LogOut size={20} style={{ marginRight: 12 }} />
+          <LogOut size={mobileNavIconSize} style={{ marginRight: 10 }} />
           Logout
         </CustomButton>
       </Box>
@@ -106,35 +122,34 @@ const Header: React.FC<HeaderProps> = ({ currentView, onViewChange }) => {
   );
 
   return (
-    <header>
+    <ThemeProvider theme={coastalTheme}>
+      <header>
       <Box
         sx={{
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
           fontFamily: headerFontFamily,
-          px: { xs: 2, md: 10 },
-          py: { xs: 2, md: 3 },
+          px: { xs: 1.6, md: coastal.spacing.headerX },
+          '@media (min-width: 1440px)': { pr: coastal.spacing.headerRightWide },
+          minHeight: coastal.layout.headerHeight,
           borderBottom: headerBorder,
           background: headerBackground,
-          boxShadow: '0 10px 30px rgba(2, 6, 23, 0.18)',
+          boxShadow: 'none',
           position: 'sticky',
           top: 0,
           zIndex: 50,
         }}
       >
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 2, md: 4 } }}>
-          <Diamond size={24} style={{ color: 'var(--primary-color)' }} />
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: coastal.spacing.brandGap }}>
+          <Diamond size={coastal.layout.headerBrandIcon} style={{ color: coastal.colors.brandMark, flexShrink: 0 }} />
           <Typography
             variant="h6"
             component="h1"
             sx={{
               color: headerTextColor,
-              fontFamily: headerFontFamily,
-              fontSize: '1.25rem',
-              fontWeight: 700,
-              lineHeight: '1.625rem',
-              letterSpacing: '-0.02em',
+              fontFamily: coastal.fonts.heading,
+              ...coastal.type.brand,
             }}
           >
             Runestone
@@ -142,25 +157,36 @@ const Header: React.FC<HeaderProps> = ({ currentView, onViewChange }) => {
         </Box>
 
         {/* Desktop Navigation */}
-        <Box sx={{ display: { xs: 'none', md: 'flex' }, gap: 2, alignItems: 'center' }}>
+        <Box sx={{ display: { xs: 'none', md: 'flex' }, gap: coastal.spacing.navGap, '@media (min-width: 1440px)': { gap: coastal.spacing.navGapWide }, alignItems: 'center' }}>
           {navItems.map((item) => (
             <CustomButton
               key={item.id}
               variant="secondary"
               onClick={() => onViewChange(item.id)}
               sx={{
-                color: currentView === item.id ? 'var(--primary-color)' : headerMutedTextColor,
+                color: currentView === item.id ? coastal.colors.text : headerMutedTextColor,
                 backgroundColor: currentView === item.id ? activeNavBackground : 'transparent',
                 fontFamily: headerFontFamily,
+                ...coastal.type.navigation,
+                fontWeight: currentView === item.id ? 700 : 400,
+                minWidth: mobileTargetSize,
+                minHeight: coastal.layout.navigationHeight,
+                borderRadius: coastal.layout.navigationRadius,
+                px: coastal.spacing.navItemX,
+                '@media (min-width: 1440px)': { px: currentView === item.id ? coastal.spacing.selectedNavXWide : coastal.spacing.navItemX },
+                py: coastal.spacing.navY,
                 '&:hover': {
                   color: headerTextColor,
                   backgroundColor: currentView === item.id ? activeNavHoverBackground : navHoverBackground,
+                },
+                '&:active, &:hover:active': {
+                  backgroundColor: currentView === item.id ? coastal.colors.primaryPressed : coastal.colors.secondaryActionPressed,
                 },
               }}
             >
               {item.id === 'chat' || item.id === 'profile' ? (
                  <span style={{ display: 'flex', alignItems: 'center' }}>
-                   {React.cloneElement(item.icon as React.ReactElement<{ size?: number; style?: React.CSSProperties }>, { size: 16, style: { marginRight: 4 } })}
+                   {React.cloneElement(item.icon as React.ReactElement<{ size?: number; style?: React.CSSProperties }>, { size: desktopNavIconSize, style: { marginRight: 8 } })}
                    {item.label}
                  </span>
               ) : (
@@ -172,16 +198,23 @@ const Header: React.FC<HeaderProps> = ({ currentView, onViewChange }) => {
             variant="secondary"
             onClick={logout}
             sx={{
-              color: '#ef4444',
+              color: coastal.colors.error,
               backgroundColor: 'transparent',
               fontFamily: headerFontFamily,
+              ...coastal.type.navigation,
+              fontWeight: 400,
+              minWidth: mobileTargetSize,
+              px: 'clamp(5px, 0.8vw, 13px)',
+              py: 1.2,
+              minHeight: coastal.layout.navigationHeight,
+              borderRadius: '8px',
               '&:hover': {
                 color: headerTextColor,
-                backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                backgroundColor: coastal.colors.errorSurface,
               },
             }}
           >
-            <LogOut size={16} style={{ marginRight: 4 }} />
+            <LogOut size={desktopNavIconSize} style={{ marginRight: 8 }} />
             Logout
           </CustomButton>
         </Box>
@@ -195,10 +228,12 @@ const Header: React.FC<HeaderProps> = ({ currentView, onViewChange }) => {
           sx={{
             display: { md: 'none' },
             color: headerTextColor,
+            width: mobileTargetSize,
+            height: mobileTargetSize,
             '&:hover': { backgroundColor: navHoverBackground },
           }}
         >
-          {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+          {mobileOpen ? <X size={desktopNavIconSize} /> : <Menu size={desktopNavIconSize} />}
         </IconButton>
       </Box>
 
@@ -215,7 +250,7 @@ const Header: React.FC<HeaderProps> = ({ currentView, onViewChange }) => {
           display: { xs: 'block', md: 'none' },
           '& .MuiDrawer-paper': {
             boxSizing: 'border-box',
-            width: 280,
+            width: 224,
             background: headerBackground,
             borderLeft: headerBorder,
           },
@@ -223,7 +258,8 @@ const Header: React.FC<HeaderProps> = ({ currentView, onViewChange }) => {
       >
         {drawer}
       </Drawer>
-    </header>
+      </header>
+    </ThemeProvider>
   );
 };
 

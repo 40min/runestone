@@ -1,8 +1,10 @@
-export const LEARNED_COLORS = ["#6366f1", "#22d3ee", "#a78bfa", "#34d399"];
+import { coastal } from "../../theme/coastalStone";
+
+export const LEARNED_COLORS = coastal.learned;
 
 export const buildLearnedDistributionGradient = (counts: number[]) => {
   const total = counts.reduce((sum, count) => sum + count, 0);
-  if (total <= 0) return "rgba(127, 148, 205, 0.16)";
+  if (total <= 0) return coastal.colors.track;
 
   let cumulativePercentage = 0;
   const segments = counts.map((count, index) => {

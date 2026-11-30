@@ -1,6 +1,8 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import { Box, Typography, IconButton, Slide } from '@mui/material';
+import { Box, Typography, IconButton, Slide, useTheme } from '@mui/material';
 import { Close, CheckCircle, Error, Warning, Info } from '@mui/icons-material';
+
+import { coastal, coastalBorder } from "../../theme/coastalStone";
 
 interface SnackbarProps {
   message: string;
@@ -17,6 +19,10 @@ const Snackbar: React.FC<SnackbarProps> = ({
   onClose,
   open,
 }) => {
+  const theme = useTheme();
+  const isCoastal = theme.coastalStone;
+  const semanticColor = coastal.colors[severity];
+  const semanticSurface = coastal.colors[`${severity}Surface`];
   const [visible, setVisible] = useState(false);
 
   const handleClose = useCallback(() => {
@@ -39,14 +45,14 @@ const Snackbar: React.FC<SnackbarProps> = ({
   const getIcon = () => {
     switch (severity) {
       case 'success':
-        return <CheckCircle sx={{ color: '#34d399' }} />; // Lighter Emerald
+        return <CheckCircle sx={{ color: isCoastal ? semanticColor : '#34d399' }} />; // Lighter Emerald
       case 'error':
-        return <Error sx={{ color: '#fca5a5' }} />; // Lighter Red
+        return <Error sx={{ color: isCoastal ? semanticColor : '#fca5a5' }} />; // Lighter Red
       case 'warning':
-        return <Warning sx={{ color: '#fcd34d' }} />; // Lighter Amber
+        return <Warning sx={{ color: isCoastal ? semanticColor : '#fcd34d' }} />; // Lighter Amber
       case 'info':
       default:
-        return <Info sx={{ color: '#93c5fd' }} />; // Lighter Blue
+        return <Info sx={{ color: isCoastal ? semanticColor : '#93c5fd' }} />; // Lighter Blue
     }
   };
 
@@ -95,10 +101,10 @@ const Snackbar: React.FC<SnackbarProps> = ({
       <Slide direction="up" in={visible} mountOnEnter unmountOnExit>
         <Box
           sx={{
-            backgroundColor: getBackgroundColor(),
-            border: `1px solid ${getBorderColor()}`,
+            backgroundColor: isCoastal ? semanticSurface : getBackgroundColor(),
+            border: isCoastal ? coastalBorder : `1px solid ${getBorderColor()}`,
             borderRadius: '8px',
-            boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
+            boxShadow: isCoastal ? 'none' : '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
             p: 2,
             display: 'flex',
             alignItems: 'flex-start',
@@ -113,7 +119,7 @@ const Snackbar: React.FC<SnackbarProps> = ({
             <Typography
               variant="body2"
               sx={{
-                color: '#ffffff',
+                color: isCoastal ? coastal.colors.text : '#ffffff',
                 lineHeight: 1.5,
                 fontSize: '0.875rem',
                 fontWeight: 500,
@@ -126,10 +132,10 @@ const Snackbar: React.FC<SnackbarProps> = ({
             size="small"
             onClick={handleClose}
             sx={{
-              color: 'rgba(255, 255, 255, 0.7)',
+              color: isCoastal ? coastal.colors.secondary : 'rgba(255, 255, 255, 0.7)',
               '&:hover': {
-                color: '#ffffff',
-                backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                color: isCoastal ? coastal.colors.text : '#ffffff',
+                backgroundColor: isCoastal ? coastal.colors.hover : 'rgba(255, 255, 255, 0.1)',
               },
             }}
           >

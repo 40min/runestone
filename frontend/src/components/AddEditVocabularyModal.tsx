@@ -24,7 +24,10 @@ import {
   type VocabularyImprovementMode,
 } from "../constants";
 
+import { coastal, coastalBorder, coastalControlBorder, coastalFieldStyles, coastalFocus } from "../theme/coastalStone";
+
 interface AddEditVocabularyModalProps {
+  visualTheme?: "coastal";
   open: boolean;
   item: SavedVocabularyItem | null;
   onClose: () => void;
@@ -76,7 +79,13 @@ const AddEditVocabularyModal: React.FC<AddEditVocabularyModalProps> = ({
   onDelete,
   onLookup,
   onLookupFound,
+  visualTheme,
 }) => {
+  const isCoastal = visualTheme === "coastal";
+  const border = isCoastal ? coastalBorder : dialogBorder;
+  const fieldStyles = isCoastal ? coastalFieldStyles : textFieldStyles;
+  const sectionStyles = isCoastal ? { ...sectionLabelStyles, ...coastal.type.section, color: coastal.colors.text } : sectionLabelStyles;
+  const sectionPanelStyles = isCoastal ? { ...panelStyles, border: coastalBorder, borderRadius: coastal.radius.panel, backgroundColor: coastal.colors.surface } : panelStyles;
   const [wordPhrase, setWordPhrase] = useState("");
   const [translation, setTranslation] = useState("");
   const [examplePhrase, setExamplePhrase] = useState("");
@@ -236,12 +245,13 @@ const AddEditVocabularyModal: React.FC<AddEditVocabularyModalProps> = ({
             maxHeight: "calc(100vh - 32px)",
             m: 1.5,
             overflow: "hidden",
-            color: "#f4f7ff",
-            border: dialogBorder,
-            borderRadius: 2.5,
+            color: (isCoastal ? coastal.colors.text : "#f4f7ff"),
+            fontFamily: isCoastal ? coastal.fonts.ui : undefined,
+            border,
+            borderRadius: isCoastal ? coastal.radius.panel : 2.5,
             background:
-              "linear-gradient(155deg, rgba(18, 26, 65, 0.99), rgba(7, 12, 43, 0.99) 72%)",
-            boxShadow: "0 32px 100px rgba(0, 0, 0, 0.58)",
+              isCoastal ? coastal.colors.surface : "linear-gradient(155deg, rgba(18, 26, 65, 0.99), rgba(7, 12, 43, 0.99) 72%)",
+            boxShadow: (isCoastal ? "none" : "0 32px 100px rgba(0, 0, 0, 0.58)"),
           },
         }}
       >
@@ -252,20 +262,21 @@ const AddEditVocabularyModal: React.FC<AddEditVocabularyModalProps> = ({
             justifyContent: "space-between",
             alignItems: "flex-start",
             gap: 2,
+            ...(isCoastal ? { flexShrink: 0 } : {}),
             px: { xs: 2.25, sm: 3.5 },
             py: { xs: 2, sm: 2.75 },
-            borderBottom: dialogBorder,
+            borderBottom: border,
           }}
         >
           <Box>
             <Typography
               id="edit-vocabulary-modal"
               component="h2"
-              sx={{ fontSize: "1.35rem", fontWeight: 700, letterSpacing: "-0.025em" }}
+              sx={{ fontFamily: isCoastal ? coastal.fonts.heading : undefined, fontSize: "1.35rem", fontWeight: 700, letterSpacing: "-0.025em", ...(isCoastal ? coastal.type.dialogTitle : {}) }}
             >
               {item ? "Edit vocabulary item" : "Add a vocabulary item"}
             </Typography>
-            <Typography sx={{ color: "#99a8ca", fontSize: "0.78rem", mt: 0.6 }}>
+            <Typography sx={{ color: (isCoastal ? coastal.colors.secondary : "#99a8ca"), ...(isCoastal ? coastal.type.label : { fontSize: "0.78rem" }), mt: 0.6 }}>
               {item
                 ? "Refine the meaning, study context, or learning settings."
                 : "Start with the Swedish word. Runestone can help fill in the rest."}
@@ -274,7 +285,7 @@ const AddEditVocabularyModal: React.FC<AddEditVocabularyModalProps> = ({
           <IconButton
             aria-label="Close vocabulary dialog"
             onClick={handleClose}
-            sx={{ color: "#8e9bbd", border: dialogBorder, borderRadius: 1.25 }}
+            sx={{ ...(isCoastal ? { width: 44, height: 44, flexShrink: 0 } : {}), color: (isCoastal ? coastal.colors.secondary : "#8e9bbd"), border, borderRadius: isCoastal ? coastal.radius.control : 1.25 }}
           >
             <CloseIcon fontSize="small" />
           </IconButton>
@@ -288,16 +299,16 @@ const AddEditVocabularyModal: React.FC<AddEditVocabularyModalProps> = ({
           }}
           sx={{ display: "contents" }}
         >
-        <Box sx={{ px: { xs: 2.25, sm: 3.5 }, py: 3, overflowY: "auto" }}>
-          <Box sx={{ ...panelStyles, mb: 2.25 }}>
+        <Box sx={{ px: { xs: 2.25, sm: 3.5 }, py: 3, overflowY: "auto", ...(isCoastal ? { minHeight: 0 } : {}) }}>
+          <Box sx={{ ...sectionPanelStyles, mb: 2.25 }}>
             <Box sx={{ display: "flex", justifyContent: "space-between", gap: 2, mb: 2 }}>
               <Box>
-                <Typography sx={sectionLabelStyles}>Word &amp; meaning</Typography>
-                <Typography sx={{ color: "#7f8db1", fontSize: "0.72rem", mt: 0.55 }}>
+                <Typography sx={sectionStyles}>Word &amp; meaning</Typography>
+                <Typography sx={{ color: (isCoastal ? coastal.colors.secondary : "#7f8db1"), ...(isCoastal ? coastal.type.helper : { fontSize: "0.72rem" }), mt: 0.55 }}>
                   The two details needed to save this entry.
                 </Typography>
               </Box>
-              <Typography sx={{ color: "#65eaa0", fontSize: "0.68rem", fontWeight: 700 }}>
+              <Typography sx={{ color: (isCoastal ? coastal.colors.success : "#65eaa0"), ...(isCoastal ? coastal.type.helper : { fontSize: "0.68rem" }), fontWeight: 700 }}>
                 Required
               </Typography>
             </Box>
@@ -315,7 +326,7 @@ const AddEditVocabularyModal: React.FC<AddEditVocabularyModalProps> = ({
                 value={wordPhrase}
                 onChange={(event) => setWordPhrase(event.target.value)}
                 fullWidth
-                sx={textFieldStyles}
+                sx={fieldStyles}
               />
               {isLookingUp ? (
                 <Box
@@ -326,8 +337,8 @@ const AddEditVocabularyModal: React.FC<AddEditVocabularyModalProps> = ({
                     alignItems: "center",
                     justifyContent: "center",
                     gap: 1,
-                    color: "#b8c4df",
-                    fontSize: "0.75rem",
+                    color: (isCoastal ? coastal.colors.secondary : "#b8c4df"),
+                    ...(isCoastal ? coastal.type.helper : { fontSize: "0.75rem" }),
                   }}
                 >
                   <CircularProgress size={16} color="inherit" />
@@ -344,9 +355,10 @@ const AddEditVocabularyModal: React.FC<AddEditVocabularyModalProps> = ({
                     onClick={() => void handleLookupVocabulary()}
                     startIcon={<SearchIcon fontSize="small" />}
                     sx={{
-                      color: "#dce4fa",
-                      border: dialogBorder,
-                      backgroundColor: "rgba(255,255,255,.02)",
+                      color: (isCoastal ? coastal.colors.text : "#dce4fa"),
+                      ...(isCoastal ? { ...coastal.type.form, minHeight: 56 } : {}),
+                      border,
+                      backgroundColor: (isCoastal ? coastal.colors.surface : "rgba(255,255,255,.02)"),
                     }}
                   >
                     Look up
@@ -360,7 +372,7 @@ const AddEditVocabularyModal: React.FC<AddEditVocabularyModalProps> = ({
               value={translation}
               onChange={(event) => setTranslation(event.target.value)}
               fullWidth
-              sx={{ ...textFieldStyles, mt: 1.5 }}
+              sx={{ ...fieldStyles, mt: 1.5 }}
             />
 
             {hasWord && (
@@ -373,21 +385,21 @@ const AddEditVocabularyModal: React.FC<AddEditVocabularyModalProps> = ({
                   gap: 1.5,
                   mt: 2,
                   p: 1.5,
-                  border: "1px solid rgba(56,224,123,.22)",
-                  borderRadius: 1.5,
-                  backgroundColor: "rgba(56,224,123,.055)",
+                  border: (isCoastal ? coastalBorder : "1px solid rgba(56,224,123,.22)"),
+                  borderRadius: isCoastal ? coastal.radius.control : 1.5,
+                  backgroundColor: (isCoastal ? coastal.colors.successSurface : "rgba(56,224,123,.055)"),
                 }}
               >
                 <Box>
-                  <Typography sx={{ color: "#dfe8ff", fontSize: "0.78rem", fontWeight: 700 }}>
+                  <Typography sx={{ color: (isCoastal ? coastal.colors.text : "#dfe8ff"), ...(isCoastal ? coastal.type.label : { fontSize: "0.78rem" }), fontWeight: 700 }}>
                     Runestone assist
                   </Typography>
-                  <Typography sx={{ color: "#8291b4", fontSize: "0.68rem", mt: 0.25 }}>
+                  <Typography sx={{ color: (isCoastal ? coastal.colors.secondary : "#8291b4"), ...(isCoastal ? coastal.type.helper : { fontSize: "0.68rem" }), mt: 0.25 }}>
                     Suggest the translation, example, and grammar details in one pass.
                   </Typography>
                 </Box>
                 {isImproving ? (
-                  <Box role="status" sx={{ display: "flex", alignItems: "center", gap: 1, color: "#65eaa0", fontSize: "0.75rem" }}>
+                  <Box role="status" sx={{ display: "flex", alignItems: "center", gap: 1, color: (isCoastal ? coastal.colors.success : "#65eaa0"), ...(isCoastal ? coastal.type.helper : { fontSize: "0.75rem" }) }}>
                     <CircularProgress size={16} color="inherit" />
                     Building suggestions…
                   </Box>
@@ -402,9 +414,10 @@ const AddEditVocabularyModal: React.FC<AddEditVocabularyModalProps> = ({
                     startIcon={<AutoFixHighIcon fontSize="small" />}
                     sx={{
                       flexShrink: 0,
-                      color: "#65eaa0",
-                      border: "1px solid rgba(56,224,123,.34)",
-                      backgroundColor: "rgba(56,224,123,.08)",
+                      ...(isCoastal ? { ...coastal.type.label, minHeight: 44 } : {}),
+                      color: (isCoastal ? coastal.colors.success : "#65eaa0"),
+                      border: (isCoastal ? coastalBorder : "1px solid rgba(56,224,123,.34)"),
+                      backgroundColor: (isCoastal ? coastal.colors.successSurface : "rgba(56,224,123,.08)"),
                     }}
                   >
                     Fill with AI
@@ -421,17 +434,17 @@ const AddEditVocabularyModal: React.FC<AddEditVocabularyModalProps> = ({
               gap: 2.25,
             }}
           >
-            <Box sx={panelStyles}>
+            <Box sx={sectionPanelStyles}>
               <Box sx={{ mb: 2 }}>
-                <Typography sx={sectionLabelStyles}>Learning context</Typography>
-                <Typography sx={{ color: "#7f8db1", fontSize: "0.72rem", mt: 0.55 }}>
+                <Typography sx={sectionStyles}>Learning context</Typography>
+                <Typography sx={{ color: (isCoastal ? coastal.colors.secondary : "#7f8db1"), ...(isCoastal ? coastal.type.helper : { fontSize: "0.72rem" }), mt: 0.55 }}>
                   Optional details that make the word easier to remember.
                 </Typography>
               </Box>
 
               <Box sx={{ mb: 2 }}>
                 <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1, mb: 0.8 }}>
-                  <Typography sx={{ color: "#a8b6d8", fontSize: "0.72rem" }}>Example phrase</Typography>
+                  <Typography sx={{ color: (isCoastal ? coastal.colors.secondary : "#a8b6d8"), ...(isCoastal ? coastal.type.label : { fontSize: "0.72rem" }) }}>Example phrase</Typography>
                   {hasWord && !isImproving && (
                     <CustomButton
                       type="button"
@@ -441,7 +454,7 @@ const AddEditVocabularyModal: React.FC<AddEditVocabularyModalProps> = ({
                       aria-label="Suggest example"
                       onClick={() => void handleImproveVocabulary(VOCABULARY_IMPROVEMENT_MODES.EXAMPLE_ONLY)}
                       startIcon={<AutoFixNormalIcon sx={{ fontSize: 14 }} />}
-                      sx={{ py: 0.5, px: 1.25, color: "#65eaa0" }}
+                      sx={{ py: 0.5, px: 1.25, ...(isCoastal ? { fontSize: 15, minHeight: 44 } : {}), color: (isCoastal ? coastal.colors.success : "#65eaa0") }}
                     >
                       Suggest
                     </CustomButton>
@@ -455,13 +468,13 @@ const AddEditVocabularyModal: React.FC<AddEditVocabularyModalProps> = ({
                   fullWidth
                   multiline
                   minRows={3}
-                  sx={textFieldStyles}
+                  sx={fieldStyles}
                 />
               </Box>
 
               <Box>
                 <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1, mb: 0.8 }}>
-                  <Typography sx={{ color: "#a8b6d8", fontSize: "0.72rem" }}>Grammar &amp; notes</Typography>
+                  <Typography sx={{ color: (isCoastal ? coastal.colors.secondary : "#a8b6d8"), ...(isCoastal ? coastal.type.label : { fontSize: "0.72rem" }) }}>Grammar &amp; notes</Typography>
                   {hasWord && !isImproving && (
                     <CustomButton
                       type="button"
@@ -471,7 +484,7 @@ const AddEditVocabularyModal: React.FC<AddEditVocabularyModalProps> = ({
                       aria-label="Suggest grammar"
                       onClick={() => void handleImproveVocabulary(VOCABULARY_IMPROVEMENT_MODES.EXTRA_INFO_ONLY)}
                       startIcon={<AutoFixNormalIcon sx={{ fontSize: 14 }} />}
-                      sx={{ py: 0.5, px: 1.25, color: "#65eaa0" }}
+                      sx={{ py: 0.5, px: 1.25, ...(isCoastal ? { fontSize: 15, minHeight: 44 } : {}), color: (isCoastal ? coastal.colors.success : "#65eaa0") }}
                     >
                       Suggest
                     </CustomButton>
@@ -485,14 +498,14 @@ const AddEditVocabularyModal: React.FC<AddEditVocabularyModalProps> = ({
                   fullWidth
                   multiline
                   minRows={3}
-                  sx={textFieldStyles}
+                  sx={fieldStyles}
                 />
               </Box>
             </Box>
 
-            <Box sx={panelStyles}>
-              <Typography sx={sectionLabelStyles}>Study settings</Typography>
-              <Typography sx={{ color: "#7f8db1", fontSize: "0.72rem", mt: 0.55, mb: 2 }}>
+            <Box sx={sectionPanelStyles}>
+              <Typography sx={sectionStyles}>Study settings</Typography>
+              <Typography sx={{ color: (isCoastal ? coastal.colors.secondary : "#7f8db1"), ...(isCoastal ? coastal.type.helper : { fontSize: "0.72rem" }), mt: 0.55, mb: 2 }}>
                 Choose when this word enters your review flow.
               </Typography>
 
@@ -501,19 +514,28 @@ const AddEditVocabularyModal: React.FC<AddEditVocabularyModalProps> = ({
                   checked={inLearn}
                   onChange={(event) => setInLearn(event.target.checked)}
                   inputProps={{ "aria-label": "In Learning" }}
-                  sx={{ p: 0.5, color: "#6f7fa7", "&.Mui-checked": { color: "#38e07b" } }}
+                  sx={{
+                    p: 0.5,
+                    color: isCoastal ? coastal.colors.controlBorder : "#6f7fa7",
+                    "&.Mui-checked": isCoastal ? {
+                      color: coastal.colors.text,
+                      backgroundColor: coastal.colors.selected,
+                      borderRadius: coastal.radius.small,
+                      "&:hover": { backgroundColor: coastal.colors.selected },
+                    } : { color: "#38e07b" },
+                  }}
                 />
                 <Box>
-                  <Typography sx={{ fontSize: "0.8rem", fontWeight: 700 }}>Add to learning</Typography>
-                  <Typography sx={{ color: "#7f8db1", fontSize: "0.66rem", mt: 0.25 }}>
+                  <Typography sx={{ ...(isCoastal ? coastal.type.label : { fontSize: "0.8rem" }), fontWeight: 700 }}>Add to learning</Typography>
+                  <Typography sx={{ color: (isCoastal ? coastal.colors.secondary : "#7f8db1"), ...(isCoastal ? coastal.type.helper : { fontSize: "0.66rem" }), mt: 0.25 }}>
                     {inLearn ? "Active in your study set." : "Saved, but outside the study set."}
                   </Typography>
                 </Box>
               </Box>
 
               <Box sx={{ mt: 2.5 }}>
-                <Typography sx={{ color: "#a8b6d8", fontSize: "0.72rem", mb: 0.35 }}>Study priority</Typography>
-                <Typography sx={{ color: "#7180a7", fontSize: "0.64rem", mb: 1 }}>0 = sooner · 9 = later</Typography>
+                <Typography sx={{ color: (isCoastal ? coastal.colors.secondary : "#a8b6d8"), ...(isCoastal ? coastal.type.label : { fontSize: "0.72rem" }), mb: 0.35 }}>Study priority</Typography>
+                <Typography sx={{ color: (isCoastal ? coastal.colors.secondary : "#7180a7"), ...(isCoastal ? coastal.type.helper : { fontSize: "0.64rem" }), mb: 1 }}>0 = sooner · 9 = later</Typography>
                 <Box
                   role="group"
                   aria-label="Priority (0-9)"
@@ -529,16 +551,17 @@ const AddEditVocabularyModal: React.FC<AddEditVocabularyModalProps> = ({
                       onClick={() => setPriorityLearn(priority)}
                       sx={{
                         minWidth: 0,
-                        height: 34,
+                        height: isCoastal ? 44 : 34,
                         p: 0,
-                        borderRadius: 1,
-                        border: priorityLearn === priority ? "1px solid #38e07b" : dialogBorder,
-                        color: priorityLearn === priority ? "#071b11" : "#8593b7",
-                        backgroundColor: priorityLearn === priority ? "#38e07b" : "rgba(255,255,255,.02)",
+                        borderRadius: isCoastal ? coastal.radius.small : 1,
+                        border: isCoastal ? coastalControlBorder : priorityLearn === priority ? "1px solid #38e07b" : border,
+                        color: priorityLearn === priority ? (isCoastal ? coastal.colors.text : "#071b11") : (isCoastal ? coastal.colors.secondary : "#8593b7"),
+                        backgroundColor: priorityLearn === priority ? (isCoastal ? coastal.colors.selected : "#38e07b") : (isCoastal ? coastal.colors.surface : "rgba(255,255,255,.02)"),
                         font: "inherit",
-                        fontSize: "0.68rem",
+                        ...(isCoastal ? coastal.type.label : { fontSize: "0.68rem" }),
                         fontWeight: priorityLearn === priority ? 700 : 400,
                         cursor: "pointer",
+                        ...(isCoastal ? { "&:hover": { backgroundColor: priorityLearn === priority ? coastal.colors.selected : coastal.colors.hover }, "&:focus-visible": coastalFocus } : {}),
                       }}
                     >
                       {priority}
@@ -550,7 +573,7 @@ const AddEditVocabularyModal: React.FC<AddEditVocabularyModalProps> = ({
           </Box>
 
           {error && (
-            <Typography role="alert" sx={{ color: "#fda4af", fontSize: "0.8rem", mt: 2 }}>
+            <Typography role="alert" sx={{ color: (isCoastal ? coastal.colors.error : "#fda4af"), ...(isCoastal ? coastal.type.label : { fontSize: "0.8rem" }), mt: 2 }}>
               {error}
             </Typography>
           )}
@@ -559,6 +582,7 @@ const AddEditVocabularyModal: React.FC<AddEditVocabularyModalProps> = ({
         <Box
           component="footer"
           sx={{
+            ...(isCoastal ? { flexShrink: 0, "& .MuiButton-root": { ...coastal.type.form, minHeight: 50, px: { xs: 2, sm: 3 } } } : {}),
             display: "flex",
             alignItems: { xs: "stretch", sm: "center" },
             justifyContent: "space-between",
@@ -566,8 +590,8 @@ const AddEditVocabularyModal: React.FC<AddEditVocabularyModalProps> = ({
             gap: 2,
             px: { xs: 2.25, sm: 3.5 },
             py: 2,
-            borderTop: dialogBorder,
-            backgroundColor: "rgba(5, 10, 38, 0.52)",
+            borderTop: border,
+            backgroundColor: (isCoastal ? coastal.colors.surface : "rgba(5, 10, 38, 0.52)"),
           }}
         >
           <Box>
@@ -577,16 +601,16 @@ const AddEditVocabularyModal: React.FC<AddEditVocabularyModalProps> = ({
                 variant="secondary"
                 startIcon={<DeleteOutlineIcon fontSize="small" />}
                 onClick={() => void onDelete()}
-                sx={{ color: "#fda4af" }}
+                sx={{ color: (isCoastal ? coastal.colors.error : "#fda4af") }}
               >
                 Delete
               </CustomButton>
             )}
           </Box>
 
-          <Box sx={{ display: "flex", justifyContent: "flex-end", alignItems: "center", gap: 1 }}>
+          <Box sx={{ display: "flex", justifyContent: "flex-end", alignItems: "center", gap: 1, ...(isCoastal ? { flexWrap: "wrap" } : {}) }}>
             {!canSave && !isSaving && (
-              <Typography sx={{ color: "#7180a7", fontSize: "0.68rem", mr: 0.5 }}>
+              <Typography sx={{ color: (isCoastal ? coastal.colors.secondary : "#7180a7"), ...(isCoastal ? coastal.type.helper : { fontSize: "0.68rem" }), mr: 0.5 }}>
                 Add a word and translation to continue.
               </Typography>
             )}
@@ -594,7 +618,7 @@ const AddEditVocabularyModal: React.FC<AddEditVocabularyModalProps> = ({
               Cancel
             </CustomButton>
             {isSaving ? (
-              <Box role="status" sx={{ display: "flex", alignItems: "center", gap: 1, color: "#65eaa0", fontSize: "0.75rem", px: 1.5 }}>
+              <Box role="status" sx={{ display: "flex", alignItems: "center", gap: 1, color: (isCoastal ? coastal.colors.success : "#65eaa0"), ...(isCoastal ? coastal.type.helper : { fontSize: "0.75rem" }), px: 1.5 }}>
                 <CircularProgress size={16} color="inherit" />
                 Saving…
               </Box>

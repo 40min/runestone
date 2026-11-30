@@ -111,6 +111,8 @@ describe('App', () => {
     const user = userEvent.setup();
     render(<App />, { wrapper });
 
+    const analyzerTab = screen.getAllByRole('button', { name: 'Analyzer' })[0];
+    expect(analyzerTab).toHaveStyle({ backgroundColor: '#E3D6C3' });
     expect(screen.getAllByText('Recall')).toHaveLength(2);
     await user.click(screen.getAllByRole('button', { name: 'Recall' })[0]);
 

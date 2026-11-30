@@ -68,7 +68,7 @@ describe("VocabularyStatsModal", () => {
 
   it("builds the donut gradient from every learned bucket", () => {
     expect(buildLearnedDistributionGradient([50, 25, 15, 10])).toBe(
-      "conic-gradient(#6366f1 0% 50%, #22d3ee 50% 75%, #a78bfa 75% 90%, #34d399 90% 100%)"
+      "conic-gradient(#94A58B 0% 50%, #8BAEBB 50% 75%, #AD9DBD 75% 90%, #78A99D 90% 100%)"
     );
   });
 
@@ -149,7 +149,7 @@ describe("VocabularyStatsModal", () => {
     }
   });
 
-  it("maps highest priority to alert red and lowest priority to green", () => {
+  it("maps highest priority to muted terracotta and lowest priority to sage", () => {
     mockUseDistribution.mockReturnValue({
       data: {
         priority_distribution: makePriorityDistribution([1, 0, 0, 0, 0, 0, 0, 0, 0, 1]),
@@ -161,8 +161,8 @@ describe("VocabularyStatsModal", () => {
 
     renderModal();
 
-    expect(screen.getByTestId("priority-bar-0")).toHaveAttribute("data-color", "#b91c1c");
-    expect(screen.getByTestId("priority-bar-9")).toHaveAttribute("data-color", "#4ade80");
+    expect(screen.getByTestId("priority-bar-0")).toHaveAttribute("data-color", "#AB6257");
+    expect(screen.getByTestId("priority-bar-9")).toHaveAttribute("data-color", "#799F88");
   });
 
   it("shows all bucket labels in the legend (including zero-count)", () => {

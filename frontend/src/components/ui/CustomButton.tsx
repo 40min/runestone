@@ -1,6 +1,8 @@
 import React from 'react';
-import { Button } from '@mui/material';
+import { Button, useTheme } from '@mui/material';
 import type { SxProps, Theme } from '@mui/material';
+
+import { coastal } from '../../theme/coastalStone';
 
 interface CustomButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary' | 'tab' | 'save';
@@ -30,6 +32,7 @@ const CustomButton = ({
   color: _, // Omit from props spread to avoid MUI conflict
   ...props
 }: CustomButtonProps) => {
+  const theme = useTheme();
   const getVariantStyles = (): SxProps<Theme> => {
     const baseStyles: SxProps<Theme> = {
       fontWeight: 'medium',
@@ -131,6 +134,21 @@ const CustomButton = ({
       fullWidth={fullWidth}
       sx={{
         ...getVariantStyles(),
+        ...(theme.coastalStone ? {
+          fontFamily: coastal.fonts.ui,
+          borderRadius: coastal.radius.control,
+          color: coastal.colors.text,
+          backgroundColor: variant === 'primary' || variant === 'save' ? coastal.colors.primary : 'transparent',
+          boxShadow: 'none',
+          transition: 'background-color 160ms ease',
+          '&:hover': {
+            color: coastal.colors.text,
+            backgroundColor: variant === 'primary' || variant === 'save' ? coastal.colors.primaryHover : coastal.colors.hover,
+            opacity: 1, transform: 'none', boxShadow: 'none',
+          },
+          '&:active': { backgroundColor: variant === 'primary' || variant === 'save' ? coastal.colors.primaryPressed : coastal.colors.secondaryActionPressed, transform: 'none' },
+          '&.Mui-disabled': { color: coastal.colors.disabled, backgroundColor: coastal.colors.disabledSurface },
+        } : {}),
         ...(sx || {}),
       } as SxProps<Theme>}
       {...props}
