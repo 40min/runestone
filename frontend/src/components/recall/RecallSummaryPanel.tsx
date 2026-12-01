@@ -1,4 +1,9 @@
 import {
+  CheckCircleOutline,
+  Refresh,
+  ShieldOutlined,
+} from "@mui/icons-material";
+import {
   Box,
   Chip,
   CircularProgress,
@@ -6,13 +11,8 @@ import {
   Tooltip,
   Typography,
 } from "@mui/material";
-import {
-  CheckCircleOutline,
-  Refresh,
-  ShieldOutlined,
-} from "@mui/icons-material";
-import { CustomButton } from "../ui";
 import { coastal, coastalBorder } from "../../theme/coastalStone";
+import { CustomButton } from "../ui";
 
 const REFRESH_TOOLTIP =
   "Refresh selection: lowers the priority of all current words and replaces the selection.";
@@ -150,11 +150,11 @@ const RecallSummaryPanel = ({
               ...coastal.type.action,
               borderRadius: coastal.layout.actionRadius,
               border: coastalBorder,
-              backgroundColor: coastal.colors.oliveAction,
+              backgroundColor: coastal.colors.primary,
               "&:hover": {
-                backgroundColor: coastal.colors.oliveActionHover,
+                backgroundColor: coastal.colors.primaryHover,
               },
-              "&:active": { backgroundColor: coastal.colors.oliveActionPressed },
+              "&:active": { backgroundColor: coastal.colors.primaryPressed },
             }}
           >
             Refresh selection

@@ -1,7 +1,8 @@
-import { useCallback, useState } from 'react';
-import { Box, Typography, Button } from '@mui/material';
 import { Refresh } from '@mui/icons-material';
+import { Box, Button, Typography } from '@mui/material';
+import { useCallback, useState } from 'react';
 import { useRegisterSW } from 'virtual:pwa-register/react';
+import { coastal, coastalBorder } from '../theme/coastalStone';
 
 /**
  * Registers the generated service worker and offers a user-controlled update
@@ -37,10 +38,10 @@ const PwaUpdatePrompt = () => {
         left: '50%',
         transform: 'translateX(-50%)',
         zIndex: 2100,
-        backgroundColor: '#1e3a8a',
-        border: '1px solid #3b82f6',
+        backgroundColor: coastal.colors.infoSurface,
+        border: coastalBorder,
         borderRadius: '8px',
-        boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
+        boxShadow: 'none',
         p: 2,
         display: 'flex',
         alignItems: 'center',
@@ -53,9 +54,8 @@ const PwaUpdatePrompt = () => {
         <Typography
           variant="body2"
           sx={{
-            color: '#ffffff',
-            lineHeight: 1.5,
-            fontSize: '0.875rem',
+            color: coastal.colors.text,
+            ...coastal.type.meta,
             fontWeight: 500,
           }}
         >
@@ -66,10 +66,10 @@ const PwaUpdatePrompt = () => {
         size="small"
         onClick={() => setDismissed(true)}
         sx={{
-          color: 'rgba(255, 255, 255, 0.7)',
+          color: coastal.colors.secondary,
           '&:hover': {
-            color: '#ffffff',
-            backgroundColor: 'rgba(255, 255, 255, 0.1)',
+            color: coastal.colors.text,
+            backgroundColor: coastal.colors.hover,
           },
         }}
       >
@@ -81,10 +81,10 @@ const PwaUpdatePrompt = () => {
         startIcon={<Refresh />}
         onClick={handleReload}
         sx={{
-          backgroundColor: '#38e07b',
-          color: '#060b26',
+          backgroundColor: coastal.colors.primary,
+          color: coastal.colors.text,
           fontWeight: 700,
-          '&:hover': { backgroundColor: '#5af09a' },
+          '&:hover': { backgroundColor: coastal.colors.primaryHover },
         }}
       >
         Reload

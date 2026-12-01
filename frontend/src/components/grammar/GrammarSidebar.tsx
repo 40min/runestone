@@ -51,7 +51,7 @@ const selectedCheatsheetSx = {
 const cheatsheetTextSx = {
   "& .MuiListItemText-primary": {
     color: "inherit",
-    fontSize: "0.92rem",
+    ...coastal.type.meta,
     fontWeight: 500,
   },
 };
@@ -218,7 +218,7 @@ function GrammarSidebar({
           },
           "& .MuiInputBase-input": {
             ...coastalFieldStyles["& .MuiInputBase-input"],
-            fontSize: "0.9rem",
+            ...coastal.type.meta,
             py: 1.15,
           },
         }}
@@ -229,7 +229,7 @@ function GrammarSidebar({
       ) : cheatsheets.length > 0 &&
         generalCheatsheets.length === 0 &&
         sortedCategoryKeys.length === 0 ? (
-        <Typography sx={{ px: 1, py: 2, color: coastal.colors.secondary, fontSize: "0.88rem" }}>
+        <Typography sx={{ px: 1, py: 2, color: coastal.colors.secondary, ...coastal.type.meta }}>
           No cheatsheets match “{filterQuery}”.
         </Typography>
       ) : (
@@ -270,7 +270,7 @@ function GrammarSidebar({
                     primaryTypographyProps={{
                       fontWeight: 700,
                       textTransform: "capitalize",
-                      fontSize: "0.94rem",
+                      ...coastal.type.meta,
                     }}
                     sx={cheatsheetTextSx}
                   />
@@ -312,7 +312,7 @@ function GrammarSidebar({
         }}
       >
         <Layers3 size={16} aria-hidden="true" />
-        <Typography sx={{ fontSize: "0.82rem" }}>
+        <Typography sx={{ ...coastal.type.meta }}>
           {filterQuery.trim()
             ? `${visibleCheatsheetCount} matching ${
                 visibleCheatsheetCount === 1 ? "cheatsheet" : "cheatsheets"

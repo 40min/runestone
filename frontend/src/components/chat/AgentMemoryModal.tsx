@@ -1,52 +1,51 @@
-import { coastal, coastalBorder } from "../../theme/coastalStone";
-import React, { useState, useEffect, useCallback, useRef } from "react";
-import {
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
-  Box,
-  Typography,
-  IconButton,
-  Chip,
-  Card,
-  CardContent,
-  CardActions,
-  CircularProgress,
-  FormControl,
-  Collapse,
-  InputLabel,
-  Select,
-  MenuItem,
-  TextField,
-  Tooltip,
-  Divider,
-} from "@mui/material";
-import CloseIcon from "@mui/icons-material/Close";
 import AddIcon from "@mui/icons-material/Add";
+import CalendarTodayOutlinedIcon from "@mui/icons-material/CalendarTodayOutlined";
+import CheckIcon from "@mui/icons-material/Check";
+import CloseIcon from "@mui/icons-material/Close";
+import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import DeleteIcon from "@mui/icons-material/Delete";
 import EditIcon from "@mui/icons-material/Edit";
-import CheckIcon from "@mui/icons-material/Check";
 import ExpandLessIcon from "@mui/icons-material/ExpandLess";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import TuneIcon from "@mui/icons-material/Tune";
-import PsychologyIcon from "@mui/icons-material/Psychology";
-import ContentCopyIcon from "@mui/icons-material/ContentCopy";
-import CalendarTodayOutlinedIcon from "@mui/icons-material/CalendarTodayOutlined";
 import LightbulbOutlinedIcon from "@mui/icons-material/LightbulbOutlined";
+import PsychologyIcon from "@mui/icons-material/Psychology";
+import TuneIcon from "@mui/icons-material/Tune";
 import {
-  analyzerShellGradients,
-  buildAnalyzerShellSx,
-  CustomButton,
-  TabNavigation,
-} from "../ui";
+  Box,
+  Card,
+  CardActions,
+  CardContent,
+  Chip,
+  CircularProgress,
+  Collapse,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  Divider,
+  FormControl,
+  IconButton,
+  InputLabel,
+  MenuItem,
+  Select,
+  TextField,
+  Tooltip,
+  Typography,
+} from "@mui/material";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import useMemoryItems, {
-  type MemoryItem,
   type MemoryCategory,
+  type MemoryItem,
   type MemoryItemCreate,
   type MemorySortBy,
   type SortDirection,
 } from "../../hooks/useMemoryItems";
+import { coastal, coastalBorder } from "../../theme/coastalStone";
+import {
+  analyzerShellSx,
+  CustomButton,
+  TabNavigation,
+} from "../ui";
 
 interface AgentMemoryModalProps {
   open: boolean;
@@ -566,7 +565,7 @@ const AgentMemoryModal: React.FC<AgentMemoryModalProps> = ({
         PaperProps={{
           ref: dialogPaperRef,
           sx: {
-            ...buildAnalyzerShellSx(analyzerShellGradients.results),
+            ...analyzerShellSx,
             width: { xs: "calc(100vw - 16px)", sm: "calc(100vw - 48px)", lg: "1220px" },
             maxWidth: "1220px",
             maxHeight: { xs: "calc(100vh - 16px)", sm: "calc(100vh - 40px)" },
@@ -988,7 +987,7 @@ const AgentMemoryModal: React.FC<AgentMemoryModalProps> = ({
                   borderRadius: 1,
                 }}
               >
-                <Typography sx={{ color: coastal.colors.success, fontSize: "0.9rem" }}>{syncNotice}</Typography>
+                <Typography sx={{ color: coastal.colors.success, ...coastal.type.meta }}>{syncNotice}</Typography>
               </Box>
             )}
 
@@ -997,7 +996,7 @@ const AgentMemoryModal: React.FC<AgentMemoryModalProps> = ({
                 <Typography variant="body1" sx={{ color: MEMORY_PRIMARY_TEXT }}>
                   No memory items found in this category.
                 </Typography>
-                <Typography variant="body2" sx={{ color: MEMORY_SECONDARY_TEXT, fontSize: "0.85rem" }}>
+                <Typography variant="body2" sx={{ color: MEMORY_SECONDARY_TEXT, ...coastal.type.meta }}>
                   The agent will add information here as you chat.
                 </Typography>
               </Box>
@@ -1289,7 +1288,7 @@ const AgentMemoryModal: React.FC<AgentMemoryModalProps> = ({
         onClose={() => setIsFormOpen(false)}
         PaperProps={{
           sx: {
-            ...buildAnalyzerShellSx(analyzerShellGradients.processing),
+            ...analyzerShellSx,
             width: { xs: "calc(100vw - 32px)", sm: 480 },
             color: MEMORY_PRIMARY_TEXT,
             fontFamily: MEMORY_FONT_FAMILY,

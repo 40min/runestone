@@ -140,7 +140,7 @@ const RecallDeliverySchedule = ({
       <Typography
         id="recall-delivery-schedule-title"
         component="h3"
-        sx={{ color: coastal.colors.text, fontFamily: coastal.fonts.heading, fontSize: "1.3rem", fontWeight: 700 }}
+        sx={{ color: coastal.colors.text, fontFamily: coastal.fonts.ui, ...coastal.type.heading }}
       >
         Delivery schedule
       </Typography>

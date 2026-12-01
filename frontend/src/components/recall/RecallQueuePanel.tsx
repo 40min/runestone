@@ -112,7 +112,7 @@ const RecallQueuePanel = ({
       <Typography
         id="recall-queue-title"
         component="h3"
-        sx={{ color: coastal.colors.text, fontFamily: coastal.fonts.heading, fontSize: "1.3rem", fontWeight: 700 }}
+        sx={{ color: coastal.colors.text, fontFamily: coastal.fonts.ui, ...coastal.type.heading }}
       >
         Selected words
       </Typography>

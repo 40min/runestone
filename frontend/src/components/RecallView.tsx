@@ -1,19 +1,19 @@
+import { Box, CircularProgress, Stack, Typography } from "@mui/material";
 import { useState } from "react";
-import { Box, CircularProgress, Stack, ThemeProvider, Typography } from "@mui/material";
 import { useRecall } from "../hooks/useRecall";
 import type { SavedVocabularyItem } from "../hooks/useVocabulary";
+import { coastal } from "../theme/coastalStone";
 import { useApi } from "../utils/api";
+import AddEditVocabularyModal from "./AddEditVocabularyModal";
+import RecallDeliverySchedule from "./recall/RecallDeliverySchedule";
+import RecallQueuePanel from "./recall/RecallQueuePanel";
+import RecallSummaryPanel from "./recall/RecallSummaryPanel";
 import {
   CustomButton,
   ErrorAlert,
   SectionTitle,
   Snackbar,
 } from "./ui";
-import AddEditVocabularyModal from "./AddEditVocabularyModal";
-import RecallQueuePanel from "./recall/RecallQueuePanel";
-import RecallSummaryPanel from "./recall/RecallSummaryPanel";
-import RecallDeliverySchedule from "./recall/RecallDeliverySchedule";
-import { coastal, coastalTheme } from "../theme/coastalStone";
 
 const RecallViewContent = () => {
   const {
@@ -251,11 +251,11 @@ const RecallViewContent = () => {
 };
 
 const RecallView = () => (
-  <ThemeProvider theme={coastalTheme}>
+
     <Box sx={{ fontFamily: coastal.fonts.ui, color: coastal.colors.text }}>
       <RecallViewContent />
     </Box>
-  </ThemeProvider>
+
 );
 
 export default RecallView;

@@ -1,10 +1,10 @@
-import React from 'react';
 import ClearIcon from '@mui/icons-material/Clear';
-import { Box, IconButton, InputAdornment, TextField, useTheme } from '@mui/material';
 import type { SxProps, Theme } from '@mui/material';
+import { Box, IconButton, InputAdornment, TextField } from '@mui/material';
+import React from 'react';
 import CustomButton from './CustomButton';
 
-import { coastal } from "../../theme/coastalStone";
+import { coastal, coastalFieldStyles } from "../../theme/coastalStone";
 
 interface SearchInputProps {
   value: string;
@@ -31,7 +31,6 @@ const SearchInput: React.FC<SearchInputProps> = ({
   clearLabel = "Clear search",
   ariaLabel,
 }) => {
-  const theme = useTheme();
   const showClearButton = Boolean(onClear && value);
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "Enter" && onSearch) {
@@ -61,7 +60,7 @@ const SearchInput: React.FC<SearchInputProps> = ({
                   edge="end"
                   onClick={onClear}
                   size="small"
-                  sx={{ color: theme.coastalStone ? coastal.colors.secondary : "#9ca3af" }}
+                  sx={{ color: coastal.colors.secondary }}
                 >
                   <ClearIcon fontSize="small" />
                 </IconButton>
@@ -69,25 +68,7 @@ const SearchInput: React.FC<SearchInputProps> = ({
             ) : undefined,
           },
         }}
-        sx={{
-          "& .MuiOutlinedInput-root": {
-            backgroundColor: "#1f2937",
-            color: "white",
-            "& fieldset": {
-              borderColor: "#374151",
-            },
-            "&:hover fieldset": {
-              borderColor: "#4b5563",
-            },
-            "&.Mui-focused fieldset": {
-              borderColor: "#60a5fa",
-            },
-          },
-          "& .MuiInputBase-input::placeholder": {
-            color: "#9ca3af",
-          },
-          ...inputSx,
-        }}
+        sx={[coastalFieldStyles, ...(Array.isArray(inputSx) ? inputSx : [inputSx])]}
       />
       {onSearch && (
         <CustomButton variant="primary" onClick={onSearch} sx={{ ml: 1 }}>

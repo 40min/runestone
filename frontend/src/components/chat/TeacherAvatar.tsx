@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Box } from "@mui/material";
 import { alpha } from "@mui/material/styles";
+import { coastal } from "../../theme/coastalStone";
 import bjornConcerned from "../../assets/emotions/bjorn_concerned.png";
 import bjornHappy from "../../assets/emotions/bjorn_happy.png";
 import bjornHopeful from "../../assets/emotions/bjorn_hopeful.png";
@@ -100,6 +101,7 @@ export const TeacherAvatar: React.FC<TeacherAvatarProps> = ({
   const normalizedEmotion = normalizeTeacherEmotion(emotion);
   const avatarSrc = src ?? emotionAvatars[normalizedEmotion];
   const avatarChrome = avatarChromeByEmotion[normalizedEmotion];
+  const availabilityColor = isBackendAvailable ? coastal.colors.brandMark : coastal.colors.error;
   const [activeSrc, setActiveSrc] = useState<string | null>(avatarSrc ?? null);
   const [previousSrc, setPreviousSrc] = useState<string | null>(null);
   const [isCrossfading, setIsCrossfading] = useState(false);
@@ -269,11 +271,11 @@ export const TeacherAvatar: React.FC<TeacherAvatarProps> = ({
             width: Math.max(9, Math.floor(size * 0.22)),
             height: Math.max(9, Math.floor(size * 0.22)),
             borderRadius: "50%",
-            backgroundColor: isBackendAvailable ? "var(--primary-color)" : "#ef4444",
-            border: "2px solid #060b26",
-            boxShadow: isBackendAvailable
-              ? "0 0 0 1px rgba(56, 224, 123, 0.28), 0 0 10px rgba(56, 224, 123, 0.56)"
-              : "0 0 0 1px rgba(239, 68, 68, 0.25), 0 0 10px rgba(239, 68, 68, 0.56)",
+            background: isBackendAvailable
+              ? `radial-gradient(circle at 30% 25%, ${coastal.colors.successSurface}, ${coastal.colors.brandMark} 68%, ${coastal.colors.success})`
+              : coastal.colors.error,
+            border: `2px solid ${coastal.colors.surface}`,
+            boxShadow: `0 0 0 1px ${alpha(availabilityColor, 0.24)}, 0 0 18px ${alpha(availabilityColor, 0.56)}`,
           }}
         />
       )}

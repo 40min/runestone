@@ -512,7 +512,7 @@ describe("VocabularyView", () => {
     const searchButton = screen.getByRole("button", { name: /search/i });
     expect(searchButton).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Add word" }))
-      .toHaveStyle({ backgroundColor: "#E8DDCC" });
+      .toHaveStyle({ backgroundColor: "#CBD1AF" });
   });
 
   it("calls useRecentVocabulary when search button is clicked", () => {

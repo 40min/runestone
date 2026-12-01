@@ -1,20 +1,20 @@
-import Header from "./components/Header";
+import { Box, Typography } from "@mui/material";
+import { BrainCircuit } from "lucide-react";
+import { useEffect, useState } from "react";
+import ChatView from "./components/ChatView";
 import FileUpload from "./components/FileUpload";
+import GrammarView from "./components/GrammarView";
+import Header from "./components/Header";
+import RecallView from "./components/RecallView";
 import ResultsDisplay from "./components/ResultsDisplay";
 import VocabularyView from "./components/VocabularyView";
-import RecallView from "./components/RecallView";
-import GrammarView from "./components/GrammarView";
-import ChatView from "./components/ChatView";
 import Login from "./components/auth/Login";
-import Register from "./components/auth/Register";
 import Profile from "./components/auth/Profile";
-import useImageProcessing from "./hooks/useImageProcessing";
-import { useState, useEffect } from "react";
-import { BrainCircuit } from "lucide-react";
-import { Box, ThemeProvider } from "@mui/material";
+import Register from "./components/auth/Register";
+import { analyzerShellSx } from "./components/ui";
 import { useAuth } from "./context/AuthContext";
-import { analyzerShellGradients, buildAnalyzerShellSx } from "./components/ui";
-import { coastal, coastalTheme } from "./theme/coastalStone";
+import useImageProcessing from "./hooks/useImageProcessing";
+import { coastal } from "./theme/coastalStone";
 import type { ViewType } from "./types/navigation";
 
 type AuthView = "login" | "register";
@@ -127,12 +127,8 @@ function App() {
 
   return (
     <div
-      className={`${currentView === "chat" ? "h-dvh overflow-hidden" : "min-h-screen"} bg-[#060b26]`}
-      style={
-        currentView === "vocabulary" || currentView === "analyzer" || currentView === "recall" || currentView === "grammar" || currentView === "chat" || currentView === "profile"
-          ? { backgroundColor: coastal.colors.background }
-          : undefined
-      }
+      className={`${currentView === "chat" ? "h-dvh overflow-hidden" : "min-h-screen"}`}
+      style={{ backgroundColor: coastal.colors.background, fontFamily: coastal.fonts.ui, color: coastal.colors.text }}
     >
       <div className="layout-container flex h-full grow flex-col">
         <Header currentView={currentView} onViewChange={setCurrentView} />
@@ -148,21 +144,21 @@ function App() {
             }
           >
             {currentView === "analyzer" ? (
-              <ThemeProvider theme={coastalTheme}>
+              <>
                 <div className="space-y-3 text-left">
-                  <h2
-                    className="text-4xl font-bold tracking-tight sm:text-5xl"
-                    style={{ fontFamily: coastal.fonts.heading }}
+                  <Typography
+                    component="h2"
+                    sx={{ ...coastal.type.hero, fontFamily: coastal.fonts.heading }}
                   >
                     Analyze Your Swedish Textbook Page
-                  </h2>
-                  <p
-                    className="max-w-3xl text-lg leading-8"
-                    style={{ color: coastal.colors.secondary }}
+                  </Typography>
+                  <Typography
+                    className="max-w-3xl"
+                    sx={{ ...coastal.type.description, color: coastal.colors.secondary }}
                   >
                     Upload an image to get an instant analysis of the text,
                     grammar, and vocabulary.
-                  </p>
+                  </Typography>
                 </div>
 
                 {!hasAnalyzerContent ? (
@@ -185,7 +181,7 @@ function App() {
                         px: 5,
                         position: "relative",
                         overflow: "hidden",
-                        ...buildAnalyzerShellSx(analyzerShellGradients.emptyState),
+                        ...analyzerShellSx,
                       }}
                     >
                       <div className="relative z-10 space-y-4">
@@ -236,19 +232,19 @@ function App() {
                     </div>
                   </div>
                 )}
-              </ThemeProvider>
+              </>
             ) : currentView === "vocabulary" ? (
               <VocabularyView />
             ) : currentView === "recall" ? (
               <RecallView />
             ) : currentView === "grammar" ? (
-              <ThemeProvider theme={coastalTheme}>
-                <GrammarView />
-              </ThemeProvider>
+
+              <GrammarView />
+
             ) : currentView === "chat" ? (
-              <ThemeProvider theme={coastalTheme}>
-                <ChatView />
-              </ThemeProvider>
+
+              <ChatView />
+
             ) : (
               <Profile />
             )}

@@ -1,4 +1,3 @@
-import React, { useEffect, useRef, useState } from "react";
 import {
   Box,
   Dialog,
@@ -18,6 +17,7 @@ import {
   X,
   ZoomIn,
 } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   coastal,
   coastalBorder,
@@ -26,8 +26,7 @@ import {
 } from "../theme/coastalStone";
 import {
   CustomButton,
-  analyzerShellGradients,
-  buildAnalyzerShellSx,
+  analyzerShellSx,
 } from "./ui";
 
 const modeSelectSx = {
@@ -242,7 +241,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
             position: "relative",
             p: { xs: 2, md: 2.25 },
             overflow: "hidden",
-            ...buildAnalyzerShellSx(analyzerShellGradients.uploadCompact),
+            ...analyzerShellSx,
           }}
         >
           <DimmedContent
@@ -306,14 +305,13 @@ const FileUpload: React.FC<FileUploadProps> = ({
                 sx={{
                   color: coastal.colors.text,
                   fontWeight: 800,
-                  lineHeight: 1.25,
-                  fontSize: "1rem",
+                  ...coastal.type.body,
                   wordBreak: "break-word",
                 }}
               >
                 {selectedFile?.name ?? "No file selected"}
               </Typography>
-              <Typography sx={{ color: coastal.colors.secondary, mt: 0.6, fontSize: "0.9rem" }}>
+              <Typography sx={{ color: coastal.colors.secondary, mt: 0.6, ...coastal.type.meta }}>
                 {selectedFile ? "Uploaded" : "Upload a textbook page"}
               </Typography>
             </Box>
@@ -325,7 +323,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
               mt: 2.25,
             }}
           >
-            <Typography sx={{ color: coastal.colors.secondary, mb: 0.75, fontSize: "0.85rem" }}>
+            <Typography sx={{ color: coastal.colors.secondary, mb: 0.75, ...coastal.type.meta }}>
               Analysis mode
             </Typography>
             <FormControl fullWidth>
@@ -406,7 +404,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
     <Box
       sx={{
         p: { xs: 2, sm: 3 },
-        ...buildAnalyzerShellSx(analyzerShellGradients.uploadFull),
+        ...analyzerShellSx,
       }}
     >
       <Box
@@ -487,7 +485,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
             mt: 2,
             minWidth: 150,
             height: "3rem",
-            fontSize: "1rem",
+            ...coastal.type.body,
             borderRadius: coastal.radius.control,
           }}
         >
@@ -496,7 +494,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
       </Box>
 
       <Box sx={{ mt: 2 }}>
-        <Typography sx={{ color: coastal.colors.secondary, mb: 0.75, fontSize: "0.85rem" }}>
+        <Typography sx={{ color: coastal.colors.secondary, mb: 0.75, ...coastal.type.meta }}>
           Analysis mode
         </Typography>
         <FormControl fullWidth>
@@ -513,7 +511,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
           </Select>
         </FormControl>
 
-        <Typography sx={{ mt: 1, color: coastal.colors.secondary, fontSize: "0.92rem" }}>
+        <Typography sx={{ mt: 1, color: coastal.colors.secondary, ...coastal.type.meta }}>
           {modeDescription}
         </Typography>
       </Box>
@@ -543,7 +541,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
           gap: 0.75,
           color: coastal.colors.secondary,
           textAlign: "center",
-          fontSize: "0.9rem",
+          ...coastal.type.meta,
           px: 1,
         }}
       >

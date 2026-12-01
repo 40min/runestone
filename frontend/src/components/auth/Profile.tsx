@@ -1,15 +1,15 @@
-import React, { useState, useEffect } from "react";
-import type { FormEvent } from "react";
-import { Box, ThemeProvider, Typography } from "@mui/material";
 import type { SxProps, Theme } from "@mui/material";
+import { Box, Typography } from "@mui/material";
+import type { FormEvent } from "react";
+import React, { useEffect, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import { useAuthActions } from "../../hooks/useAuth";
+import { coastal, coastalBorder } from "../../theme/coastalStone";
 import { ErrorAlert } from "../ui";
 import AuthButton from "./AuthButton";
 import AuthTextField from "./AuthTextField";
 import LanguageAutocomplete from "./LanguageAutocomplete";
 import TimezoneAutocomplete, { isValidTimezone } from "./TimezoneAutocomplete";
-import { coastal, coastalBorder, coastalTheme } from "../../theme/coastalStone";
 
 const profileFontFamily = coastal.fonts.ui;
 
@@ -129,7 +129,7 @@ const Profile: React.FC = () => {
   }
 
   return (
-    <ThemeProvider theme={coastalTheme}>
+
       <Box
         component="form"
         onSubmit={handleSubmit}
@@ -153,10 +153,8 @@ const Profile: React.FC = () => {
           sx={{
             color: coastal.colors.text,
             fontFamily: coastal.fonts.heading,
-            fontSize: { xs: "2.5rem", sm: "3.25rem" },
+            ...coastal.type.hero,
             fontWeight: 700,
-            letterSpacing: "-0.055em",
-            lineHeight: 1,
             textAlign: "center",
             mb: 0.5,
           }}
@@ -276,15 +274,15 @@ const Profile: React.FC = () => {
           sx={{
             fontFamily: profileFontFamily,
             borderRadius: coastal.radius.control,
-            backgroundColor: coastal.colors.oliveAction,
-            "&:hover": { backgroundColor: coastal.colors.oliveActionHover },
-            "&:active": { backgroundColor: coastal.colors.oliveActionPressed },
+            backgroundColor: coastal.colors.primary,
+            "&:hover": { backgroundColor: coastal.colors.primaryHover },
+            "&:active": { backgroundColor: coastal.colors.primaryPressed },
           }}
         >
           Update Profile
         </AuthButton>
       </Box>
-    </ThemeProvider>
+
   );
 };
 

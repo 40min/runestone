@@ -1,11 +1,11 @@
+import { Box, Drawer, IconButton, List, ListItem, ListItemButton, ListItemIcon, ListItemText, Typography } from '@mui/material';
+import { BookOpen, Diamond, LogOut, Menu, MessageCircle, Repeat2, ScrollText, User, X } from 'lucide-react';
 import React, { useState } from 'react';
-import { ThemeProvider, Typography, Box, IconButton, Drawer, List, ListItem, ListItemButton, ListItemIcon, ListItemText } from '@mui/material';
-import { Diamond, User, LogOut, MessageCircle, BookOpen, ScrollText, Menu, X, Repeat2 } from 'lucide-react';
-import { CustomButton } from './ui';
 import { useAuth } from '../context/AuthContext';
 import type { ViewType } from '../types/navigation';
+import { CustomButton } from './ui';
 
-import { coastal, coastalBorder, coastalTheme } from "../theme/coastalStone";
+import { coastal, coastalBorder } from "../theme/coastalStone";
 
 const headerFontFamily = coastal.fonts.ui;
 const headerBackground = coastal.colors.navigation;
@@ -23,9 +23,9 @@ interface HeaderProps {
 }
 
 const Header: React.FC<HeaderProps> = ({ currentView, onViewChange }) => {
-  const activeNavBackground = (currentView === "chat" || currentView === "profile") ? coastal.colors.selected : coastal.colors.navigationSelected;
-  const activeNavHoverBackground = (currentView === "chat" || currentView === "profile") ? coastal.colors.secondaryActionHover : coastal.colors.primaryHover;
-  const activeNavPressedBackground = (currentView === "chat" || currentView === "profile") ? coastal.colors.secondaryActionPressed : coastal.colors.primaryPressed;
+  const activeNavBackground = coastal.colors.selected;
+  const activeNavHoverBackground = coastal.colors.secondaryActionHover;
+  const activeNavPressedBackground = coastal.colors.secondaryActionPressed;
   const { logout } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -123,7 +123,7 @@ const Header: React.FC<HeaderProps> = ({ currentView, onViewChange }) => {
   );
 
   return (
-    <ThemeProvider theme={coastalTheme}>
+
       <header>
       <Box
         sx={{
@@ -260,7 +260,7 @@ const Header: React.FC<HeaderProps> = ({ currentView, onViewChange }) => {
         {drawer}
       </Drawer>
       </header>
-    </ThemeProvider>
+
   );
 };
 

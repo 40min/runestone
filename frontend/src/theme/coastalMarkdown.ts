@@ -49,6 +49,15 @@ export const coastalMarkdownSx: SxProps<Theme> = {
   "& .markdown-content": coastalMarkdownContent,
 };
 
+/** Structured Analyzer results reuse the same Markdown semantics at UI body density. */
+export const coastalAnalyzerMarkdownSx = {
+  "& .markdown-content": {
+    ...coastalMarkdownContent,
+    ...coastal.type.body,
+    lineHeight: 1.6,
+  },
+};
+
 /** Compact Chat typography without changing the Markdown renderer. */
 export const coastalChatMarkdownSx: SxProps<Theme> = {
   "& .markdown-content": {
@@ -86,6 +95,5 @@ export const coastalChatMarkdownSx: SxProps<Theme> = {
   "& [data-testid=teaching-callout]": {
     backgroundColor: coastal.colors.tableHeader,
     border: coastalBorder,
-    "& > svg": { color: `${coastal.colors.warning} !important` },
   },
 };

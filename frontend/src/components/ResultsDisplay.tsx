@@ -1,34 +1,34 @@
-import React, { useState, useEffect, useMemo } from "react";
-import {
-  Box,
-  Typography,
-  Snackbar,
-  Alert,
-  IconButton,
-  CircularProgress,
-} from "@mui/material";
+import { coastalAnalyzerMarkdownSx } from "../theme/coastalMarkdown";
 import type { AlertColor } from "@mui/material";
+import {
+  Alert,
+  Box,
+  CircularProgress,
+  IconButton,
+  Snackbar,
+  Typography,
+} from "@mui/material";
 import { ArrowRight, Copy, Save, Sparkles } from "lucide-react";
-import { coastal, coastalBorder, coastalFocus } from "../theme/coastalStone";
+import React, { useEffect, useMemo, useState } from "react";
+import type {
+  ContentAnalysis,
+  EnrichedVocabularyItem,
+  OCRResult,
+  ProcessingStep,
+  VocabularyItem,
+} from "../hooks/useImageProcessing";
+import { coastal, coastalBorder } from "../theme/coastalStone";
 import { generateId } from "../utils/id";
+import { parseMarkdown } from "../utils/markdownParser";
 import {
   CustomButton,
   ErrorAlert,
+  StyledCheckbox,
   SurfaceCard,
   TabNavigation,
-  StyledCheckbox,
   VocabularyAnalysisTable,
-  analyzerShellGradients,
-  buildAnalyzerShellSx,
+  analyzerShellSx,
 } from "./ui";
-import { parseMarkdown } from "../utils/markdownParser";
-import type {
-  OCRResult,
-  VocabularyItem,
-  EnrichedVocabularyItem,
-  ContentAnalysis,
-  ProcessingStep,
-} from "../hooks/useImageProcessing";
 
 const enrichVocabularyItems = (
   vocabulary: VocabularyItem[]
@@ -325,7 +325,7 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
           justifyContent: "center",
           px: { xs: 3, md: 5 },
           textAlign: "center",
-          ...buildAnalyzerShellSx(analyzerShellGradients.processing),
+          ...analyzerShellSx,
         }}
       >
         <Box sx={{ maxWidth: 520 }}>
@@ -376,7 +376,7 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
     <Box
       sx={{
         overflow: "hidden",
-        ...buildAnalyzerShellSx(analyzerShellGradients.results),
+        ...analyzerShellSx,
       }}
     >
       {error && (
@@ -430,7 +430,7 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
                 {processingHeadline}
               </Typography>
               <Typography
-                sx={{ color: coastal.colors.secondary, fontSize: "0.94rem", mt: 0.35 }}
+                sx={{ color: coastal.colors.secondary, ...coastal.type.meta, mt: 0.35 }}
               >
                 OCR is ready. We are turning it into the final analysis now.
               </Typography>
@@ -462,7 +462,7 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
                   Recognized text
                 </Typography>
                 <Typography
-                  sx={{ color: coastal.colors.secondary, fontSize: "0.92rem", mt: 0.5 }}
+                  sx={{ color: coastal.colors.secondary, ...coastal.type.meta, mt: 0.5 }}
                 >
                   Review the OCR output or continue into grammar and vocabulary
                   analysis.
@@ -509,24 +509,8 @@ const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
                 </IconButton>
               </Box>
             </Box>
-            <SurfaceCard sx={{ minHeight: 240 }}>
+            <SurfaceCard sx={[{ minHeight: 240 }, coastalAnalyzerMarkdownSx]}>
               <Box
-                sx={{
-                  color: coastal.colors.text,
-                  "& li": { color: coastal.colors.text },
-                  "& ol > li::marker, & ul > li::marker, & strong": {
-                    color: coastal.colors.success,
-                  },
-                  "& h1, & h2, & h3, & h4, & h5, & h6": {
-                    color: coastal.colors.text,
-                    fontFamily: coastal.fonts.heading,
-                  },
-                  "& th, & td": { borderColor: coastal.colors.border },
-                  "& th": { backgroundColor: coastal.colors.tableHeader, color: coastal.colors.text },
-                  "& code": { backgroundColor: coastal.colors.hover },
-                  "& a": { color: coastal.colors.success, textDecoration: "underline" },
-                  "& a:focus-visible": coastalFocus,
-                }}
                 className="markdown-content"
                 dangerouslySetInnerHTML={{
                   // parseMarkdown is the single DOMPurify sanitization boundary.

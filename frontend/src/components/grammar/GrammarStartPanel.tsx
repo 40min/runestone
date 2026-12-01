@@ -68,7 +68,7 @@ function GrammarStartPanel({
           },
           "& .MuiInputBase-input": {
             ...coastalFieldStyles["& .MuiInputBase-input"],
-            fontSize: "1rem",
+            ...coastal.type.body,
           },
         }}
       />

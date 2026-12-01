@@ -1,12 +1,12 @@
-import { coastal, coastalBorder, coastalTheme } from "../theme/coastalStone";
-import React, { useEffect, useRef, useState } from "react";
-import { Box, Typography, ThemeProvider } from "@mui/material";
-import BarChartIcon from "@mui/icons-material/BarChart";
 import AddIcon from "@mui/icons-material/Add";
+import BarChartIcon from "@mui/icons-material/BarChart";
+import { Box, Typography } from "@mui/material";
+import React, { useEffect, useRef, useState } from "react";
 import { useRecentVocabulary, useVocabularyStats } from "../hooks/useVocabulary";
-import { CustomButton, ErrorAlert, LoadingSpinner } from "./ui";
+import { coastal, coastalBorder } from "../theme/coastalStone";
 import AddEditVocabularyModal from "./AddEditVocabularyModal";
 import VocabularyStatsModal from "./VocabularyStatsModal";
+import { CustomButton, ErrorAlert, LoadingSpinner } from "./ui";
 import VocabularyLedger from "./vocabulary/VocabularyLedger";
 
 const heroActionStyles = {
@@ -253,11 +253,11 @@ const VocabularyViewContent: React.FC = () => {
 };
 
 const VocabularyView = () => (
-  <ThemeProvider theme={coastalTheme}>
+
     <Box sx={{ fontFamily: coastal.fonts.ui, color: coastal.colors.text }}>
       <VocabularyViewContent />
     </Box>
-  </ThemeProvider>
+
 );
 
 export default VocabularyView;

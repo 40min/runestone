@@ -1,13 +1,12 @@
-import { coastalMarkdownSx } from "../../theme/coastalMarkdown";
-import { coastal } from "../../theme/coastalStone";
 import { Box, Typography } from "@mui/material";
 import { Copy, Link as LinkIcon } from "lucide-react";
+import { coastalMarkdownSx } from "../../theme/coastalMarkdown";
+import { coastal } from "../../theme/coastalStone";
 import {
   CustomButton,
   LoadingSpinner,
   MarkdownDisplay,
-  analyzerShellGradients,
-  buildAnalyzerShellSx,
+  analyzerShellSx,
 } from "../ui";
 
 type GrammarContentPanelProps = {
@@ -37,7 +36,7 @@ function GrammarContentPanel({
       sx={{
         minHeight: { xs: 360, lg: 620 },
         p: { xs: 2, sm: 3, lg: 4 },
-        ...buildAnalyzerShellSx(analyzerShellGradients.results),
+        ...analyzerShellSx,
       }}
     >
       <Box
@@ -55,7 +54,7 @@ function GrammarContentPanel({
           sx={{
             minWidth: 0,
             color: coastal.colors.secondary,
-            fontSize: "0.84rem",
+            ...coastal.type.meta,
             overflowWrap: "anywhere",
           }}
         >

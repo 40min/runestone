@@ -1,7 +1,7 @@
 import React from 'react';
 import { TextField, type TextFieldProps } from '@mui/material';
 
-import { coastalFieldStyles } from "../../theme/coastalStone";
+import { coastal, coastalFieldStyles } from "../../theme/coastalStone";
 
 type ChatInputProps = Omit<TextFieldProps, 'variant'>;
 
@@ -16,14 +16,14 @@ export const ChatInput: React.FC<ChatInputProps> = (props) => {
         ...coastalFieldStyles,
         '& .MuiOutlinedInput-root': {
           ...coastalFieldStyles['& .MuiOutlinedInput-root'],
-          fontSize: '1rem',
+          ...coastal.type.body,
           lineHeight: '1.4375em',
           borderRadius: '8px',
           minHeight: '46px',
         },
         '& .MuiInputBase-input': {
           ...coastalFieldStyles['& .MuiInputBase-input'],
-          fontSize: '1rem',
+          ...coastal.type.body,
           lineHeight: '1.4375em',
           py: 0.25,
         },

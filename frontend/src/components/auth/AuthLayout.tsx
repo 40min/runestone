@@ -1,7 +1,6 @@
-import React from "react";
 import { Diamond } from "lucide-react";
-import { ThemeProvider } from "@mui/material/styles";
-import { coastal, coastalTheme } from "../../theme/coastalStone";
+import React from "react";
+import { coastal } from "../../theme/coastalStone";
 import CoastalIllustration from "./CoastalIllustration";
 
 interface AuthLayoutProps {
@@ -24,7 +23,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
   tagline = "Sign in. Another rune. Another stone.",
   illustration = "coast",
 }) => (
-  <ThemeProvider theme={coastalTheme}>
+
     <div
       className="auth-page"
       style={{
@@ -68,7 +67,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
         </div>
       </div>
     </div>
-  </ThemeProvider>
+
 );
 
 export default AuthLayout;

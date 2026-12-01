@@ -1,116 +1,7 @@
 import { createTheme } from '@mui/material/styles';
 
-declare module '@mui/material/styles' {
-  interface Theme { coastalStone?: boolean }
-  interface ThemeOptions { coastalStone?: boolean }
-}
-
-/** Coastal Stone tokens for the Header, Vocabulary, Analyzer and Recall subtrees. */
-export const coastal = {
-  colors: {
-    background: '#ECF1EE',
-    surface: '#F8F6F3',
-    inputSurface: '#F9F9F7',
-    navigation: '#E3EAE7',
-    tableHeader: '#E7EDE8',
-    navigationSelected: '#E3D6C3',
-    selected: '#BED1C5',
-    text: '#14251A',
-    secondary: '#3C4746',
-    border: '#C4CFC7',
-    controlBorder: '#647267',
-    primary: '#E8DDCC',
-    primaryHover: '#DFD1BC',
-    primaryPressed: '#DACBB4',
-    oliveAction: '#CBD1AF',
-    oliveActionHover: '#BEC69F',
-    oliveActionPressed: '#B2BC90',
-    secondaryAction: '#DAE4DE',
-    secondaryActionHover: '#CEDDD4',
-    secondaryActionPressed: '#C2D2C8',
-    hover: '#E8EDE4',
-    focus: '#526C5B',
-    success: '#42694E',
-    brandMark: '#397C35',
-    successSurface: '#DDEBCD',
-    statusDot: '#2F9227',
-    priorityText: '#9D5919',
-    warning: '#826027',
-    warningSurface: '#EFE7D4',
-    error: '#9A4337',
-    errorSurface: '#F2E4DE',
-    info: '#486575',
-    infoSurface: '#E1E9EC',
-    disabled: '#737B71',
-    disabledSurface: '#E1E4DC',
-    track: '#DCE3D9',
-    backdrop: 'rgba(53, 69, 62, 0.32)',
-  },
-  fonts: {
-    heading: '"Source Serif 4", "Noto Sans", serif',
-    ui: '"Source Sans 3", "Noto Sans", sans-serif',
-  },
-  radius: { small: '6px', control: '10px', panel: '12px' },
-  spacing: {
-    unit: 8,
-    navX: 'clamp(8px, 1.48vw, 22px)',
-    navY: 0.8,
-    headerX: 'clamp(13px, calc(4.57vw - 28.35px), 42px)',
-    headerRightWide: 'clamp(16px, calc(451.2px - 28.445vw), 42px)',
-    brandGap: 'clamp(13px, calc(2.54vw - 10.06px), 29px)',
-    navGap: 'clamp(0px, calc(2.032vw - 18.288px), 13px)',
-    navGapWide: 'clamp(13px, calc(7.112vw - 89.6px), 19px)',
-    navItemX: 'clamp(5px, calc(2.792vw - 20.32px), 22px)',
-    selectedNavXWide: 'clamp(22px, calc(4.445vw - 41.6px), 26px)',
-    heroActionGap: 2,
-    preciseSearchGap: 0.75,
-  },
-  type: {
-    brand: { fontSize: 'clamp(22.4px, calc(1.784vw + 6.32px), 33.6px)', lineHeight: '1.14', fontWeight: 700, letterSpacing: '-0.02em' },
-    navigation: { fontSize: 'clamp(14px, calc(0.7624vw + 5.936px), 17.6px)', lineHeight: '1.3' },
-    eyebrow: { fontSize: 14, lineHeight: 1.3, fontWeight: 700, letterSpacing: '0.13em' },
-    hero: { fontSize: { xs: 26, sm: 32, lg: 40 }, lineHeight: 1, fontWeight: 700, letterSpacing: '-0.015em' },
-    description: { fontSize: { xs: 16, sm: 17, lg: 19 }, lineHeight: 1.3 },
-    action: { fontSize: 16, lineHeight: 1.3 },
-    word: { fontSize: { xs: 22, lg: 23 }, lineHeight: 1.2, fontWeight: 700 },
-    translation: { fontSize: 16, lineHeight: 1.25 },
-    example: { fontSize: 16, lineHeight: 1.25 },
-    grammar: { fontSize: 14, lineHeight: 1.4 },
-    tableLabel: { fontSize: 13, lineHeight: 1.3, fontWeight: 700, letterSpacing: '0.1em' },
-    status: { fontSize: 14, lineHeight: 1.3, fontWeight: 700 },
-    meta: { fontSize: 14, lineHeight: 1.4 },
-    priority: { fontSize: 14, lineHeight: 1.3 },
-    date: { fontSize: 14, lineHeight: 1.3 },
-    dialogTitle: { fontSize: { xs: 28, sm: 30 }, lineHeight: 1.2, fontWeight: 700 },
-    section: { fontSize: 16, lineHeight: 1.4, fontWeight: 700, letterSpacing: '0.08em' },
-    form: { fontSize: 18, lineHeight: 1.45 },
-    label: { fontSize: 16, lineHeight: 1.4 },
-    helper: { fontSize: 14, lineHeight: 1.45 },
-    drawer: {
-      title: { fontSize: 26, lineHeight: 1.2, fontWeight: 700 },
-      heading: { fontSize: 18, lineHeight: 1.35, fontWeight: 700 },
-      label: { fontSize: 14, lineHeight: 1.4 },
-      note: { fontSize: 13, lineHeight: 1.4 },
-      value: { fontSize: 26, lineHeight: 1, fontWeight: 700 },
-      total: { fontSize: 28, lineHeight: 1, fontWeight: 700 },
-    },
-  },
-  layout: {
-    contentWidth: 1480,
-    headerHeight: { xs: 61, md: 74 },
-    headerBrandIcon: 26,
-    navigationHeight: 46,
-    navigationRadius: '10px',
-    actionHeight: 44,
-    actionRadius: '7px',
-    ledgerRadius: '8px',
-    ledgerHeaderHeight: 44,
-    rowHeight: 92,
-    ledgerColumns: 'minmax(170px, 220fr) minmax(250px, 360fr) minmax(135px, 180fr) minmax(190px, 300fr) 88px 44px',
-  },
-  learned: ['#94A58B', '#8BAEBB', '#AD9DBD', '#78A99D'],
-  priorities: ['#AB6257', '#BA7862', '#C58C69', '#CA9D73', '#C9AD7E', '#BFB483', '#B0B88B', '#9EB48C', '#8DAA8B', '#799F88'],
-} as const;
+import { coastal } from './coastalTokens';
+export { coastal } from './coastalTokens';
 
 export const coastalBorder = `1px solid ${coastal.colors.border}`;
 export const coastalControlBorder = `1px solid ${coastal.colors.controlBorder}`;
@@ -121,8 +12,9 @@ export const coastalPriorityGradient = (priority: number) =>
 export const coastalFieldStyles = {
   '& .MuiInputLabel-root': {
     color: coastal.colors.secondary,
-    fontSize: 18,
+    fontSize: coastal.type.form.fontSize,
     '&.Mui-focused': { color: coastal.colors.focus },
+    '&.Mui-error': { color: coastal.colors.error },
   },
   '& .MuiOutlinedInput-root': {
     ...coastal.type.form,
@@ -132,13 +24,13 @@ export const coastalFieldStyles = {
     '& fieldset': { borderColor: coastal.colors.controlBorder },
     '&:hover fieldset': { borderColor: coastal.colors.secondary },
     '&.Mui-focused fieldset': { borderColor: coastal.colors.focus },
+    '&.Mui-error fieldset': { borderColor: coastal.colors.error },
   },
   '& .MuiInputBase-input': { ...coastal.type.form, caretColor: coastal.colors.focus },
   '& .MuiInputBase-input::placeholder': { color: coastal.colors.secondary, opacity: 1 },
 };
 
 export const coastalTheme = createTheme({
-  coastalStone: true,
   breakpoints: { values: { xs: 0, sm: 600, md: 900, lg: 1280, xl: 1536 } },
   spacing: coastal.spacing.unit,
   palette: {
@@ -163,11 +55,36 @@ export const coastalTheme = createTheme({
     h4: { fontFamily: coastal.fonts.heading },
     h5: { fontFamily: coastal.fonts.heading },
     h6: { fontFamily: coastal.fonts.heading },
-    button: { fontFamily: coastal.fonts.ui, textTransform: 'none' },
+    body1: { ...coastal.type.body },
+    body2: { ...coastal.type.meta },
+    button: { ...coastal.type.action, fontFamily: coastal.fonts.ui, textTransform: 'none' },
   },
   components: {
     MuiButtonBase: { styleOverrides: { root: { '&.Mui-focusVisible': coastalFocus } } },
-    MuiButton: { styleOverrides: { root: { boxShadow: 'none', '&:hover': { boxShadow: 'none' } } } },
+    MuiButton: {
+      styleOverrides: {
+        root: { color: coastal.colors.text, boxShadow: 'none', '&:hover': { boxShadow: 'none', backgroundColor: coastal.colors.hover }, '&.Mui-disabled': { color: coastal.colors.disabled } },
+        containedPrimary: { backgroundColor: coastal.colors.primary, '&:hover': { backgroundColor: coastal.colors.primaryHover }, '&:active': { backgroundColor: coastal.colors.primaryPressed }, '&.Mui-disabled': { backgroundColor: coastal.colors.disabledSurface } },
+        outlinedPrimary: { borderColor: coastal.colors.controlBorder, '&:hover': { borderColor: coastal.colors.focus } },
+      }
+    },
+    MuiOutlinedInput: {
+      styleOverrides: {
+        root: {
+          ...coastal.type.form, color: coastal.colors.text, backgroundColor: coastal.colors.inputSurface, borderRadius: coastal.radius.control,
+          '& .MuiOutlinedInput-notchedOutline': { borderColor: coastal.colors.controlBorder },
+          '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: coastal.colors.secondary },
+          '&.Mui-focused .MuiOutlinedInput-notchedOutline': { borderColor: coastal.colors.focus },
+          '&.Mui-error .MuiOutlinedInput-notchedOutline': { borderColor: coastal.colors.error },
+        }, input: { '&::placeholder': { color: coastal.colors.secondary, opacity: 1 }, '&:-webkit-autofill': { WebkitTextFillColor: coastal.colors.text, WebkitBoxShadow: `0 0 0 1000px ${coastal.colors.inputSurface} inset` } }
+      }
+    },
+    MuiInputLabel: { styleOverrides: { root: { color: coastal.colors.secondary, fontSize: coastal.type.form.fontSize, '&.Mui-focused': { color: coastal.colors.focus }, '&.Mui-error': { color: coastal.colors.error } } } },
+    MuiFormHelperText: { styleOverrides: { root: { ...coastal.type.helper } } },
+    MuiCircularProgress: { styleOverrides: { colorPrimary: { color: coastal.colors.success } } },
+    MuiCheckbox: { styleOverrides: { root: { color: coastal.colors.controlBorder, '&.Mui-checked, &.MuiCheckbox-indeterminate': { color: coastal.colors.success } } } },
+    MuiLink: { styleOverrides: { root: { color: coastal.colors.success, '&:focus-visible': coastalFocus } } },
+    MuiAlert: { styleOverrides: { standardSuccess: { color: coastal.colors.success, backgroundColor: coastal.colors.successSurface }, standardError: { color: coastal.colors.error, backgroundColor: coastal.colors.errorSurface }, standardWarning: { color: coastal.colors.warning, backgroundColor: coastal.colors.warningSurface }, standardInfo: { color: coastal.colors.info, backgroundColor: coastal.colors.infoSurface } } },
     MuiIconButton: { styleOverrides: { root: { color: coastal.colors.secondary, '&:hover': { backgroundColor: coastal.colors.hover } } } },
     MuiTooltip: { styleOverrides: { tooltip: { color: coastal.colors.surface, backgroundColor: coastal.colors.text, fontFamily: coastal.fonts.ui } } },
     MuiPaper: { styleOverrides: { root: { backgroundImage: 'none' } } },

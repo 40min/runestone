@@ -1,19 +1,18 @@
-import { coastal, coastalBorder } from "../theme/coastalStone";
-import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Box, Drawer, Typography } from "@mui/material";
-import {
-  ErrorAlert,
-  CustomButton,
-  SectionTitle,
-  Snackbar,
-  analyzerShellGradients,
-  buildAnalyzerShellSx,
-} from "./ui";
+import { Menu } from "lucide-react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import useGrammar from "../hooks/useGrammar";
+import { coastal, coastalBorder } from "../theme/coastalStone";
 import GrammarContentPanel from "./grammar/GrammarContentPanel";
 import GrammarSidebar from "./grammar/GrammarSidebar";
 import GrammarStartPanel from "./grammar/GrammarStartPanel";
-import { Menu } from "lucide-react";
+import {
+  CustomButton,
+  ErrorAlert,
+  SectionTitle,
+  Snackbar,
+  analyzerShellSx,
+} from "./ui";
 
 type SnackbarState = {
   open: boolean;
@@ -252,9 +251,7 @@ const GrammarView: React.FC = () => {
           marginBottom={1}
           sx={{
             color: coastal.colors.text,
-            fontSize: { xs: "2.25rem", md: "3.25rem" },
-            lineHeight: 1.05,
-            letterSpacing: "-0.045em",
+            ...coastal.type.hero,
           }}
         >
           Grammar Cheatsheets
@@ -263,7 +260,7 @@ const GrammarView: React.FC = () => {
           sx={{
             maxWidth: 680,
             color: coastal.colors.secondary,
-            fontSize: { xs: "1rem", md: "1.08rem" },
+            ...coastal.type.description,
           }}
         >
           Quick Swedish grammar references for everyday study.
@@ -338,7 +335,7 @@ const GrammarView: React.FC = () => {
               sx={{
                 minHeight: { xs: 360, lg: 620 },
                 p: { xs: 2.5, sm: 4, lg: 5 },
-                ...buildAnalyzerShellSx(analyzerShellGradients.emptyState),
+                ...analyzerShellSx,
               }}
             >
               <GrammarStartPanel

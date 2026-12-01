@@ -1,16 +1,8 @@
 @import "tailwindcss";
-@import "@fontsource/space-grotesk/400.css";
-@import "@fontsource/space-grotesk/500.css";
-@import "@fontsource/space-grotesk/700.css";
-@import "@fontsource/noto-sans/400.css";
-@import "@fontsource/noto-sans/500.css";
-@import "@fontsource/noto-sans/700.css";
-@import "@fontsource/noto-sans/900.css";
 
 /* Custom global styles */
 :root {
-  --primary-color: #38e07b;
-  font-family: "Space Grotesk", "Noto Sans", sans-serif;
+  font-family: "Source Sans 3", "Noto Sans", sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
@@ -24,7 +16,8 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background-color: #1a102b;
+  background-color: var(--coastal-background);
+  color: var(--coastal-text);
 }
 
 /* Markdown content styles */
@@ -55,16 +48,16 @@ body {
 
 .markdown-content li {
   margin: 0;
-  color: white;
+  color: inherit;
 }
 
 .markdown-content ol > li::marker {
-  color: var(--primary-color);
+  color: var(--coastal-success);
   font-weight: 500;
 }
 
 .markdown-content ul > li::marker {
-  color: var(--primary-color);
+  color: var(--coastal-success);
 }
 
 .markdown-content p {
@@ -117,7 +110,7 @@ body {
 .markdown-content h4,
 .markdown-content h5,
 .markdown-content h6 {
-  color: var(--primary-color);
+  color: var(--coastal-success);
   margin: 1em 0 0.5em 0;
 }
 
@@ -129,24 +122,24 @@ body {
 
 .markdown-content th,
 .markdown-content td {
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid var(--coastal-border);
   padding: 0.5em;
   text-align: left;
 }
 
 .markdown-content th {
-  background-color: rgba(56, 224, 123, 0.1);
-  color: var(--primary-color);
+  background-color: var(--coastal-tableHeader);
+  color: var(--coastal-success);
   font-weight: 600;
 }
 
 .markdown-content strong {
-  color: var(--primary-color);
+  color: var(--coastal-success);
   font-weight: 700;
 }
 
 .markdown-content code {
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: var(--coastal-navigation);
   padding: 0.2em 0.4em;
   border-radius: 3px;
   font-family: 'Courier New', monospace;
@@ -349,7 +342,7 @@ body {
   margin-top: 1px;
 }
 
-/* Shared field styles remain unchanged on Profile and other dark screens. */
+/* Auth validation uses the shared semantic error colors. */
 .auth-page .MuiInputLabel-root.Mui-error,
 .auth-page .MuiFormHelperText-root.Mui-error { color: var(--auth-error); }
 

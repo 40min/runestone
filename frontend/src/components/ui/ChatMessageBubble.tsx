@@ -320,7 +320,7 @@ export const ChatMessageBubble: React.FC<ChatMessageBubbleProps> = ({
                         sx={{
                           color: coastal.colors.success,
                           textDecorationColor: coastal.colors.success,
-                          fontSize: "0.9rem",
+                          ...coastal.type.meta,
                           fontWeight: 500,
                           "&:hover": {
                             color: coastal.colors.success,
@@ -333,7 +333,7 @@ export const ChatMessageBubble: React.FC<ChatMessageBubbleProps> = ({
                       <Typography
                         sx={{
                           color: coastal.colors.text,
-                          fontSize: "0.9rem",
+                          ...coastal.type.meta,
                           fontWeight: 500,
                         }}
                       >

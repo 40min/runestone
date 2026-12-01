@@ -75,7 +75,7 @@ describe("AddEditVocabularyModal", () => {
     expect(screen.getByText("0 = sooner · 9 = later")).toBeInTheDocument();
   });
 
-  it("applies Coastal Stone only when the shared dialog explicitly opts in", () => {
+  it("uses Coastal Stone with or without the deprecated opt-in prop", () => {
     const { rerender } = renderWithAuthProvider(
       <AddEditVocabularyModal {...defaultProps} visualTheme="coastal" />
     );
@@ -93,8 +93,9 @@ describe("AddEditVocabularyModal", () => {
     );
 
     expect(screen.getByRole("dialog")).toHaveStyle({
-      color: "#f4f7ff",
-      boxShadow: "0 32px 100px rgba(0, 0, 0, 0.58)",
+      color: "#14251A",
+      background: "#F8F6F3",
+      boxShadow: "none",
     });
   });
 
@@ -223,7 +224,7 @@ describe("AddEditVocabularyModal", () => {
 
   it("ignores a lookup result after the modal is closed", async () => {
     const user = userEvent.setup();
-    let resolveLookup: (item: unknown) => void = () => {};
+    let resolveLookup: (item: unknown) => void = () => { };
     mockOnLookup.mockReturnValue(
       new Promise((resolve) => {
         resolveLookup = resolve;
@@ -387,7 +388,7 @@ describe("AddEditVocabularyModal", () => {
 
   it("replaces suggestion actions with progress while improving", async () => {
     const user = userEvent.setup();
-    mockImproveVocabularyItem.mockImplementation(() => new Promise(() => {})); // Never resolves
+    mockImproveVocabularyItem.mockImplementation(() => new Promise(() => { })); // Never resolves
 
     renderWithAuthProvider(<AddEditVocabularyModal {...defaultProps} />);
 
@@ -413,7 +414,7 @@ describe("AddEditVocabularyModal", () => {
       translation: string;
       example_phrase: string;
       extra_info: string;
-    }) => void = () => {};
+    }) => void = () => { };
     mockImproveVocabularyItem.mockReturnValue(
       new Promise((resolve) => {
         resolveImprove = resolve;
@@ -442,7 +443,7 @@ describe("AddEditVocabularyModal", () => {
 
   it("ignores an AI error after the modal is closed", async () => {
     const user = userEvent.setup();
-    let rejectImprove: (reason?: unknown) => void = () => {};
+    let rejectImprove: (reason?: unknown) => void = () => { };
     mockImproveVocabularyItem.mockReturnValue(
       new Promise((_resolve, reject) => {
         rejectImprove = reject;
@@ -510,7 +511,7 @@ describe("AddEditVocabularyModal", () => {
 
   it("replaces save with progress while pending and restores it after completion", async () => {
     const user = userEvent.setup();
-    let resolveSave: () => void = () => {};
+    let resolveSave: () => void = () => { };
     mockOnSave.mockReturnValue(
       new Promise<void>((resolve) => {
         resolveSave = resolve;

@@ -1,6 +1,6 @@
-import React from 'react';
-import { Box, CircularProgress, Typography, useTheme } from '@mui/material';
 import type { SxProps, Theme } from '@mui/material';
+import { Box, CircularProgress, Typography } from '@mui/material';
+import React from 'react';
 
 import { coastal } from "../../theme/coastalStone";
 
@@ -17,7 +17,6 @@ const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
   message,
   sx = {},
 }) => {
-  const theme = useTheme();
   return (
     <Box
       sx={{
@@ -34,16 +33,16 @@ const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
         ...sx,
       }}
     >
-      <CircularProgress size={size} sx={{ color: color ?? (theme.coastalStone ? coastal.colors.success : 'var(--primary-color)') }} />
+      <CircularProgress size={size} sx={{ color: color ?? coastal.colors.success }} />
       {message && (
         <Typography
           variant="body2"
           sx={{
-            color: theme.coastalStone ? coastal.colors.text : 'white',
-            fontSize: '0.875rem',
+            color: coastal.colors.text,
+            ...coastal.type.meta,
             fontWeight: 500,
             textAlign: 'center',
-            textShadow: theme.coastalStone ? 'none' : '0 0 4px rgba(0, 0, 0, 0.5)',
+            textShadow: 'none',
           }}
         >
           {message}

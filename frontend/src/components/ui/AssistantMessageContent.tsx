@@ -1,6 +1,7 @@
-import React from "react";
 import { Box } from "@mui/material";
 import { Lightbulb } from "lucide-react";
+import React from "react";
+import { coastal, coastalBorder } from "../../theme/coastalStone";
 import MarkdownDisplay from "./MarkdownDisplay";
 
 interface AssistantMessageContentProps {
@@ -43,8 +44,8 @@ export const AssistantMessageContent: React.FC<AssistantMessageContentProps> = (
                 px: 1.5,
                 py: 1,
                 borderRadius: "8px",
-                backgroundColor: "rgba(255, 255, 255, 0.05)",
-                border: "1px solid rgba(255, 255, 255, 0.04)",
+                backgroundColor: coastal.colors.tableHeader,
+                border: coastalBorder,
               }}
             >
               <Lightbulb
@@ -52,7 +53,7 @@ export const AssistantMessageContent: React.FC<AssistantMessageContentProps> = (
                 style={{
                   flexShrink: 0,
                   marginTop: 4,
-                  color: "#facc15",
+                  color: coastal.colors.warning,
                 }}
               />
               <Box sx={{ flex: 1, minWidth: 0 }}>

@@ -194,7 +194,7 @@ const Register: React.FC<RegisterProps> = ({ onSwitchToLogin }) => {
             We respect your privacy.
             <br />
             Your data is{" "}
-            <span className="text-[var(--primary-color)]">secure</span> and
+            <span className="auth-switch-highlight">secure</span> and
             never shared.
           </span>
         </div>

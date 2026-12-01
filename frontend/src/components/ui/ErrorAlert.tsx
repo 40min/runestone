@@ -1,7 +1,7 @@
-import React from 'react';
-import { Box, Typography, Alert, useTheme } from '@mui/material';
 import type { SxProps, Theme } from '@mui/material';
+import { Alert, Box, Typography } from '@mui/material';
 import { AlertTriangle } from 'lucide-react';
+import React from 'react';
 
 import { coastal, coastalBorder } from "../../theme/coastalStone";
 
@@ -18,17 +18,15 @@ const ErrorAlert: React.FC<ErrorAlertProps> = ({
   severity = 'error',
   sx = {},
 }) => {
-  const theme = useTheme();
-  const isCoastal = theme.coastalStone;
   if (severity === 'error') {
     // Custom error display for consistency with existing design
     return (
       <Box sx={{ maxWidth: '64rem', mx: 'auto', mt: 8, ...sx }}>
         <Box
           sx={{
-            backgroundColor: isCoastal ? coastal.colors.errorSurface : 'rgba(220, 38, 38, 0.1)',
-            border: isCoastal ? coastalBorder : '1px solid #dc2626',
-            borderRadius: isCoastal ? coastal.radius.panel : '0.75rem',
+            backgroundColor: coastal.colors.errorSurface,
+            border: coastalBorder,
+            borderRadius: coastal.radius.panel,
             p: 6,
           }}
         >
@@ -38,14 +36,14 @@ const ErrorAlert: React.FC<ErrorAlertProps> = ({
                 sx={{
                   width: 10,
                   height: 10,
-                  backgroundColor: isCoastal ? coastal.colors.error : 'rgba(220, 38, 38, 0.5)',
+                  backgroundColor: coastal.colors.error,
                   borderRadius: '50%',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                 }}
               >
-                <AlertTriangle size={20} style={{ color: isCoastal ? coastal.colors.error : '#ef4444' }} />
+                <AlertTriangle size={20} style={{ color: coastal.colors.error }} />
               </Box>
             </Box>
             <Box sx={{ ml: 4 }}>
@@ -54,13 +52,13 @@ const ErrorAlert: React.FC<ErrorAlertProps> = ({
                 sx={{
                   fontSize: '1.125rem',
                   fontWeight: 600,
-                  color: isCoastal ? coastal.colors.error : '#ef4444',
+                  color: coastal.colors.error,
                   mb: 1,
                 }}
               >
                 {title}
               </Typography>
-              <Box sx={{ color: isCoastal ? coastal.colors.error : '#dc2626' }}>
+              <Box sx={{ color: coastal.colors.error }}>
                 <Typography>{message}</Typography>
               </Box>
             </Box>
