@@ -2,6 +2,9 @@ import React from "react";
 import { Box, Checkbox, FormControlLabel, MenuItem, Select, Typography } from "@mui/material";
 import { ImageUploadButton, VoiceRecordButton } from "../ui";
 
+import { chatUtilityButtonSx } from "./chatStyles";
+import { coastal } from "../../theme/coastalStone";
+
 interface ChatComposerControlsProps {
   isAnyProcessing: boolean;
   isRecording: boolean;
@@ -50,7 +53,7 @@ export const ChatComposerControls: React.FC<ChatComposerControlsProps> = ({
         py: 0.5,
       }}
     >
-      <Box sx={{ display: "flex", gap: 1, alignItems: "center" }}>
+      <Box sx={{ display: "flex", gap: 1, alignItems: "center", "& > .MuiButton-root": chatUtilityButtonSx }}>
         <ImageUploadButton
           onFileSelect={onImageUpload}
           onError={onImageError}
@@ -61,6 +64,8 @@ export const ChatComposerControls: React.FC<ChatComposerControlsProps> = ({
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
+            ...(!isRecording && { "& .MuiButton-root": chatUtilityButtonSx }),
+            "& .MuiCircularProgress-root": { color: coastal.colors.focus },
           }}
         >
           <VoiceRecordButton
@@ -75,7 +80,7 @@ export const ChatComposerControls: React.FC<ChatComposerControlsProps> = ({
             <Typography
               variant="caption"
               sx={{
-                color: "#9ca3af",
+                color: coastal.colors.secondary,
                 fontSize: "0.65rem",
                 lineHeight: 1,
               }}
@@ -101,20 +106,20 @@ export const ChatComposerControls: React.FC<ChatComposerControlsProps> = ({
               onChange={(event) => onAutoSendChange(event.target.checked)}
               size="small"
               sx={{
-                color: "#9ca3af",
+                color: coastal.colors.secondary,
                 p: 0.5,
-                "&.Mui-checked": { color: "var(--primary-color)" },
+                "&.Mui-checked": { color: coastal.colors.focus },
               }}
             />
           }
           label="Autosend"
           sx={{
-            color: "#9ca3af",
+            color: coastal.colors.secondary,
             m: 0,
             px: 1,
             py: 0.25,
             borderRadius: "8px",
-            backgroundColor: "rgba(255, 255, 255, 0.04)",
+            backgroundColor: coastal.colors.navigation,
             "& .MuiFormControlLabel-label": { fontSize: "0.75rem" },
           }}
         />
@@ -126,22 +131,22 @@ export const ChatComposerControls: React.FC<ChatComposerControlsProps> = ({
               onChange={(event) => onImproveTranscriptionChange(event.target.checked)}
               size="small"
               sx={{
-                color: "#9ca3af",
+                color: coastal.colors.secondary,
                 p: 0.5,
                 "&.Mui-checked": {
-                  color: "var(--primary-color)",
+                  color: coastal.colors.focus,
                 },
               }}
             />
           }
           label="Improve transcription"
           sx={{
-            color: "#9ca3af",
+            color: coastal.colors.secondary,
             m: 0,
             px: 1,
             py: 0.25,
             borderRadius: "8px",
-            backgroundColor: "rgba(255, 255, 255, 0.04)",
+            backgroundColor: coastal.colors.navigation,
             "& .MuiFormControlLabel-label": {
               fontSize: "0.75rem",
             },
@@ -149,7 +154,7 @@ export const ChatComposerControls: React.FC<ChatComposerControlsProps> = ({
         />
 
         <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-          <Typography variant="caption" sx={{ color: "#9ca3af" }}>
+          <Typography variant="caption" sx={{ color: coastal.colors.secondary }}>
             Speech:
           </Typography>
           <Select
@@ -159,13 +164,13 @@ export const ChatComposerControls: React.FC<ChatComposerControlsProps> = ({
             variant="standard"
             inputProps={{ "aria-label": "Speech language" }}
             sx={{
-              color: "#9ca3af",
+              color: coastal.colors.secondary,
               fontSize: "0.8rem",
               minWidth: 100,
               "& .MuiSelect-select": { py: 0, pr: 3 },
-              "&:before": { borderColor: "#4b5563" },
+              "&:before": { borderColor: coastal.colors.controlBorder },
               "&:hover:not(.Mui-disabled):before": {
-                borderColor: "#9ca3af",
+                borderColor: coastal.colors.secondary,
               },
             }}
           >

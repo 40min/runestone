@@ -5,6 +5,9 @@ import { NewChatButton } from "../ui";
 import { TeacherAvatar } from "./TeacherAvatar";
 import type { TeacherEmotion } from "../../types/teacherEmotion";
 
+import { coastal } from "../../theme/coastalStone";
+import { chatUtilityButtonSx } from "./chatStyles";
+
 interface ChatHeaderProps {
   onNewChat: () => void;
   onOpenMemory: () => void;
@@ -46,7 +49,8 @@ export const ChatHeader: React.FC<ChatHeaderProps> = ({
           <Typography
             variant="h5"
             sx={{
-              color: "white",
+              color: coastal.colors.text,
+              fontFamily: coastal.fonts.ui,
               fontWeight: 700,
               mb: 0.25,
               fontSize: { xs: "1.25rem", md: "1.45rem" },
@@ -57,7 +61,7 @@ export const ChatHeader: React.FC<ChatHeaderProps> = ({
           </Typography>
           <Typography
             sx={{
-              color: "#9ca3af",
+              color: coastal.colors.secondary,
               fontSize: { xs: "0.82rem", md: "0.95rem" },
             }}
           >
@@ -80,10 +84,7 @@ export const ChatHeader: React.FC<ChatHeaderProps> = ({
             sx={{
               width: 38,
               height: 38,
-              color: "#c7d2ea",
-              bgcolor: "rgba(13, 25, 63, 0.72)",
-              border: "1px solid rgba(99, 114, 173, 0.35)",
-              "&:hover": { bgcolor: "rgba(23, 42, 91, 0.86)" },
+              ...chatUtilityButtonSx,
             }}
           >
             <PsychologyIcon fontSize="small" />
@@ -112,8 +113,7 @@ export const ChatHeader: React.FC<ChatHeaderProps> = ({
               sx={{
                 width: 38,
                 height: 38,
-                color: "var(--primary-color)",
-                "&:hover": { bgcolor: "rgba(56, 224, 123, 0.12)" },
+                ...chatUtilityButtonSx,
               }}
             >
               <MessageCircle size={18} />

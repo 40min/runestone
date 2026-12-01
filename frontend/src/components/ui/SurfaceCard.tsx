@@ -1,5 +1,5 @@
-import React from "react";
 import type { SxProps, Theme } from "@mui/material";
+import React from "react";
 import ContentCard from "./ContentCard";
 import {
   analyzerSurfaceBackground,

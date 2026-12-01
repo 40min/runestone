@@ -2,6 +2,7 @@ import { fileURLToPath, URL } from 'node:url'
 import { defineConfig, type Alias } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
+import { coastal } from './src/theme/coastalTokens'
 
 const pwaEnabled = process.env.BUILD_PWA === '1'
 
@@ -9,6 +10,7 @@ const pwaEnabled = process.env.BUILD_PWA === '1'
 export default defineConfig({
   plugins: [
     react(),
+    { name: 'coastal-browser-theme', transformIndexHtml: html => html.replace('__RUNESTONE_THEME_COLOR__', coastal.colors.navigation) },
     VitePWA({
       // Keep PWA generation out of ordinary development; stale dev service
       // workers produce misleading results. Enable with BUILD_PWA=1 for
@@ -24,8 +26,8 @@ export default defineConfig({
         start_url: '/',
         scope: '/',
         display: 'standalone',
-        background_color: '#060b26',
-        theme_color: '#060b26',
+        background_color: coastal.colors.background,
+        theme_color: coastal.colors.navigation,
         icons: [
           { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
           { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png' },

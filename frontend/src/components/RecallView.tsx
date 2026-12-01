@@ -1,20 +1,21 @@
-import { useState } from "react";
 import { Box, CircularProgress, Stack, Typography } from "@mui/material";
+import { useState } from "react";
 import { useRecall } from "../hooks/useRecall";
 import type { SavedVocabularyItem } from "../hooks/useVocabulary";
+import { coastal } from "../theme/coastalStone";
 import { useApi } from "../utils/api";
+import AddEditVocabularyModal from "./AddEditVocabularyModal";
+import RecallDeliverySchedule from "./recall/RecallDeliverySchedule";
+import RecallQueuePanel from "./recall/RecallQueuePanel";
+import RecallSummaryPanel from "./recall/RecallSummaryPanel";
 import {
   CustomButton,
   ErrorAlert,
   SectionTitle,
   Snackbar,
 } from "./ui";
-import AddEditVocabularyModal from "./AddEditVocabularyModal";
-import RecallQueuePanel from "./recall/RecallQueuePanel";
-import RecallSummaryPanel from "./recall/RecallSummaryPanel";
-import RecallDeliverySchedule from "./recall/RecallDeliverySchedule";
 
-const RecallView = () => {
+const RecallViewContent = () => {
   const {
     recall,
     loading,
@@ -114,11 +115,11 @@ const RecallView = () => {
           minHeight: 320,
           display: "grid",
           placeItems: "center",
-          color: "rgba(255,255,255,0.7)",
+          color: coastal.colors.secondary,
         }}
       >
         <Stack alignItems="center" spacing={2}>
-          <CircularProgress size={32} />
+          <CircularProgress size={32} sx={{ color: coastal.colors.focus }} />
           <Typography>Loading recall selection…</Typography>
         </Stack>
       </Box>
@@ -152,19 +153,17 @@ const RecallView = () => {
           variant="h2"
           marginBottom={0}
           sx={{
-            color: "#f8fafc",
-            fontSize: { xs: "2.35rem", sm: "3rem" },
-            lineHeight: 1.05,
-            letterSpacing: "-0.04em",
+            color: coastal.colors.text,
+            fontFamily: coastal.fonts.heading,
+            ...coastal.type.hero,
           }}
         >
           Recall Your Swedish Vocabulary
         </SectionTitle>
         <Typography
           sx={{
-            color: "#b3bfd9",
-            fontSize: { xs: "1rem", sm: "1.1rem" },
-            lineHeight: 1.7,
+            color: coastal.colors.secondary,
+            ...coastal.type.description,
             mt: 1.5,
           }}
         >
@@ -175,9 +174,13 @@ const RecallView = () => {
       <Box
         sx={{
           display: "grid",
-          gridTemplateColumns: { xs: "1fr", lg: "320px minmax(0, 1fr)" },
-          gap: { xs: 2, lg: 3 },
+          gridTemplateColumns: "1fr",
+          gap: 2,
           alignItems: "start",
+          "@media (min-width: 1200px)": {
+            gridTemplateColumns: "320px minmax(0, 1fr)",
+            gap: 3,
+          },
         }}
       >
         <RecallSummaryPanel
@@ -234,6 +237,7 @@ const RecallView = () => {
       />
 
       <AddEditVocabularyModal
+        visualTheme="coastal"
         open={isEditModalOpen}
         item={editingItem}
         onClose={handleCloseEditModal}
@@ -245,5 +249,13 @@ const RecallView = () => {
     </Box>
   );
 };
+
+const RecallView = () => (
+
+    <Box sx={{ fontFamily: coastal.fonts.ui, color: coastal.colors.text }}>
+      <RecallViewContent />
+    </Box>
+
+);
 
 export default RecallView;

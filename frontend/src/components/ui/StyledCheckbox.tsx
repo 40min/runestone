@@ -1,6 +1,7 @@
-import React from 'react';
-import { Checkbox, FormControlLabel } from '@mui/material';
 import type { SxProps, Theme } from '@mui/material';
+import { Checkbox, FormControlLabel } from '@mui/material';
+import React from 'react';
+import { coastal } from "../../theme/coastalStone";
 
 interface StyledCheckboxProps {
   checked: boolean;
@@ -19,6 +20,7 @@ const StyledCheckbox: React.FC<StyledCheckboxProps> = ({
   sx = {},
   id,
 }) => {
+  const labelColor = coastal.colors.text;
   const checkbox = (
     <Checkbox
       id={id}
@@ -26,13 +28,11 @@ const StyledCheckbox: React.FC<StyledCheckboxProps> = ({
       indeterminate={indeterminate}
       onChange={(e) => onChange(e.target.checked)}
       sx={{
-        color: '#9ca3af',
-        '&.Mui-checked': {
-          color: 'var(--primary-color)',
+        color: coastal.colors.controlBorder,
+        '&.Mui-checked, &.MuiCheckbox-indeterminate': {
+          color: coastal.colors.success,
         },
-        '&.MuiCheckbox-indeterminate': {
-          color: 'var(--primary-color)',
-        },
+         '&:hover': { backgroundColor: coastal.colors.hover } ,
         ...sx,
       }}
     />
@@ -44,9 +44,9 @@ const StyledCheckbox: React.FC<StyledCheckboxProps> = ({
         control={checkbox}
         label={label}
         sx={{
-          color: 'white',
+          color: labelColor,
           '& .MuiFormControlLabel-label': {
-            color: 'white',
+            color: labelColor,
           },
         }}
       />

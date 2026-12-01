@@ -18,6 +18,7 @@ import {
   chatControlsPanelSx,
   chatPageBackground,
 } from "./chat/chatStyles";
+import { coastal, coastalBorder } from "../theme/coastalStone";
 import AgentMemoryModal from "./chat/AgentMemoryModal";
 import { useChat } from "../hooks/useChat";
 import { useChatImageUpload } from "../hooks/useChatImageUpload";
@@ -375,6 +376,8 @@ const ChatView: React.FC = () => {
         margin: "0 auto",
         boxSizing: "border-box",
         backgroundColor: chatPageBackground,
+        fontFamily: coastal.fonts.ui,
+        color: coastal.colors.text,
         gap: { xs: 0.5, md: 1 },
         p: { xs: 0.75, md: 1.5 },
       }}
@@ -456,14 +459,14 @@ const ChatView: React.FC = () => {
           {historySyncNotice && (
             <Box
               sx={{
-                border: "1px solid rgba(245, 158, 11, 0.5)",
-                backgroundColor: "rgba(245, 158, 11, 0.1)",
+                border: coastalBorder,
+                backgroundColor: coastal.colors.warningSurface,
                 borderRadius: 1,
                 p: 1.25,
                 mt: 1,
               }}
             >
-              <Typography variant="body2" sx={{ color: "#fbbf24" }}>
+              <Typography variant="body2" sx={{ color: coastal.colors.warning }}>
                 {historySyncNotice}
               </Typography>
             </Box>
@@ -498,7 +501,7 @@ const ChatView: React.FC = () => {
               position: "relative",
               mt: 2,
               pt: areComposerControlsExpanded ? 2.25 : 0.75,
-              borderTop: "1px solid rgba(99, 114, 173, 0.35)",
+              borderTop: coastalBorder,
             }}
           >
             <ChatControlsToggle
@@ -525,7 +528,7 @@ const ChatView: React.FC = () => {
                 <Typography
                   sx={{
                     mb: 1.15,
-                    color: "#9ca3af",
+                    color: coastal.colors.secondary,
                     fontSize: "0.72rem",
                     letterSpacing: "0.08em",
                     textTransform: "uppercase",

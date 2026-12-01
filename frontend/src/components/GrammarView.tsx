@@ -1,18 +1,18 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Box, Drawer, Typography } from "@mui/material";
-import {
-  ErrorAlert,
-  CustomButton,
-  SectionTitle,
-  Snackbar,
-  analyzerShellGradients,
-  buildAnalyzerShellSx,
-} from "./ui";
+import { Menu } from "lucide-react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import useGrammar from "../hooks/useGrammar";
+import { coastal, coastalBorder } from "../theme/coastalStone";
 import GrammarContentPanel from "./grammar/GrammarContentPanel";
 import GrammarSidebar from "./grammar/GrammarSidebar";
 import GrammarStartPanel from "./grammar/GrammarStartPanel";
-import { Menu } from "lucide-react";
+import {
+  CustomButton,
+  ErrorAlert,
+  SectionTitle,
+  Snackbar,
+  analyzerShellSx,
+} from "./ui";
 
 type SnackbarState = {
   open: boolean;
@@ -250,10 +250,8 @@ const GrammarView: React.FC = () => {
           variant="h2"
           marginBottom={1}
           sx={{
-            color: "#f7f9ff",
-            fontSize: { xs: "2.25rem", md: "3.25rem" },
-            lineHeight: 1.05,
-            letterSpacing: "-0.045em",
+            color: coastal.colors.text,
+            ...coastal.type.hero,
           }}
         >
           Grammar Cheatsheets
@@ -261,8 +259,8 @@ const GrammarView: React.FC = () => {
         <Typography
           sx={{
             maxWidth: 680,
-            color: "#b8c5e3",
-            fontSize: { xs: "1rem", md: "1.08rem" },
+            color: coastal.colors.secondary,
+            ...coastal.type.description,
           }}
         >
           Quick Swedish grammar references for everyday study.
@@ -337,7 +335,7 @@ const GrammarView: React.FC = () => {
               sx={{
                 minHeight: { xs: 360, lg: 620 },
                 p: { xs: 2.5, sm: 4, lg: 5 },
-                ...buildAnalyzerShellSx(analyzerShellGradients.emptyState),
+                ...analyzerShellSx,
               }}
             >
               <GrammarStartPanel
@@ -374,7 +372,7 @@ const GrammarView: React.FC = () => {
           right: 2,
           bottom: 2,
           zIndex: 1200,
-          boxShadow: "0 8px 24px rgba(2, 8, 28, 0.35)",
+          boxShadow: "none",
         }}
       >
         Topics
@@ -392,8 +390,8 @@ const GrammarView: React.FC = () => {
             width: "min(320px, 88vw)",
             p: 2,
             background:
-              "linear-gradient(180deg, rgba(15, 24, 58, 0.99) 0%, rgba(6, 11, 38, 0.99) 100%)",
-            borderRight: "1px solid rgba(99, 114, 173, 0.35)",
+              coastal.colors.surface,
+            borderRight: coastalBorder,
           },
         }}
       >

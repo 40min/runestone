@@ -1,6 +1,8 @@
-import React, { useEffect, useState, useCallback } from 'react';
-import { Box, Typography, IconButton, Slide } from '@mui/material';
-import { Close, CheckCircle, Error, Warning, Info } from '@mui/icons-material';
+import { CheckCircle, Close, Error, Info, Warning } from '@mui/icons-material';
+import { Box, IconButton, Slide, Typography } from '@mui/material';
+import React, { useCallback, useEffect, useState } from 'react';
+
+import { coastal, coastalBorder } from "../../theme/coastalStone";
 
 interface SnackbarProps {
   message: string;
@@ -17,6 +19,8 @@ const Snackbar: React.FC<SnackbarProps> = ({
   onClose,
   open,
 }) => {
+  const semanticColor = coastal.colors[severity];
+  const semanticSurface = coastal.colors[`${severity}Surface`];
   const [visible, setVisible] = useState(false);
 
   const handleClose = useCallback(() => {
@@ -39,42 +43,14 @@ const Snackbar: React.FC<SnackbarProps> = ({
   const getIcon = () => {
     switch (severity) {
       case 'success':
-        return <CheckCircle sx={{ color: '#34d399' }} />; // Lighter Emerald
+        return <CheckCircle sx={{ color: semanticColor }} />;
       case 'error':
-        return <Error sx={{ color: '#fca5a5' }} />; // Lighter Red
+        return <Error sx={{ color: semanticColor }} />;
       case 'warning':
-        return <Warning sx={{ color: '#fcd34d' }} />; // Lighter Amber
+        return <Warning sx={{ color: semanticColor }} />;
       case 'info':
       default:
-        return <Info sx={{ color: '#93c5fd' }} />; // Lighter Blue
-    }
-  };
-
-  const getBackgroundColor = () => {
-    switch (severity) {
-      case 'success':
-        return '#064e3b'; // Dark Emerald
-      case 'error':
-        return '#7f1d1d'; // Dark Red
-      case 'warning':
-        return '#78350f'; // Dark Amber
-      case 'info':
-      default:
-        return '#1e3a8a'; // Dark Blue
-    }
-  };
-
-  const getBorderColor = () => {
-    switch (severity) {
-      case 'success':
-        return '#10b981';
-      case 'error':
-        return '#ef4444';
-      case 'warning':
-        return '#f59e0b';
-      case 'info':
-      default:
-        return '#3b82f6';
+        return <Info sx={{ color: semanticColor }} />;
     }
   };
 
@@ -95,10 +71,10 @@ const Snackbar: React.FC<SnackbarProps> = ({
       <Slide direction="up" in={visible} mountOnEnter unmountOnExit>
         <Box
           sx={{
-            backgroundColor: getBackgroundColor(),
-            border: `1px solid ${getBorderColor()}`,
+            backgroundColor: semanticSurface,
+            border: coastalBorder,
             borderRadius: '8px',
-            boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
+            boxShadow: 'none',
             p: 2,
             display: 'flex',
             alignItems: 'flex-start',
@@ -113,9 +89,8 @@ const Snackbar: React.FC<SnackbarProps> = ({
             <Typography
               variant="body2"
               sx={{
-                color: '#ffffff',
-                lineHeight: 1.5,
-                fontSize: '0.875rem',
+                color: coastal.colors.text,
+                ...coastal.type.meta,
                 fontWeight: 500,
               }}
             >
@@ -124,12 +99,13 @@ const Snackbar: React.FC<SnackbarProps> = ({
           </Box>
           <IconButton
             size="small"
+            aria-label="Dismiss notification"
             onClick={handleClose}
             sx={{
-              color: 'rgba(255, 255, 255, 0.7)',
+              color: coastal.colors.secondary,
               '&:hover': {
-                color: '#ffffff',
-                backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                color: coastal.colors.text,
+                backgroundColor: coastal.colors.hover,
               },
             }}
           >

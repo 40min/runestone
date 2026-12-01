@@ -13,6 +13,9 @@ import { AssistantMessageContent } from "./AssistantMessageContent";
 import { formatResponseTime } from "./ChatMessageBubble.utils";
 import type { TeacherEmotion } from "../../types/teacherEmotion";
 
+import { coastal, coastalBorder } from "../../theme/coastalStone";
+import { coastalChatMarkdownSx } from "../../theme/coastalMarkdown";
+
 interface ChatMessageBubbleProps {
   role: "user" | "assistant";
   content: string;
@@ -124,11 +127,11 @@ export const ChatMessageBubble: React.FC<ChatMessageBubbleProps> = ({
             rel="noopener noreferrer"
             underline="always"
             sx={{
-              color: "var(--primary-color)",
-              textDecorationColor: "var(--primary-color)",
+              color: coastal.colors.text,
+              textDecorationColor: coastal.colors.text,
               fontWeight: 500,
               "&:hover": {
-                color: "var(--primary-color)",
+                color: coastal.colors.text,
               },
             }}
           >
@@ -175,39 +178,21 @@ export const ChatMessageBubble: React.FC<ChatMessageBubbleProps> = ({
             role === "user" ? "8px 8px 2px 8px" : "8px 8px 8px 2px",
           backgroundColor:
             role === "user"
-              ? "rgba(31, 58, 153, 0.9)"
-              : "rgba(8, 18, 49, 0.88)",
-          border:
-            role === "user"
-              ? "1px solid rgba(81, 124, 238, 0.72)"
-              : "1px solid rgba(99, 114, 173, 0.38)",
-          boxShadow:
-            role === "assistant"
-              ? "0 18px 44px rgba(2, 6, 23, 0.16)"
-              : "none",
+              ? coastal.colors.selected
+              : coastal.colors.surface,
+          border: coastalBorder,
+          boxShadow: "none",
+          fontFamily: coastal.fonts.ui,
         }}
       >
         {role === "assistant" ? (
-          <Box
-            sx={{
-              color: "#f4efff",
-              "& .markdown-content": {
-                lineHeight: 1.65,
-              },
-              "& .markdown-content p:first-of-type": {
-                marginTop: 0,
-              },
-              "& .markdown-content p:last-child": {
-                marginBottom: 0,
-              },
-            }}
-          >
+          <Box sx={coastalChatMarkdownSx}>
             <AssistantMessageContent content={displayedContent} />
             {isCollapsed && (
               <Box
                 component="span"
                 sx={{
-                  color: "var(--primary-color)",
+                  color: coastal.colors.success,
                   fontWeight: 800,
                   letterSpacing: "0.12em",
                   ml: 0.5,
@@ -221,7 +206,7 @@ export const ChatMessageBubble: React.FC<ChatMessageBubbleProps> = ({
           <Typography
             component="div"
             sx={{
-              color: "white",
+              color: coastal.colors.text,
               whiteSpace: "pre-wrap",
               wordBreak: "break-word",
               lineHeight: 1.55,
@@ -232,7 +217,7 @@ export const ChatMessageBubble: React.FC<ChatMessageBubbleProps> = ({
               <Box
                 component="span"
                 sx={{
-                  color: "var(--primary-color)",
+                  color: coastal.colors.text,
                   fontWeight: 800,
                   letterSpacing: "0.12em",
                   ml: 0.5,
@@ -252,7 +237,7 @@ export const ChatMessageBubble: React.FC<ChatMessageBubbleProps> = ({
               flexWrap: "wrap",
               mt: 1.25,
               pt: 1,
-              borderTop: "1px solid rgba(255, 255, 255, 0.08)",
+              borderTop: coastalBorder,
             }}
           >
             {isAudioPlaying ? (
@@ -262,7 +247,7 @@ export const ChatMessageBubble: React.FC<ChatMessageBubbleProps> = ({
                 onClick={onPauseAudio}
                 startIcon={<Pause size={14} />}
                 sx={{
-                  color: "var(--primary-color)",
+                  color: coastal.colors.success,
                   minWidth: "auto",
                   px: 1,
                 }}
@@ -277,7 +262,7 @@ export const ChatMessageBubble: React.FC<ChatMessageBubbleProps> = ({
                 disabled={!canReplayAudio}
                 startIcon={<Play size={14} />}
                 sx={{
-                  color: "var(--primary-color)",
+                  color: coastal.colors.success,
                   minWidth: "auto",
                   px: 1,
                 }}
@@ -292,7 +277,7 @@ export const ChatMessageBubble: React.FC<ChatMessageBubbleProps> = ({
               disabled={!canReplayAudio}
               startIcon={<RotateCcw size={14} />}
               sx={{
-                color: "var(--primary-color)",
+                color: coastal.colors.success,
                 minWidth: "auto",
                 px: 1,
               }}
@@ -304,11 +289,11 @@ export const ChatMessageBubble: React.FC<ChatMessageBubbleProps> = ({
         {shouldShowSources && (
           <Box sx={{ mt: 1.5 }}>
             <Typography
-              sx={(theme) => ({
-                color: theme.palette.primary.light,
+              sx={{
+                color: coastal.colors.secondary,
                 fontSize: "0.75rem",
                 mb: 0.5,
-              })}
+              }}
             >
               Sources
             </Typography>
@@ -333,12 +318,12 @@ export const ChatMessageBubble: React.FC<ChatMessageBubbleProps> = ({
                         rel="noopener noreferrer"
                         underline="always"
                         sx={{
-                          color: "var(--primary-color)",
-                          textDecorationColor: "var(--primary-color)",
-                          fontSize: "0.9rem",
+                          color: coastal.colors.success,
+                          textDecorationColor: coastal.colors.success,
+                          ...coastal.type.meta,
                           fontWeight: 500,
                           "&:hover": {
-                            color: "var(--primary-color)",
+                            color: coastal.colors.success,
                           },
                         }}
                       >
@@ -346,11 +331,11 @@ export const ChatMessageBubble: React.FC<ChatMessageBubbleProps> = ({
                       </Link>
                     ) : (
                       <Typography
-                        sx={(theme) => ({
-                          color: theme.palette.common.white,
-                          fontSize: "0.9rem",
+                        sx={{
+                          color: coastal.colors.text,
+                          ...coastal.type.meta,
                           fontWeight: 500,
-                        })}
+                        }}
                       >
                         {source.title}
                       </Typography>
@@ -358,11 +343,11 @@ export const ChatMessageBubble: React.FC<ChatMessageBubbleProps> = ({
                   })()}
                   {source.date && (
                     <Typography
-                      sx={(theme) => ({
-                        color: theme.palette.grey[300],
+                      sx={{
+                        color: coastal.colors.secondary,
                         fontSize: "0.75rem",
                         mt: 0.25,
-                      })}
+                      }}
                     >
                       {formatDate(source.date)}
                     </Typography>
@@ -379,11 +364,11 @@ export const ChatMessageBubble: React.FC<ChatMessageBubbleProps> = ({
               size="small"
               aria-label={isExpanded ? "Show less" : "Show more"}
               sx={{
-                color: "var(--primary-color)",
-                backgroundColor: "rgba(56, 224, 123, 0.08)",
+                color: role === "user" ? coastal.colors.text : coastal.colors.success,
+                backgroundColor: role === "user" ? coastal.colors.secondaryAction : coastal.colors.navigation,
                 borderRadius: "6px",
                 "&:hover": {
-                  backgroundColor: "rgba(56, 224, 123, 0.14)",
+                  backgroundColor: role === "user" ? coastal.colors.secondaryActionHover : coastal.colors.hover,
                 },
               }}
             >
@@ -403,7 +388,7 @@ export const ChatMessageBubble: React.FC<ChatMessageBubbleProps> = ({
             {responseTimeLabel && (
               <Typography
                 sx={{
-                  color: "rgba(255, 255, 255, 0.42)",
+                  color: coastal.colors.secondary,
                   fontSize: "0.72rem",
                   lineHeight: 1,
                 }}
@@ -414,7 +399,7 @@ export const ChatMessageBubble: React.FC<ChatMessageBubbleProps> = ({
             {messageTime && (
               <Typography
                 sx={{
-                  color: "rgba(255, 255, 255, 0.42)",
+                  color: coastal.colors.secondary,
                   fontSize: "0.72rem",
                   lineHeight: 1,
                   ml: "auto",

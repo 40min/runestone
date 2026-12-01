@@ -1,6 +1,7 @@
-import React from 'react';
-import { Mic, Square } from 'lucide-react';
 import { Box, CircularProgress, keyframes } from '@mui/material';
+import { Mic, Square } from 'lucide-react';
+import React from 'react';
+import { coastal } from '../../theme/coastalStone';
 import CustomButton from './CustomButton';
 
 interface VoiceRecordButtonProps {
@@ -14,13 +15,13 @@ interface VoiceRecordButtonProps {
 
 const pulse = keyframes`
   0% {
-    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+    box-shadow: 0 0 0 0 color-mix(in srgb, ${coastal.colors.error} 70%, transparent);
   }
   70% {
-    box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+    box-shadow: 0 0 0 10px transparent;
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+    box-shadow: 0 0 0 0 transparent;
   }
 `;
 
@@ -57,7 +58,7 @@ const VoiceRecordButton: React.FC<VoiceRecordButtonProps> = ({
           height: '40px',
         }}
       >
-        <CircularProgress size={20} sx={{ color: 'var(--primary-color)' }} />
+        <CircularProgress size={20} sx={{ color: coastal.colors.success }} />
       </Box>
     );
   }
@@ -81,19 +82,21 @@ const VoiceRecordButton: React.FC<VoiceRecordButtonProps> = ({
           height: '40px',
           width: '40px',
           borderRadius: '8px',
-          backgroundColor: isRecording ? '#ef4444' : 'rgba(255, 255, 255, 0.05)',
-          color: isRecording ? 'white' : '#9ca3af',
+          backgroundColor: isRecording ? coastal.colors.error : coastal.colors.secondaryAction,
+          color: isRecording ? coastal.colors.surface : coastal.colors.secondary,
           p: 0,
           ...(isRecording && {
             animation: `${pulse} 2s infinite`,
             '&:hover': {
-              backgroundColor: '#dc2626',
+              backgroundColor: coastal.colors.error,
+              color: coastal.colors.surface,
             },
+            '&:active': { backgroundColor: coastal.colors.error, color: coastal.colors.surface },
           }),
           ...(!isRecording && {
             '&:hover': {
-              backgroundColor: 'rgba(255, 255, 255, 0.1)',
-              color: 'white',
+              backgroundColor: coastal.colors.secondaryActionHover,
+              color: coastal.colors.text,
             },
           }),
         }}
@@ -104,7 +107,7 @@ const VoiceRecordButton: React.FC<VoiceRecordButtonProps> = ({
       {isRecording && (
         <Box
           sx={{
-            color: '#ef4444',
+            color: coastal.colors.error,
             fontSize: '0.7rem',
             fontWeight: 600,
             whiteSpace: 'nowrap',

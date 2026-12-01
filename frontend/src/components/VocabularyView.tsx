@@ -1,14 +1,25 @@
-import React, { useEffect, useRef, useState } from "react";
-import { Box, Typography } from "@mui/material";
-import BarChartIcon from "@mui/icons-material/BarChart";
 import AddIcon from "@mui/icons-material/Add";
+import BarChartIcon from "@mui/icons-material/BarChart";
+import { Box, Typography } from "@mui/material";
+import React, { useEffect, useRef, useState } from "react";
 import { useRecentVocabulary, useVocabularyStats } from "../hooks/useVocabulary";
-import { CustomButton, ErrorAlert, LoadingSpinner } from "./ui";
+import { coastal, coastalBorder } from "../theme/coastalStone";
 import AddEditVocabularyModal from "./AddEditVocabularyModal";
 import VocabularyStatsModal from "./VocabularyStatsModal";
+import { CustomButton, ErrorAlert, LoadingSpinner } from "./ui";
 import VocabularyLedger from "./vocabulary/VocabularyLedger";
 
-const VocabularyView: React.FC = () => {
+const heroActionStyles = {
+  flex: { xs: 1, lg: "none" },
+  ...coastal.type.action,
+  minHeight: coastal.layout.actionHeight,
+  borderRadius: coastal.layout.actionRadius,
+  px: { xs: 1.5, sm: 2 },
+  py: 0.75,
+  "& .MuiButton-startIcon": { mr: 0.75, "& > .MuiSvgIcon-root": { fontSize: 18 } },
+};
+
+const VocabularyViewContent: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [activeSearchTerm, setActiveSearchTerm] = useState("");
   const [preciseSearch, setPreciseSearch] = useState(false);
@@ -121,25 +132,24 @@ const VocabularyView: React.FC = () => {
   if (error && recentVocabulary.length === 0) return <ErrorAlert message={error} />;
 
   return (
-    <Box sx={{ py: { xs: 2, sm: 4 }, display: "flex", flexDirection: "column", gap: 2.25 }}>
+    <Box sx={{ display: "flex", flexDirection: "column", gap: { xs: 2.5, sm: 3.25 } }}>
       <Box
         component="header"
         sx={{
           display: "flex",
-          alignItems: { xs: "flex-start", md: "flex-end" },
+          alignItems: { xs: "flex-start", lg: "flex-end" },
           justifyContent: "space-between",
-          flexDirection: { xs: "column", md: "row" },
-          gap: 2.5,
-          pb: 1,
+          flexDirection: { xs: "column", lg: "row" },
+          gap: 2,
+          px: { xs: 1, sm: 1.5 },
+          pr: { lg: 0.5 },
         }}
       >
         <Box>
           <Typography
             sx={{
-              color: "#38e07b",
-              fontSize: "0.72rem",
-              fontWeight: 700,
-              letterSpacing: "0.13em",
+              color: coastal.colors.text,
+              ...coastal.type.eyebrow,
               textTransform: "uppercase",
               mb: 1,
             }}
@@ -149,33 +159,35 @@ const VocabularyView: React.FC = () => {
           <Typography
             component="h1"
             sx={{
-              color: "#f3f6ff",
-              fontSize: { xs: "2.5rem", sm: "3.25rem" },
-              fontWeight: 700,
-              letterSpacing: "-0.055em",
-              lineHeight: 1,
+              color: coastal.colors.text,
+              fontFamily: coastal.fonts.heading,
+              ...coastal.type.hero,
             }}
           >
             Vocabulary
           </Typography>
           <Typography
-            sx={{ color: "#bdc9e5", fontSize: { xs: "0.95rem", sm: "1.05rem" }, mt: 1.45 }}
+            sx={{ color: coastal.colors.text, ...coastal.type.description, mt: 1.25 }}
           >
             Find, refine, and prioritise the words you want to remember.
           </Typography>
         </Box>
 
-        <Box sx={{ display: "flex", gap: 1.25, width: { xs: "100%", md: "auto" } }}>
+        <Box sx={{ display: "flex", gap: { xs: 1, lg: coastal.spacing.heroActionGap }, flexShrink: 0, width: { xs: "100%", lg: "auto" } }}>
           <CustomButton
             variant="secondary"
             startIcon={<BarChartIcon fontSize="small" />}
             aria-label="Open vocabulary statistics"
             onClick={() => { setStatsModalOpen(true); void refetchStats(); }}
             sx={{
-              flex: { xs: 1, md: "none" },
-              color: "#e3e9fb",
-              border: "1px solid rgba(99, 114, 173, 0.45)",
-              backgroundColor: "rgba(9, 15, 51, 0.55)",
+              ...heroActionStyles,
+              fontWeight: 400,
+              minWidth: { xs: 0, lg: 128 },
+              color: coastal.colors.text,
+              border: coastalBorder,
+              backgroundColor: coastal.colors.surface,
+              "&:hover": { backgroundColor: coastal.colors.hover },
+              "&:active": { backgroundColor: coastal.colors.secondaryActionPressed },
             }}
           >
             Statistics
@@ -184,7 +196,7 @@ const VocabularyView: React.FC = () => {
             variant="primary"
             startIcon={<AddIcon fontSize="small" />}
             onClick={() => openEditModal(null)}
-            sx={{ flex: { xs: 1, md: "none" } }}
+            sx={{ ...heroActionStyles, fontWeight: 700, minWidth: { xs: 0, lg: 144 } }}
           >
             Add word
           </CustomButton>
@@ -192,7 +204,7 @@ const VocabularyView: React.FC = () => {
       </Box>
 
       {boostError && (
-        <Typography role="alert" sx={{ color: "#fda4af", fontSize: "0.82rem" }}>
+        <Typography role="alert" sx={{ color: coastal.colors.error, ...coastal.type.meta }}>
           {boostError}
         </Typography>
       )}
@@ -220,6 +232,7 @@ const VocabularyView: React.FC = () => {
       />
 
       <AddEditVocabularyModal
+        visualTheme="coastal"
         open={isEditModalOpen}
         item={editingItem}
         onClose={closeEditModal}
@@ -238,5 +251,13 @@ const VocabularyView: React.FC = () => {
     </Box>
   );
 };
+
+const VocabularyView = () => (
+
+    <Box sx={{ fontFamily: coastal.fonts.ui, color: coastal.colors.text }}>
+      <VocabularyViewContent />
+    </Box>
+
+);
 
 export default VocabularyView;

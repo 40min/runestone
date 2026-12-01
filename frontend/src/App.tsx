@@ -1,19 +1,20 @@
-import Header from "./components/Header";
+import { Box, Typography } from "@mui/material";
+import { BrainCircuit } from "lucide-react";
+import { useEffect, useState } from "react";
+import ChatView from "./components/ChatView";
 import FileUpload from "./components/FileUpload";
+import GrammarView from "./components/GrammarView";
+import Header from "./components/Header";
+import RecallView from "./components/RecallView";
 import ResultsDisplay from "./components/ResultsDisplay";
 import VocabularyView from "./components/VocabularyView";
-import RecallView from "./components/RecallView";
-import GrammarView from "./components/GrammarView";
-import ChatView from "./components/ChatView";
 import Login from "./components/auth/Login";
-import Register from "./components/auth/Register";
 import Profile from "./components/auth/Profile";
-import useImageProcessing from "./hooks/useImageProcessing";
-import { useState, useEffect } from "react";
-import { BrainCircuit } from "lucide-react";
-import { Box } from "@mui/material";
+import Register from "./components/auth/Register";
+import { analyzerShellSx } from "./components/ui";
 import { useAuth } from "./context/AuthContext";
-import { analyzerShellGradients, buildAnalyzerShellSx } from "./components/ui";
+import useImageProcessing from "./hooks/useImageProcessing";
+import { coastal } from "./theme/coastalStone";
 import type { ViewType } from "./types/navigation";
 
 type AuthView = "login" | "register";
@@ -126,24 +127,38 @@ function App() {
 
   return (
     <div
-      className={`${currentView === "chat" ? "h-dvh overflow-hidden" : "min-h-screen"} bg-[#060b26]`}
+      className={`${currentView === "chat" ? "h-dvh overflow-hidden" : "min-h-screen"}`}
+      style={{ backgroundColor: coastal.colors.background, fontFamily: coastal.fonts.ui, color: coastal.colors.text }}
     >
       <div className="layout-container flex h-full grow flex-col">
         <Header currentView={currentView} onViewChange={setCurrentView} />
-        <main className={`flex flex-1 justify-center ${currentView === "chat" ? "min-h-0" : "py-4 px-2 sm:py-12 sm:px-6 lg:px-8"}`}>
+        <main className={`flex flex-1 justify-center ${currentView === "chat" ? "min-h-0" : currentView === "vocabulary" ? "pt-5 pb-8 px-2 sm:pt-9 sm:px-6" : "py-4 px-2 sm:py-12 sm:px-6 lg:px-8"}`}>
           <div
-            className={`w-full ${currentView === "chat" ? "max-w-screen-2xl h-full" : "max-w-7xl space-y-10"}`}
+            className={`w-full ${currentView === "chat" ? "max-w-screen-2xl h-full" : currentView === "vocabulary" ? "space-y-10" : "max-w-7xl space-y-10"}`}
+            style={
+              currentView === "vocabulary"
+                ? { maxWidth: coastal.layout.contentWidth }
+                : currentView === "analyzer" || currentView === "recall" || currentView === "grammar" || currentView === "chat"
+                  ? { fontFamily: coastal.fonts.ui, color: coastal.colors.text }
+                  : undefined
+            }
           >
             {currentView === "analyzer" ? (
               <>
                 <div className="space-y-3 text-left">
-                  <h2 className="text-4xl font-bold tracking-tight text-slate-100 sm:text-5xl">
+                  <Typography
+                    component="h2"
+                    sx={{ ...coastal.type.hero, fontFamily: coastal.fonts.heading }}
+                  >
                     Analyze Your Swedish Textbook Page
-                  </h2>
-                  <p className="max-w-3xl text-lg leading-8 text-slate-300">
+                  </Typography>
+                  <Typography
+                    className="max-w-3xl"
+                    sx={{ ...coastal.type.description, color: coastal.colors.secondary }}
+                  >
                     Upload an image to get an instant analysis of the text,
                     grammar, and vocabulary.
-                  </p>
+                  </Typography>
                 </div>
 
                 {!hasAnalyzerContent ? (
@@ -161,28 +176,25 @@ function App() {
                         minHeight: "420px",
                         alignItems: "center",
                         justifyContent: "center",
-                        color: "#c2cee8",
+                        color: coastal.colors.secondary,
                         textAlign: "center",
                         px: 5,
                         position: "relative",
                         overflow: "hidden",
-                        "&::before": {
-                          content: '""',
-                          position: "absolute",
-                          inset: 0,
-                          background:
-                            "linear-gradient(135deg, rgba(124, 148, 224, 0.08), transparent 30%, transparent 70%, rgba(34, 223, 132, 0.05))",
-                          pointerEvents: "none",
-                        },
-                        ...buildAnalyzerShellSx(analyzerShellGradients.emptyState),
+                        ...analyzerShellSx,
                       }}
                     >
                       <div className="relative z-10 space-y-4">
-                        <div className="text-5xl text-slate-500">⌁</div>
-                        <h3 className="text-4xl font-semibold text-slate-100">
+                        <div className="text-5xl" style={{ color: coastal.colors.disabled }}>
+                          ⌁
+                        </div>
+                        <h3
+                          className="text-4xl font-semibold"
+                          style={{ fontFamily: coastal.fonts.heading, color: coastal.colors.text }}
+                        >
                           No analysis yet
                         </h3>
-                        <p className="mx-auto max-w-md text-lg leading-8 text-slate-300">
+                        <p className="mx-auto max-w-md text-lg leading-8">
                           Upload an image of a Swedish textbook page to get
                           started.
                         </p>
@@ -226,9 +238,13 @@ function App() {
             ) : currentView === "recall" ? (
               <RecallView />
             ) : currentView === "grammar" ? (
+
               <GrammarView />
+
             ) : currentView === "chat" ? (
+
               <ChatView />
+
             ) : (
               <Profile />
             )}

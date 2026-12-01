@@ -1,7 +1,8 @@
-import React from 'react';
-import { Box } from '@mui/material';
 import type { SxProps, Theme } from '@mui/material';
+import { Box } from '@mui/material';
 import type { ResponsiveStyleValue } from '@mui/system';
+import React from 'react';
+import { coastal } from '../../theme/coastalStone';
 
 interface ContentCardProps {
   children: React.ReactNode;
@@ -14,8 +15,8 @@ interface ContentCardProps {
 const ContentCard: React.FC<ContentCardProps> = ({
   children,
   padding = { xs: 2, md: 4 },
-  backgroundColor = '#2a1f35',
-  borderRadius = '0.5rem',
+  backgroundColor = coastal.colors.surface,
+  borderRadius = coastal.radius.panel,
   sx = {},
 }) => {
   const mergedSx: SxProps<Theme> = [

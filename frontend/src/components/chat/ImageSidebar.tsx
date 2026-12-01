@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { Box, Dialog, IconButton } from '@mui/material';
 import { X } from 'lucide-react';
 
+import { coastal, coastalBorder } from "../../theme/coastalStone";
+
 interface UploadedImage {
   id: string;
   url: string;
@@ -47,10 +49,10 @@ export const ImageSidebar: React.FC<ImageSidebarProps> = ({ images }) => {
               borderRadius: '4px',
               overflow: 'hidden',
               p: 0,
-              border: '1px solid rgba(99, 114, 173, 0.5)',
+              border: coastalBorder,
               transition: 'border-color 0.2s',
               '&:hover': {
-                borderColor: 'var(--primary-color)',
+                borderColor: coastal.colors.focus,
               },
             }}
           >
@@ -76,8 +78,7 @@ export const ImageSidebar: React.FC<ImageSidebarProps> = ({ images }) => {
         maxWidth="md"
         sx={{
           '& .MuiBackdrop-root': {
-            bgcolor: 'rgba(2, 6, 23, 0.85)',
-            backdropFilter: 'blur(12px)',
+            bgcolor: coastal.colors.backdrop,
           },
         }}
         PaperProps={{
@@ -97,12 +98,12 @@ export const ImageSidebar: React.FC<ImageSidebarProps> = ({ images }) => {
             position: 'absolute',
             top: 10,
             right: 10,
-            color: 'white',
-            backgroundColor: 'rgba(0, 0, 0, 0.5)',
+            color: coastal.colors.text,
+            backgroundColor: coastal.colors.surface,
             padding: '8px',
             zIndex: 1,
             '&:hover': {
-              backgroundColor: 'rgba(0, 0, 0, 0.7)',
+              backgroundColor: coastal.colors.hover,
             },
           }}
         >

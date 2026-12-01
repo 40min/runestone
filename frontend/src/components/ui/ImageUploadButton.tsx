@@ -1,5 +1,6 @@
-import React, { useRef } from 'react';
 import { Paperclip } from 'lucide-react';
+import React, { useRef } from 'react';
+import { coastal } from '../../theme/coastalStone';
 import CustomButton from './CustomButton';
 
 interface ImageUploadButtonProps {
@@ -40,12 +41,12 @@ const ImageUploadButton: React.FC<ImageUploadButtonProps> = ({ onFileSelect, onE
           height: '40px',
           width: '40px',
           borderRadius: '8px',
-          backgroundColor: 'rgba(255, 255, 255, 0.05)',
-          color: '#9ca3af',
+          backgroundColor: coastal.colors.secondaryAction,
+          color: coastal.colors.secondary,
           p: 0,
           '&:hover': {
-            backgroundColor: 'rgba(255, 255, 255, 0.1)',
-            color: 'white',
+            backgroundColor: coastal.colors.secondaryActionHover,
+            color: coastal.colors.text,
           },
         }}
         size="small"

@@ -1,3 +1,4 @@
+import { coastal, coastalBorder, coastalFieldStyles } from "../../theme/coastalStone";
 import {
   Box,
   List,
@@ -37,7 +38,7 @@ function GrammarStartPanel({
       <Typography
         variant="h4"
         sx={{
-          color: "#f7f9ff",
+          color: coastal.colors.text,
           mb: 1.25,
           fontSize: { xs: "1.65rem", sm: "2rem" },
           fontWeight: 700,
@@ -46,7 +47,7 @@ function GrammarStartPanel({
       >
         Search grammar cheatsheets
       </Typography>
-      <Typography sx={{ maxWidth: 560, color: "#aab8d7", lineHeight: 1.7 }}>
+      <Typography sx={{ maxWidth: 560, color: coastal.colors.secondary, lineHeight: 1.7 }}>
         Search for a grammar topic, or select a cheatsheet from the list.
       </Typography>
 
@@ -60,27 +61,14 @@ function GrammarStartPanel({
         clearLabel="Clear grammar topic search"
         sx={{ mt: 4, mb: 4, maxWidth: 600 }}
         inputSx={{
+          ...coastalFieldStyles,
           "& .MuiOutlinedInput-root": {
+            ...coastalFieldStyles["& .MuiOutlinedInput-root"],
             minHeight: 50,
-            backgroundColor: "rgba(7, 13, 43, 0.5)",
-            borderRadius: "0.8rem",
-            color: "#edf2ff",
-            "& fieldset": {
-              borderColor: "rgba(103, 124, 184, 0.46)",
-            },
-            "&:hover fieldset": {
-              borderColor: "rgba(132, 153, 214, 0.66)",
-            },
-            "&.Mui-focused fieldset": {
-              borderColor: "var(--primary-color)",
-            },
           },
           "& .MuiInputBase-input": {
-            color: "#edf2ff",
-            "&::placeholder": {
-              color: "#91a2c9",
-              opacity: 1,
-            },
+            ...coastalFieldStyles["& .MuiInputBase-input"],
+            ...coastal.type.body,
           },
         }}
       />
@@ -94,7 +82,7 @@ function GrammarStartPanel({
       {searchLoading ? (
         <LoadingSpinner />
       ) : hasSearched && searchResults.length === 0 && !searchError ? (
-        <Typography sx={{ color: "#9ca3af" }}>
+        <Typography sx={{ color: coastal.colors.secondary }}>
           No matching grammar pages found.
         </Typography>
       ) : searchResults.length > 0 ? (
@@ -108,13 +96,13 @@ function GrammarStartPanel({
               <ListItemButton
                 onClick={() => onSelectSearchResult(result.path)}
                 sx={{
-                  border: "1px solid rgba(103, 124, 184, 0.38)",
+                  border: coastalBorder,
                   borderRadius: "0.75rem",
-                  backgroundColor: "rgba(15, 25, 61, 0.58)",
+                  backgroundColor: coastal.colors.inputSurface,
                   transition: "all 160ms ease",
                   "&:hover": {
-                    borderColor: "rgba(56, 224, 123, 0.44)",
-                    backgroundColor: "rgba(22, 38, 77, 0.72)",
+                    borderColor: coastal.colors.focus,
+                    backgroundColor: coastal.colors.hover,
                     transform: "translateY(-1px)",
                   },
                 }}
@@ -124,11 +112,11 @@ function GrammarStartPanel({
                   secondary={result.path}
                   sx={{
                     "& .MuiListItemText-primary": {
-                      color: "#f7f9ff",
+                      color: coastal.colors.text,
                       fontWeight: 600,
                     },
                     "& .MuiListItemText-secondary": {
-                      color: "#8fa0c5",
+                      color: coastal.colors.secondary,
                     },
                   }}
                 />

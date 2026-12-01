@@ -1,6 +1,7 @@
+import { VolumeOff, VolumeUp } from '@mui/icons-material';
+import { Box, FormControlLabel, Switch, Tooltip } from '@mui/material';
 import React from 'react';
-import { FormControlLabel, Switch, Tooltip, Box } from '@mui/material';
-import { VolumeUp, VolumeOff } from '@mui/icons-material';
+import { coastal } from '../../theme/coastalStone';
 
 interface VoiceToggleProps {
   enabled: boolean;
@@ -44,11 +45,11 @@ export const VoiceToggle: React.FC<VoiceToggleProps> = ({
               display: 'flex',
               alignItems: 'center',
               gap: 0.5,
-              color: enabled ? (isPlaying ? 'secondary.main' : 'primary.main') : '#9ca3af',
+              color: enabled ? (isPlaying ? 'secondary.main' : 'success.main') : coastal.colors.secondary,
               animation: isPlaying ? 'pulse 1.5s infinite ease-in-out' : 'none'
             }}>
               {enabled ? <VolumeUp fontSize="small" /> : <VolumeOff fontSize="small" />}
-              <Box component="span" sx={{ fontSize: '0.875rem', fontWeight: 500 }}>
+              <Box component="span" sx={{ ...coastal.type.meta, fontWeight: 500 }}>
                 {isPlaying ? 'Speaking...' : 'Voice'}
               </Box>
             </Box>

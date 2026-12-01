@@ -1,6 +1,6 @@
-import React from 'react';
-import { Typography, Box } from '@mui/material';
 import type { SxProps, Theme } from '@mui/material';
+import { Box, Typography } from '@mui/material';
+import React from 'react';
 
 interface SectionTitleProps {
   children: React.ReactNode;
@@ -16,7 +16,7 @@ const SectionTitle: React.FC<SectionTitleProps> = ({
   children,
   variant = 'h4',
   marginBottom = 4,
-  color = 'white',
+  color = 'text.primary',
   fontWeight = 'bold',
   sx = {},
   rightElement, // Destructure new prop

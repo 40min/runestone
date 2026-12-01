@@ -1,3 +1,4 @@
+import { coastal, coastalFieldStyles, coastalFocus } from "../../theme/coastalStone";
 import React from "react";
 import {
   Box,
@@ -17,19 +18,19 @@ import type { CheatsheetInfo } from "./types";
 const selectedCheatsheetSx = {
   minHeight: 42,
   borderRadius: "0.7rem",
-  color: "#dbe5fb",
+  color: coastal.colors.text,
   transition: "background-color 160ms ease, color 160ms ease, transform 160ms ease",
   "&:hover": {
-    backgroundColor: "rgba(148, 163, 184, 0.08)",
-    color: "#ffffff",
+    backgroundColor: coastal.colors.hover,
+    color: coastal.colors.text,
     transform: "translateX(2px)",
   },
   "&.Mui-selected": {
     position: "relative",
-    color: "#ffffff",
+    color: coastal.colors.text,
     background:
-      "linear-gradient(90deg, rgba(56, 224, 123, 0.14), rgba(56, 224, 123, 0.08))",
-    boxShadow: "0 10px 30px rgba(2, 8, 28, 0.2)",
+      coastal.colors.selected,
+    boxShadow: "none",
     "&::before": {
       content: '""',
       position: "absolute",
@@ -38,11 +39,11 @@ const selectedCheatsheetSx = {
       bottom: 8,
       width: 3,
       borderRadius: 999,
-      backgroundColor: "var(--primary-color)",
+      backgroundColor: coastal.colors.success,
     },
     "&:hover": {
       background:
-        "linear-gradient(90deg, rgba(56, 224, 123, 0.18), rgba(56, 224, 123, 0.1))",
+        coastal.colors.secondaryActionPressed,
     },
   },
 };
@@ -50,7 +51,7 @@ const selectedCheatsheetSx = {
 const cheatsheetTextSx = {
   "& .MuiListItemText-primary": {
     color: "inherit",
-    fontSize: "0.92rem",
+    ...coastal.type.meta,
     fontWeight: 500,
   },
 };
@@ -155,7 +156,7 @@ function GrammarSidebar({
         display: "flex",
         minWidth: 0,
         flexDirection: "column",
-        color: "white",
+        color: coastal.colors.text,
       }}
     >
       <Box
@@ -169,15 +170,16 @@ function GrammarSidebar({
           gap: 1.5,
           width: "fit-content",
           mb: 2.5,
-          color: "white",
+          color: coastal.colors.text,
           background: "none",
           border: 0,
           p: 0,
           font: "inherit",
           cursor: "pointer",
           textAlign: "left",
+          "&:focus-visible": coastalFocus,
           "&:hover .library-title": {
-            color: "var(--primary-color)",
+            color: coastal.colors.success,
           },
         }}
       >
@@ -185,7 +187,7 @@ function GrammarSidebar({
           size={26}
           strokeWidth={1.8}
           aria-hidden="true"
-          style={{ color: "var(--primary-color)" }}
+          style={{ color: coastal.colors.success }}
         />
         <Typography
           className="library-title"
@@ -209,29 +211,15 @@ function GrammarSidebar({
         clearLabel="Clear cheatsheet filter"
         sx={{ mb: 2.5, maxWidth: "none" }}
         inputSx={{
+          ...coastalFieldStyles,
           "& .MuiOutlinedInput-root": {
+            ...coastalFieldStyles["& .MuiOutlinedInput-root"],
             minHeight: 44,
-            backgroundColor: "rgba(7, 13, 43, 0.45)",
-            borderRadius: "0.75rem",
-            color: "#edf2ff",
-            "& fieldset": {
-              borderColor: "rgba(103, 124, 184, 0.42)",
-            },
-            "&:hover fieldset": {
-              borderColor: "rgba(132, 153, 214, 0.62)",
-            },
-            "&.Mui-focused fieldset": {
-              borderColor: "var(--primary-color)",
-            },
           },
           "& .MuiInputBase-input": {
+            ...coastalFieldStyles["& .MuiInputBase-input"],
+            ...coastal.type.meta,
             py: 1.15,
-            fontSize: "0.9rem",
-            color: "#edf2ff",
-            "&::placeholder": {
-              color: "#91a2c9",
-              opacity: 1,
-            },
           },
         }}
       />
@@ -241,7 +229,7 @@ function GrammarSidebar({
       ) : cheatsheets.length > 0 &&
         generalCheatsheets.length === 0 &&
         sortedCategoryKeys.length === 0 ? (
-        <Typography sx={{ px: 1, py: 2, color: "#8fa0c5", fontSize: "0.88rem" }}>
+        <Typography sx={{ px: 1, py: 2, color: coastal.colors.secondary, ...coastal.type.meta }}>
           No cheatsheets match “{filterQuery}”.
         </Typography>
       ) : (
@@ -271,9 +259,9 @@ function GrammarSidebar({
                     minHeight: 44,
                     borderRadius: "0.7rem",
                     px: 1,
-                    color: "#f3f6ff",
+                    color: coastal.colors.text,
                     "&:hover": {
-                      backgroundColor: "rgba(148, 163, 184, 0.06)",
+                      backgroundColor: coastal.colors.hover,
                     },
                   }}
                 >
@@ -282,14 +270,14 @@ function GrammarSidebar({
                     primaryTypographyProps={{
                       fontWeight: 700,
                       textTransform: "capitalize",
-                      fontSize: "0.94rem",
+                      ...coastal.type.meta,
                     }}
                     sx={cheatsheetTextSx}
                   />
                   {expandedCategories.has(category) || filterQuery.trim() ? (
-                    <ExpandLess sx={{ color: "#9aabd0", fontSize: 20 }} />
+                    <ExpandLess sx={{ color: coastal.colors.secondary, fontSize: 20 }} />
                   ) : (
-                    <ExpandMore sx={{ color: "#9aabd0", fontSize: 20 }} />
+                    <ExpandMore sx={{ color: coastal.colors.secondary, fontSize: 20 }} />
                   )}
                 </ListItemButton>
               </ListItem>
@@ -320,11 +308,11 @@ function GrammarSidebar({
           gap: 1,
           mt: 3,
           px: 1,
-          color: "#8fa0c5",
+          color: coastal.colors.secondary,
         }}
       >
         <Layers3 size={16} aria-hidden="true" />
-        <Typography sx={{ fontSize: "0.82rem" }}>
+        <Typography sx={{ ...coastal.type.meta }}>
           {filterQuery.trim()
             ? `${visibleCheatsheetCount} matching ${
                 visibleCheatsheetCount === 1 ? "cheatsheet" : "cheatsheets"

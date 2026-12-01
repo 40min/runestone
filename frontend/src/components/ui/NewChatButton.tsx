@@ -2,6 +2,8 @@ import React from 'react';
 import { PlusCircle } from 'lucide-react';
 import CustomButton from './CustomButton';
 
+import { chatUtilityButtonSx } from "../chat/chatStyles";
+
 interface NewChatButtonProps {
   onClick: () => void;
   isLoading: boolean;
@@ -19,18 +21,13 @@ export const NewChatButton: React.FC<NewChatButtonProps> = ({
       disabled={isLoading || !hasMessages}
       variant="secondary"
       sx={{
-        borderColor: 'var(--primary-color)',
-        color: 'var(--primary-color)',
-        '&:hover': {
-          borderColor: 'var(--primary-color)',
-          backgroundColor: 'rgba(56, 224, 123, 0.1)',
-        },
+        ...chatUtilityButtonSx,
         display: 'flex',
         alignItems: 'center',
         gap: 1,
-        px: 2, // Reduced from 4
-        py: 0.5, // Reduced from 1
-        fontSize: '0.875rem', // Smaller text
+        px: 2,
+        py: 0.5,
+        fontSize: '0.875rem',
       }}
     >
       <PlusCircle size={16} />

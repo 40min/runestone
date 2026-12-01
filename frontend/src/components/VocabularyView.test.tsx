@@ -511,6 +511,8 @@ describe("VocabularyView", () => {
 
     const searchButton = screen.getByRole("button", { name: /search/i });
     expect(searchButton).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Add word" }))
+      .toHaveStyle({ backgroundColor: "#CBD1AF" });
   });
 
   it("calls useRecentVocabulary when search button is clicked", () => {
@@ -566,9 +568,11 @@ describe("VocabularyView", () => {
 
     fireEvent.click(checkbox);
     expect(mockUseRecentVocabulary).toHaveBeenLastCalledWith("", true);
+    expect(checkbox).toBeChecked();
 
     fireEvent.click(checkbox);
     expect(mockUseRecentVocabulary).toHaveBeenLastCalledWith("", false);
+    expect(checkbox).not.toBeChecked();
   });
 
   it("calls useRecentVocabulary with search term when >3 characters", async () => {

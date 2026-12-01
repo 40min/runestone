@@ -3,6 +3,8 @@ import userEvent from "@testing-library/user-event";
 import AddEditVocabularyModal from "./AddEditVocabularyModal";
 import { VOCABULARY_IMPROVEMENT_MODES } from "../constants";
 import { AuthProvider } from "../context/AuthContext";
+import { ThemeProvider } from "@mui/material/styles";
+import { coastalTheme } from "../theme/coastalStone";
 
 // Mock the useVocabulary hook
 vi.mock("../hooks/useVocabulary", () => ({
@@ -71,6 +73,71 @@ describe("AddEditVocabularyModal", () => {
     expect(screen.getByRole("checkbox", { name: "In Learning" })).toBeInTheDocument();
     expect(screen.getByRole("group", { name: "Priority (0-9)" })).toBeInTheDocument();
     expect(screen.getByText("0 = sooner · 9 = later")).toBeInTheDocument();
+  });
+
+  it("uses Coastal Stone with or without the deprecated opt-in prop", () => {
+    const { rerender } = renderWithAuthProvider(
+      <AddEditVocabularyModal {...defaultProps} visualTheme="coastal" />
+    );
+
+    expect(screen.getByRole("dialog")).toHaveStyle({
+      color: "#14251A",
+      background: "#F8F6F3",
+      boxShadow: "none",
+    });
+
+    rerender(
+      <AuthProvider>
+        <AddEditVocabularyModal {...defaultProps} />
+      </AuthProvider>
+    );
+
+    expect(screen.getByRole("dialog")).toHaveStyle({
+      color: "#14251A",
+      background: "#F8F6F3",
+      boxShadow: "none",
+    });
+  });
+
+  it("keeps study selections distinct from control boundaries in Coastal Stone", async () => {
+    const user = userEvent.setup();
+    renderWithAuthProvider(
+      <ThemeProvider theme={coastalTheme}>
+        <AddEditVocabularyModal {...defaultProps} visualTheme="coastal" />
+      </ThemeProvider>
+    );
+
+    const learningCheckbox = screen.getByRole("checkbox", { name: "In Learning" });
+    const checkboxControl = learningCheckbox.closest(".MuiCheckbox-root");
+    expect(learningCheckbox).toBeChecked();
+    expect(checkboxControl).toHaveStyle({ color: "#14251A", backgroundColor: "#BED1C5" });
+
+    await user.click(learningCheckbox);
+    expect(learningCheckbox).not.toBeChecked();
+    expect(checkboxControl).toHaveStyle({ color: "#647267" });
+    expect(checkboxControl).not.toHaveStyle({ backgroundColor: "#BED1C5" });
+
+    await user.click(learningCheckbox);
+    expect(learningCheckbox).toBeChecked();
+    expect(checkboxControl).toHaveStyle({ color: "#14251A", backgroundColor: "#BED1C5" });
+
+    const firstPriority = screen.getByRole("button", { name: "Priority 0" });
+    const lastPriority = screen.getByRole("button", { name: "Priority 9" });
+    await user.click(firstPriority);
+    expect(firstPriority).toHaveAttribute("aria-pressed", "true");
+    expect(firstPriority).toHaveStyle({ backgroundColor: "#BED1C5", borderColor: "#647267" });
+
+    await user.click(lastPriority);
+    expect(lastPriority).toHaveAttribute("aria-pressed", "true");
+    expect(lastPriority).toHaveStyle({ backgroundColor: "#BED1C5", borderColor: "#647267" });
+    expect(firstPriority).toHaveAttribute("aria-pressed", "false");
+    expect(firstPriority).toHaveStyle({ backgroundColor: "#F8F6F3" });
+
+    const wordInput = screen.getByLabelText("Swedish Word/Phrase");
+    expect(wordInput.closest(".MuiOutlinedInput-root"))
+      .toHaveStyle({ backgroundColor: "#F9F9F7" });
+    expect(wordInput.closest(".MuiOutlinedInput-root")?.querySelector("fieldset"))
+      .toHaveStyle({ borderColor: "#647267" });
   });
 
   it("renders the modal for editing an existing item", () => {
@@ -157,7 +224,7 @@ describe("AddEditVocabularyModal", () => {
 
   it("ignores a lookup result after the modal is closed", async () => {
     const user = userEvent.setup();
-    let resolveLookup: (item: unknown) => void = () => {};
+    let resolveLookup: (item: unknown) => void = () => { };
     mockOnLookup.mockReturnValue(
       new Promise((resolve) => {
         resolveLookup = resolve;
@@ -321,7 +388,7 @@ describe("AddEditVocabularyModal", () => {
 
   it("replaces suggestion actions with progress while improving", async () => {
     const user = userEvent.setup();
-    mockImproveVocabularyItem.mockImplementation(() => new Promise(() => {})); // Never resolves
+    mockImproveVocabularyItem.mockImplementation(() => new Promise(() => { })); // Never resolves
 
     renderWithAuthProvider(<AddEditVocabularyModal {...defaultProps} />);
 
@@ -347,7 +414,7 @@ describe("AddEditVocabularyModal", () => {
       translation: string;
       example_phrase: string;
       extra_info: string;
-    }) => void = () => {};
+    }) => void = () => { };
     mockImproveVocabularyItem.mockReturnValue(
       new Promise((resolve) => {
         resolveImprove = resolve;
@@ -376,7 +443,7 @@ describe("AddEditVocabularyModal", () => {
 
   it("ignores an AI error after the modal is closed", async () => {
     const user = userEvent.setup();
-    let rejectImprove: (reason?: unknown) => void = () => {};
+    let rejectImprove: (reason?: unknown) => void = () => { };
     mockImproveVocabularyItem.mockReturnValue(
       new Promise((_resolve, reject) => {
         rejectImprove = reject;
@@ -444,7 +511,7 @@ describe("AddEditVocabularyModal", () => {
 
   it("replaces save with progress while pending and restores it after completion", async () => {
     const user = userEvent.setup();
-    let resolveSave: () => void = () => {};
+    let resolveSave: () => void = () => { };
     mockOnSave.mockReturnValue(
       new Promise<void>((resolve) => {
         resolveSave = resolve;

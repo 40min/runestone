@@ -1,7 +1,9 @@
-import React from 'react';
-import { Box, Typography, Alert } from '@mui/material';
 import type { SxProps, Theme } from '@mui/material';
+import { Alert, Box, Typography } from '@mui/material';
 import { AlertTriangle } from 'lucide-react';
+import React from 'react';
+
+import { coastal, coastalBorder } from "../../theme/coastalStone";
 
 interface ErrorAlertProps {
   message: string;
@@ -22,9 +24,9 @@ const ErrorAlert: React.FC<ErrorAlertProps> = ({
       <Box sx={{ maxWidth: '64rem', mx: 'auto', mt: 8, ...sx }}>
         <Box
           sx={{
-            backgroundColor: 'rgba(220, 38, 38, 0.1)',
-            border: '1px solid #dc2626',
-            borderRadius: '0.75rem',
+            backgroundColor: coastal.colors.errorSurface,
+            border: coastalBorder,
+            borderRadius: coastal.radius.panel,
             p: 6,
           }}
         >
@@ -34,14 +36,14 @@ const ErrorAlert: React.FC<ErrorAlertProps> = ({
                 sx={{
                   width: 10,
                   height: 10,
-                  backgroundColor: 'rgba(220, 38, 38, 0.5)',
+                  backgroundColor: coastal.colors.error,
                   borderRadius: '50%',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                 }}
               >
-                <AlertTriangle size={20} style={{ color: '#ef4444' }} />
+                <AlertTriangle size={20} style={{ color: coastal.colors.error }} />
               </Box>
             </Box>
             <Box sx={{ ml: 4 }}>
@@ -50,13 +52,13 @@ const ErrorAlert: React.FC<ErrorAlertProps> = ({
                 sx={{
                   fontSize: '1.125rem',
                   fontWeight: 600,
-                  color: '#ef4444',
+                  color: coastal.colors.error,
                   mb: 1,
                 }}
               >
                 {title}
               </Typography>
-              <Box sx={{ color: '#dc2626' }}>
+              <Box sx={{ color: coastal.colors.error }}>
                 <Typography>{message}</Typography>
               </Box>
             </Box>

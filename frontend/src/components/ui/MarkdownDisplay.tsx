@@ -1,5 +1,5 @@
-import React from 'react';
 import { Box } from '@mui/material';
+import React from 'react';
 import { parseMarkdown } from '../../utils/markdownParser';
 
 interface MarkdownDisplayProps {
@@ -9,7 +9,7 @@ interface MarkdownDisplayProps {
 const MarkdownDisplay: React.FC<MarkdownDisplayProps> = ({ markdownContent }) => {
   return (
     <Box
-      sx={{ color: 'white' }}
+      sx={{ color: 'text.primary' }}
       className="markdown-content"
       dangerouslySetInnerHTML={{
         // parseMarkdown is the single DOMPurify sanitization boundary.

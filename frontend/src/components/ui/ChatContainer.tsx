@@ -2,6 +2,8 @@ import React from 'react';
 import { Box } from '@mui/material';
 import { chatPanelSx } from '../chat/chatStyles';
 
+import { coastal } from "../../theme/coastalStone";
+
 interface ChatContainerProps {
   children: React.ReactNode;
   ref?: React.Ref<HTMLDivElement>;
@@ -24,11 +26,11 @@ export const ChatContainer = React.forwardRef<HTMLDivElement, ChatContainerProps
             width: '8px',
           },
           '&::-webkit-scrollbar-track': {
-            backgroundColor: 'rgba(9, 19, 52, 0.8)',
+            backgroundColor: coastal.colors.navigation,
             borderRadius: '4px',
           },
           '&::-webkit-scrollbar-thumb': {
-            backgroundColor: 'rgba(80, 111, 186, 0.72)',
+            backgroundColor: coastal.colors.border,
             borderRadius: '4px',
           },
         }}

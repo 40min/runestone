@@ -1,3 +1,4 @@
+import { coastal, coastalBorder, coastalPriorityGradient } from "../theme/coastalStone";
 import React from "react";
 import { Box, Drawer, Typography } from "@mui/material";
 import { useVocabularyDistribution } from "../hooks/useVocabulary";
@@ -17,18 +18,7 @@ interface VocabularyStatsModalProps {
   statsError: string | null;
 }
 
-const PRIORITY_COLORS = [
-  "#b91c1c",
-  "#ef4444",
-  "#ff5a5f",
-  "#f97316",
-  "#fb923c",
-  "#fbbf24",
-  "#fde047",
-  "#bef264",
-  "#86efac",
-  "#4ade80",
-];
+const PRIORITY_COLORS = coastal.priorities;
 
 const PRIORITY_NAMES = [
   "Highest",
@@ -95,8 +85,7 @@ const VocabularyStatsModal: React.FC<VocabularyStatsModalProps> = ({
         slotProps: {
           backdrop: {
             sx: {
-              backgroundColor: "rgba(2, 6, 24, 0.78)",
-              backdropFilter: "blur(3px)",
+              backgroundColor: coastal.colors.backdrop,
             },
           },
         },
@@ -106,12 +95,11 @@ const VocabularyStatsModal: React.FC<VocabularyStatsModalProps> = ({
         onClick: onClose,
         sx: {
           width: "min(650px, 94vw)",
-          color: "#f4f7ff",
+          color: coastal.colors.text,
           cursor: "pointer",
-          borderLeft: "1px solid rgba(103, 121, 181, 0.52)",
-          background:
-            "linear-gradient(155deg, rgba(18, 26, 65, 0.99), rgba(7, 12, 43, 0.99) 68%)",
-          boxShadow: "-28px 0 90px rgba(0, 0, 0, 0.48)",
+          borderLeft: coastalBorder,
+          background: coastal.colors.surface,
+          boxShadow: "none",
         },
       }}
     >
@@ -123,18 +111,18 @@ const VocabularyStatsModal: React.FC<VocabularyStatsModalProps> = ({
           gap: 2,
           px: { xs: 2.5, sm: 4 },
           py: { xs: 2.5, sm: 3.5 },
-          borderBottom: "1px solid rgba(99, 114, 173, 0.35)",
+          borderBottom: coastalBorder,
         }}
       >
         <Box>
           <Typography
             id="vocab-stats-title"
             component="h2"
-            sx={{ fontSize: "1.35rem", fontWeight: 700, letterSpacing: "-0.025em" }}
+            sx={{ fontFamily: coastal.fonts.heading, ...coastal.type.drawer.title }}
           >
             Vocabulary statistics
           </Typography>
-          <Typography sx={{ color: "#99a8ca", fontSize: "0.78rem", mt: 0.6 }}>
+          <Typography sx={{ color: coastal.colors.secondary, ...coastal.type.drawer.label, mt: 0.6 }}>
             A clearer view of what is active, learned, and waiting.
           </Typography>
         </Box>
@@ -151,10 +139,10 @@ const VocabularyStatsModal: React.FC<VocabularyStatsModalProps> = ({
 
         {!showLoading && !error && allEmpty && (
           <Box sx={{ textAlign: "center", py: 8 }}>
-            <Typography sx={{ color: "#c4cee8", mb: 1 }}>
+            <Typography sx={{ color: coastal.colors.text, mb: 1 }}>
               No vocabulary data yet
             </Typography>
-            <Typography sx={{ color: "#7180a7", fontSize: "0.78rem" }}>
+            <Typography sx={{ color: coastal.colors.secondary, ...coastal.type.drawer.label }}>
               Add words to your active vocabulary to see statistics here.
             </Typography>
           </Box>
@@ -168,10 +156,9 @@ const VocabularyStatsModal: React.FC<VocabularyStatsModalProps> = ({
               aria-labelledby="learning-history-title"
               sx={{
                 mb: 2.25,
-                borderRadius: 2,
-                border: "1px solid rgba(103, 121, 181, 0.44)",
-                background:
-                  "radial-gradient(circle at 10% 8%, rgba(35, 50, 116, 0.52), rgba(7, 11, 39, 0.92))",
+                borderRadius: coastal.radius.panel,
+                border: coastalBorder,
+                background: coastal.colors.surface,
                 overflow: "hidden",
               }}
             >
@@ -189,8 +176,8 @@ const VocabularyStatsModal: React.FC<VocabularyStatsModalProps> = ({
               <Box>
                 <Typography
                   sx={{
-                    color: "#f4f7ff",
-                    fontSize: "1.75rem",
+                    color: coastal.colors.text,
+                    ...coastal.type.drawer.total,
                     fontWeight: 700,
                     lineHeight: 1,
                     letterSpacing: "-0.045em",
@@ -199,7 +186,7 @@ const VocabularyStatsModal: React.FC<VocabularyStatsModalProps> = ({
                 >
                   {total.toLocaleString()}
                 </Typography>
-                <Typography sx={{ color: "#8d9bc0", fontSize: "0.68rem", mt: 0.65 }}>
+                <Typography sx={{ color: coastal.colors.secondary, ...coastal.type.drawer.note, mt: 0.65 }}>
                   words included in these distributions
                 </Typography>
               </Box>
@@ -218,15 +205,15 @@ const VocabularyStatsModal: React.FC<VocabularyStatsModalProps> = ({
                     position: "absolute",
                     inset: 12,
                     borderRadius: "50%",
-                    backgroundColor: "#0d1534",
+                    backgroundColor: coastal.colors.surface,
                   },
                 }}
               >
                 <Box sx={{ position: "relative", zIndex: 1, textAlign: "center" }}>
-                  <Typography sx={{ fontSize: "0.8rem", fontWeight: 700, lineHeight: 1 }}>
+                  <Typography sx={{ fontSize: 14, fontWeight: 700, lineHeight: 1 }}>
                     {unseenPercentage}%
                   </Typography>
-                  <Typography sx={{ color: "#8795b9", fontSize: "0.54rem", mt: 0.3 }}>
+                  <Typography sx={{ color: coastal.colors.secondary, fontSize: 11, mt: 0.3 }}>
                     unseen
                   </Typography>
                 </Box>
@@ -240,18 +227,18 @@ const VocabularyStatsModal: React.FC<VocabularyStatsModalProps> = ({
               sx={{
                 px: 2.5,
                 py: 2,
-                borderTop: "1px solid rgba(99, 114, 173, 0.28)",
+                borderTop: coastalBorder,
               }}
             >
-              <Typography id="learning-history-title" sx={{ fontSize: "0.82rem", fontWeight: 700, mb: 0.4 }}>
+              <Typography id="learning-history-title" sx={{ fontFamily: coastal.fonts.ui, ...coastal.type.drawer.heading, mb: 0.4 }}>
                 Learning history
               </Typography>
-              <Typography sx={{ color: "#7583aa", fontSize: "0.65rem", mb: 1.5 }}>
+              <Typography sx={{ color: coastal.colors.secondary, ...coastal.type.drawer.note, mb: 1.5 }}>
                 How many times each word has been reviewed.
               </Typography>
 
               {learnedTotal === 0 ? (
-                <Typography sx={{ color: "#7180a7", fontSize: "0.75rem" }}>
+                <Typography sx={{ color: coastal.colors.secondary, ...coastal.type.drawer.label }}>
                   No data yet
                 </Typography>
               ) : (
@@ -261,18 +248,18 @@ const VocabularyStatsModal: React.FC<VocabularyStatsModalProps> = ({
                       <Box
                         aria-hidden="true"
                         sx={{
-                          width: 7,
-                          height: 7,
+                          width: 8, flexShrink: 0,
+                          height: 8,
                           borderRadius: "50%",
                           backgroundColor: LEARNED_COLORS[index % LEARNED_COLORS.length],
                           opacity: item.count === 0 ? 0.35 : 1,
                         }}
                       />
-                      <Typography sx={{ color: "#aab7d4", fontSize: "0.7rem" }}>
+                      <Typography sx={{ color: coastal.colors.secondary, ...coastal.type.drawer.note }}>
                         {learnedLabel(item.label)}
                       </Typography>
                       <Typography
-                        sx={{ ml: "auto", color: "#e1e7f8", fontSize: "0.7rem", fontWeight: 700, fontVariantNumeric: "tabular-nums" }}
+                        sx={{ ml: "auto", color: coastal.colors.text, ...coastal.type.drawer.note, fontWeight: 700, fontVariantNumeric: "tabular-nums" }}
                       >
                         {item.count.toLocaleString()}
                       </Typography>
@@ -290,15 +277,15 @@ const VocabularyStatsModal: React.FC<VocabularyStatsModalProps> = ({
               aria-labelledby="priority-distribution-title"
               sx={{
                 p: 2.5,
-                borderRadius: 2,
-                border: "1px solid rgba(99, 114, 173, 0.34)",
-                backgroundColor: "rgba(255,255,255,.02)",
+                borderRadius: coastal.radius.panel,
+                border: coastalBorder,
+                backgroundColor: coastal.colors.surface,
               }}
             >
-              <Typography id="priority-distribution-title" sx={{ fontSize: "0.82rem", fontWeight: 700, mb: 0.4 }}>
+              <Typography id="priority-distribution-title" sx={{ fontFamily: coastal.fonts.ui, ...coastal.type.drawer.heading, mb: 0.4 }}>
                 Priority distribution
               </Typography>
-              <Typography sx={{ color: "#7583aa", fontSize: "0.65rem", mb: 1.5 }}>
+              <Typography sx={{ color: coastal.colors.secondary, ...coastal.type.drawer.note, mb: 1.5 }}>
                 Relative count across the ten priority levels.
               </Typography>
 
@@ -313,7 +300,7 @@ const VocabularyStatsModal: React.FC<VocabularyStatsModalProps> = ({
                     key={item.priority}
                     sx={{
                       display: "grid",
-                      gridTemplateColumns: "120px 1fr 44px",
+                      gridTemplateColumns: { xs: "120px minmax(0, 1fr) 30px", sm: "132px minmax(0, 1fr) 44px" },
                       alignItems: "center",
                       gap: 1.25,
                       my: 1,
@@ -322,13 +309,13 @@ const VocabularyStatsModal: React.FC<VocabularyStatsModalProps> = ({
                     <Box sx={{ display: "flex", alignItems: "center", gap: 0.9, minWidth: 0 }}>
                       <Box
                         aria-hidden="true"
-                        sx={{ width: 7, height: 7, flexShrink: 0, borderRadius: "50%", backgroundColor: PRIORITY_COLORS[priority] }}
+                        sx={{ width: 8, flexShrink: 0, height: 8, borderRadius: "50%", backgroundColor: PRIORITY_COLORS[priority] }}
                       />
-                      <Typography sx={{ color: "#aab7d4", fontSize: "0.67rem", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                      <Typography sx={{ color: coastal.colors.secondary, ...coastal.type.drawer.note }}>
                         {PRIORITY_NAMES[priority]} · {priority}
                       </Typography>
                     </Box>
-                    <Box sx={{ height: 6, overflow: "hidden", borderRadius: 99, backgroundColor: "rgba(127,148,205,.12)" }}>
+                    <Box sx={{ height: 8, overflow: "hidden", borderRadius: 99, backgroundColor: coastal.colors.track }}>
                       <Box
                         data-testid={`priority-bar-${priority}`}
                         data-color={PRIORITY_COLORS[priority]}
@@ -336,11 +323,11 @@ const VocabularyStatsModal: React.FC<VocabularyStatsModalProps> = ({
                           width: item.count > 0 ? `${Math.max(width, 1)}%` : 0,
                           height: "100%",
                           borderRadius: "inherit",
-                          backgroundColor: PRIORITY_COLORS[priority],
+                          background: coastalPriorityGradient(priority),
                         }}
                       />
                     </Box>
-                    <Typography sx={{ color: "#8290b5", fontSize: "0.67rem", textAlign: "right", fontVariantNumeric: "tabular-nums" }}>
+                    <Typography sx={{ color: coastal.colors.secondary, ...coastal.type.drawer.note, textAlign: "right", fontVariantNumeric: "tabular-nums" }}>
                       {item.count.toLocaleString()}
                     </Typography>
                   </Box>

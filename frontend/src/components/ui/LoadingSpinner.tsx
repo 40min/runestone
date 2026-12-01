@@ -1,6 +1,8 @@
-import React from 'react';
-import { Box, CircularProgress, Typography } from '@mui/material';
 import type { SxProps, Theme } from '@mui/material';
+import { Box, CircularProgress, Typography } from '@mui/material';
+import React from 'react';
+
+import { coastal } from "../../theme/coastalStone";
 
 interface LoadingSpinnerProps {
   size?: number;
@@ -11,7 +13,7 @@ interface LoadingSpinnerProps {
 
 const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
   size = 32,
-  color = 'var(--primary-color)',
+  color,
   message,
   sx = {},
 }) => {
@@ -31,16 +33,16 @@ const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
         ...sx,
       }}
     >
-      <CircularProgress size={size} sx={{ color }} />
+      <CircularProgress size={size} sx={{ color: color ?? coastal.colors.success }} />
       {message && (
         <Typography
           variant="body2"
           sx={{
-            color: 'white',
-            fontSize: '0.875rem',
+            color: coastal.colors.text,
+            ...coastal.type.meta,
             fontWeight: 500,
             textAlign: 'center',
-            textShadow: '0 0 4px rgba(0, 0, 0, 0.5)',
+            textShadow: 'none',
           }}
         >
           {message}

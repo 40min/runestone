@@ -1,3 +1,4 @@
+import { coastal, coastalBorder } from "../../theme/coastalStone";
 import React from "react";
 import { Box, Typography } from "@mui/material";
 import type { VocabularyStats } from "../../hooks/useVocabulary";
@@ -51,7 +52,7 @@ const formatNumber = (value: number) => value.toLocaleString();
 const getPercentage = (value: number, total: number) =>
   total > 0 ? Math.round((value / total) * 100) : 0;
 
-const metricBorder = "1px solid rgba(103, 121, 181, 0.32)";
+const metricBorder = coastalBorder;
 
 const VocabularyOverview: React.FC<VocabularyOverviewProps> = ({
   stats,
@@ -77,9 +78,8 @@ const VocabularyOverview: React.FC<VocabularyOverviewProps> = ({
             },
         overflow: "hidden",
         border: metricBorder,
-        borderRadius: 2.25,
-        background:
-          "radial-gradient(circle at 5% 10%, rgba(31, 49, 113, 0.72), rgba(8, 13, 47, 0.94) 48%)",
+        borderRadius: coastal.radius.panel,
+        background: coastal.colors.surface,
       }}
     >
       {metricDefinitions.map((metric, index) => {
@@ -114,14 +114,14 @@ const VocabularyOverview: React.FC<VocabularyOverviewProps> = ({
           >
             <Box sx={{ minWidth: 0 }}>
               <Typography
-                sx={{ color: "#a8b6d8", fontSize: compact ? "0.68rem" : "0.78rem", mb: compact ? 0.4 : 0.8 }}
+                sx={{ color: coastal.colors.secondary, ...(compact ? coastal.type.drawer.label : { fontSize: "0.78rem" }), mb: compact ? 0.4 : 0.8 }}
               >
                 {metric.label}
               </Typography>
               <Typography
                 sx={{
-                  color: "#f4f7ff",
-                  fontSize: compact ? "1.25rem" : { xs: "1.75rem", md: "2rem" },
+                  color: coastal.colors.text,
+                  ...(compact ? coastal.type.drawer.value : { fontSize: { xs: "1.75rem", md: "2rem" } }),
                   fontWeight: 700,
                   letterSpacing: "-0.04em",
                   lineHeight: 1,
@@ -131,7 +131,7 @@ const VocabularyOverview: React.FC<VocabularyOverviewProps> = ({
                 {loading || !stats ? "…" : formatNumber(value)}
               </Typography>
               <Typography
-                sx={{ color: "#7f8db2", fontSize: compact ? "0.65rem" : "0.72rem", mt: compact ? 0.5 : 1.1 }}
+                sx={{ color: coastal.colors.secondary, ...(compact ? coastal.type.drawer.note : { fontSize: "0.72rem" }), mt: compact ? 0.5 : 1.1 }}
               >
                 {stats ? metric.note(stats) : "Loading vocabulary summary"}
               </Typography>
@@ -155,8 +155,8 @@ const VocabularyOverview: React.FC<VocabularyOverviewProps> = ({
                         borderRadius: 99,
                         backgroundColor:
                           segment < activeSegments
-                            ? "#38e07b"
-                            : "rgba(56, 224, 123, 0.16)",
+                            ? coastal.colors.success
+                            : coastal.colors.track,
                       }}
                     />
                   ))}
@@ -174,14 +174,14 @@ const VocabularyOverview: React.FC<VocabularyOverviewProps> = ({
                   borderRadius: "50%",
                   display: "grid",
                   placeItems: "center",
-                  background: `conic-gradient(#38e07b ${studiedPercentage}%, rgba(56, 224, 123, 0.13) 0)`,
+                  background: `conic-gradient(${coastal.colors.success} ${studiedPercentage}%, ${coastal.colors.track} 0)`,
                   position: "relative",
                   "&::after": {
                     content: '""',
                     position: "absolute",
                     inset: compact ? 6 : 10,
                     borderRadius: "50%",
-                    backgroundColor: "#10183d",
+                    backgroundColor: coastal.colors.surface,
                   },
                 }}
               >
@@ -189,9 +189,9 @@ const VocabularyOverview: React.FC<VocabularyOverviewProps> = ({
                   sx={{
                     position: "relative",
                     zIndex: 1,
-                    color: "#f4f7ff",
+                    color: coastal.colors.text,
                     fontWeight: 700,
-                    fontSize: compact ? "0.62rem" : "0.78rem",
+                    fontSize: compact ? 12 : "0.78rem",
                   }}
                 >
                   {studiedPercentage}%
