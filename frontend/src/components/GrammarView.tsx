@@ -1,3 +1,4 @@
+import { coastal, coastalBorder } from "../theme/coastalStone";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Box, Drawer, Typography } from "@mui/material";
 import {
@@ -250,7 +251,7 @@ const GrammarView: React.FC = () => {
           variant="h2"
           marginBottom={1}
           sx={{
-            color: "#f7f9ff",
+            color: coastal.colors.text,
             fontSize: { xs: "2.25rem", md: "3.25rem" },
             lineHeight: 1.05,
             letterSpacing: "-0.045em",
@@ -261,7 +262,7 @@ const GrammarView: React.FC = () => {
         <Typography
           sx={{
             maxWidth: 680,
-            color: "#b8c5e3",
+            color: coastal.colors.secondary,
             fontSize: { xs: "1rem", md: "1.08rem" },
           }}
         >
@@ -374,7 +375,7 @@ const GrammarView: React.FC = () => {
           right: 2,
           bottom: 2,
           zIndex: 1200,
-          boxShadow: "0 8px 24px rgba(2, 8, 28, 0.35)",
+          boxShadow: "none",
         }}
       >
         Topics
@@ -392,8 +393,8 @@ const GrammarView: React.FC = () => {
             width: "min(320px, 88vw)",
             p: 2,
             background:
-              "linear-gradient(180deg, rgba(15, 24, 58, 0.99) 0%, rgba(6, 11, 38, 0.99) 100%)",
-            borderRight: "1px solid rgba(99, 114, 173, 0.35)",
+              coastal.colors.surface,
+            borderRight: coastalBorder,
           },
         }}
       >
