@@ -2,6 +2,8 @@ import React from "react";
 import { Box, MenuItem, Select, Typography } from "@mui/material";
 import { VoiceToggle } from "../ui";
 
+import { coastal } from "../../theme/coastalStone";
+
 interface ChatPlaybackSettingsProps {
   voiceEnabled: boolean;
   isAudioPlaying: boolean;
@@ -31,6 +33,11 @@ export const ChatPlaybackSettings: React.FC<ChatPlaybackSettingsProps> = ({
         alignItems: "center",
         pl: 0.25,
         pt: 0.5,
+        "& .MuiFormControlLabel-label > .MuiBox-root": {
+          color: voiceEnabled ? coastal.colors.focus : coastal.colors.secondary,
+        },
+        "& .MuiSwitch-switchBase.Mui-checked": { color: coastal.colors.focus },
+        "& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track": { backgroundColor: coastal.colors.focus },
       }}
     >
       <VoiceToggle
@@ -41,7 +48,7 @@ export const ChatPlaybackSettings: React.FC<ChatPlaybackSettingsProps> = ({
       />
 
       <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-        <Typography variant="caption" sx={{ color: "#9ca3af" }}>
+        <Typography variant="caption" sx={{ color: coastal.colors.secondary }}>
           Speed:
         </Typography>
         <Select
@@ -50,12 +57,12 @@ export const ChatPlaybackSettings: React.FC<ChatPlaybackSettingsProps> = ({
           size="small"
           variant="standard"
           sx={{
-            color: "#9ca3af",
+            color: coastal.colors.secondary,
             fontSize: "0.8rem",
             "& .MuiSelect-select": { py: 0, pr: 3 },
-            "&:before": { borderColor: "#4b5563" },
+            "&:before": { borderColor: coastal.colors.controlBorder },
             "&:hover:not(.Mui-disabled):before": {
-              borderColor: "#9ca3af",
+              borderColor: coastal.colors.secondary,
             },
           }}
         >

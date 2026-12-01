@@ -129,7 +129,7 @@ function App() {
     <div
       className={`${currentView === "chat" ? "h-dvh overflow-hidden" : "min-h-screen"} bg-[#060b26]`}
       style={
-        currentView === "vocabulary" || currentView === "analyzer" || currentView === "recall" || currentView === "grammar"
+        currentView === "vocabulary" || currentView === "analyzer" || currentView === "recall" || currentView === "grammar" || currentView === "chat"
           ? { backgroundColor: coastal.colors.background }
           : undefined
       }
@@ -142,7 +142,7 @@ function App() {
             style={
               currentView === "vocabulary"
                 ? { maxWidth: coastal.layout.contentWidth }
-                : currentView === "analyzer" || currentView === "recall" || currentView === "grammar"
+                : currentView === "analyzer" || currentView === "recall" || currentView === "grammar" || currentView === "chat"
                   ? { fontFamily: coastal.fonts.ui, color: coastal.colors.text }
                   : undefined
             }
@@ -246,7 +246,9 @@ function App() {
                 <GrammarView />
               </ThemeProvider>
             ) : currentView === "chat" ? (
-              <ChatView />
+              <ThemeProvider theme={coastalTheme}>
+                <ChatView />
+              </ThemeProvider>
             ) : (
               <Profile />
             )}

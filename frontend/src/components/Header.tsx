@@ -12,8 +12,6 @@ const headerBackground = coastal.colors.navigation;
 const headerBorder = coastalBorder;
 const headerTextColor = coastal.colors.text;
 const headerMutedTextColor = coastal.colors.text;
-const activeNavBackground = coastal.colors.navigationSelected;
-const activeNavHoverBackground = coastal.colors.primaryHover;
 const navHoverBackground = coastal.colors.hover;
 const mobileTargetSize = 44;
 const mobileNavIconSize = 16;
@@ -25,6 +23,9 @@ interface HeaderProps {
 }
 
 const Header: React.FC<HeaderProps> = ({ currentView, onViewChange }) => {
+  const activeNavBackground = currentView === "chat" ? coastal.colors.selected : coastal.colors.navigationSelected;
+  const activeNavHoverBackground = currentView === "chat" ? coastal.colors.secondaryActionHover : coastal.colors.primaryHover;
+  const activeNavPressedBackground = currentView === "chat" ? coastal.colors.secondaryActionPressed : coastal.colors.primaryPressed;
   const { logout } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -79,7 +80,7 @@ const Header: React.FC<HeaderProps> = ({ currentView, onViewChange }) => {
                   color: headerTextColor,
                 },
                 '&:active, &:hover:active': {
-                  backgroundColor: currentView === item.id ? coastal.colors.primaryPressed : coastal.colors.secondaryActionPressed,
+                  backgroundColor: currentView === item.id ? activeNavPressedBackground : coastal.colors.secondaryActionPressed,
                 },
               }}
             >
@@ -180,7 +181,7 @@ const Header: React.FC<HeaderProps> = ({ currentView, onViewChange }) => {
                   backgroundColor: currentView === item.id ? activeNavHoverBackground : navHoverBackground,
                 },
                 '&:active, &:hover:active': {
-                  backgroundColor: currentView === item.id ? coastal.colors.primaryPressed : coastal.colors.secondaryActionPressed,
+                  backgroundColor: currentView === item.id ? activeNavPressedBackground : coastal.colors.secondaryActionPressed,
                 },
               }}
             >

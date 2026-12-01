@@ -3,6 +3,8 @@ import { Box } from "@mui/material";
 import { Send } from "lucide-react";
 import { ChatInput, CustomButton } from "../ui";
 
+import { coastal, coastalControlBorder } from "../../theme/coastalStone";
+
 interface ChatComposerInputRowProps {
   inputMessage: string;
   isAnyProcessing: boolean;
@@ -51,9 +53,14 @@ export const ChatComposerInputRow: React.FC<ChatComposerInputRowProps> = ({
           px: { xs: 0, sm: 3 },
           fontWeight: 700,
           letterSpacing: 0,
+          color: coastal.colors.text,
+          backgroundColor: coastal.colors.oliveAction,
+          border: coastalControlBorder,
+          "&:hover": { backgroundColor: coastal.colors.oliveActionHover },
+          "&:active": { backgroundColor: coastal.colors.oliveActionPressed },
           "&.Mui-disabled": {
-            backgroundColor: "rgba(56, 224, 123, 0.34)",
-            color: "rgba(17, 23, 20, 0.7)",
+            backgroundColor: coastal.colors.disabledSurface,
+            color: coastal.colors.disabled,
             opacity: 1,
           },
         }}

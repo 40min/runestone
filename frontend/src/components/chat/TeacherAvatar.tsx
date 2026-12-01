@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Box } from "@mui/material";
+import { alpha } from "@mui/material/styles";
 import bjornConcerned from "../../assets/emotions/bjorn_concerned.png";
 import bjornHappy from "../../assets/emotions/bjorn_happy.png";
 import bjornHopeful from "../../assets/emotions/bjorn_hopeful.png";
@@ -189,6 +190,8 @@ export const TeacherAvatar: React.FC<TeacherAvatarProps> = ({
         width: size,
         height: size,
         flex: `0 0 ${size}px`,
+        borderRadius: "50%",
+        boxShadow: `0 0 0 1px ${alpha(avatarChrome.border, 0.24)}, 0 0 18px ${alpha(avatarChrome.background, 0.56)}`,
       }}
     >
       {activeSrc ? (
@@ -269,8 +272,8 @@ export const TeacherAvatar: React.FC<TeacherAvatarProps> = ({
             backgroundColor: isBackendAvailable ? "var(--primary-color)" : "#ef4444",
             border: "2px solid #060b26",
             boxShadow: isBackendAvailable
-              ? "0 0 0 1px rgba(56, 224, 123, 0.28)"
-              : "0 0 0 1px rgba(239, 68, 68, 0.25)",
+              ? "0 0 0 1px rgba(56, 224, 123, 0.28), 0 0 10px rgba(56, 224, 123, 0.56)"
+              : "0 0 0 1px rgba(239, 68, 68, 0.25), 0 0 10px rgba(239, 68, 68, 0.56)",
           }}
         />
       )}

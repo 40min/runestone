@@ -1,3 +1,4 @@
+import { coastal, coastalBorder } from "../../theme/coastalStone";
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import {
   Dialog,
@@ -100,56 +101,56 @@ const PRIORITY_OPTIONS = [
   { value: "9", label: "P9 (lowest)" },
 ];
 
-const MEMORY_FONT_FAMILY = '"Space Grotesk", "Noto Sans", sans-serif';
-const MEMORY_PRIMARY_TEXT = "#f4f7ff";
-const MEMORY_SECONDARY_TEXT = "#9ca3af";
-const MEMORY_MUTED_TEXT = "#c7d2ea";
-const MEMORY_BORDER = "1px solid rgba(99, 114, 173, 0.35)";
+const MEMORY_FONT_FAMILY = coastal.fonts.ui;
+const MEMORY_PRIMARY_TEXT = coastal.colors.text;
+const MEMORY_SECONDARY_TEXT = coastal.colors.secondary;
+const MEMORY_MUTED_TEXT = coastal.colors.secondary;
+const MEMORY_BORDER = coastalBorder;
 
 const memoryPanelSx = {
   border: MEMORY_BORDER,
   borderRadius: "1rem",
-  backgroundColor: "rgba(13, 25, 63, 0.72)",
-  boxShadow: "inset 0 1px 0 rgba(255,255,255,0.04)",
+  backgroundColor: coastal.colors.surface,
+  boxShadow: "none",
 };
 
 const getPriorityChipStyles = (priority: number | null | undefined) => {
   if (priority == null) {
-    return { bgcolor: "rgba(55,65,81,0.4)", color: "#6b7280" };
+    return { bgcolor: coastal.colors.disabledSurface, color: coastal.colors.disabled };
   }
   if (priority <= 2) {
-    return { bgcolor: "rgba(239,68,68,0.2)", color: "#ef4444" };
+    return { bgcolor: coastal.colors.errorSurface, color: coastal.colors.error };
   }
   if (priority <= 5) {
-    return { bgcolor: "rgba(245,158,11,0.2)", color: "#f59e0b" };
+    return { bgcolor: coastal.colors.warningSurface, color: coastal.colors.warning };
   }
-  return { bgcolor: "rgba(107,114,128,0.2)", color: "#9ca3af" };
+  return { bgcolor: coastal.colors.navigation, color: coastal.colors.secondary };
 };
 
 const getStatusChipStyles = (status: string) => {
   switch (status) {
     case "struggling":
       return {
-        bgcolor: "rgba(239, 68, 68, 0.16)",
-        color: "#ff8a80",
-        border: "1px solid rgba(239, 68, 68, 0.18)",
+        bgcolor: coastal.colors.errorSurface,
+        color: coastal.colors.error,
+        border: coastalBorder,
       };
     case "improving":
       return {
-        bgcolor: "rgba(245, 158, 11, 0.14)",
-        color: "#fbbf24",
-        border: "1px solid rgba(245, 158, 11, 0.18)",
+        bgcolor: coastal.colors.warningSurface,
+        color: coastal.colors.warning,
+        border: coastalBorder,
       };
     case "mastered":
     case "active":
       return {
-        bgcolor: "rgba(56, 224, 123, 0.14)",
-        color: "#7df0aa",
-        border: "1px solid rgba(56, 224, 123, 0.18)",
+        bgcolor: coastal.colors.successSurface,
+        color: coastal.colors.success,
+        border: coastalBorder,
       };
     default:
       return {
-        bgcolor: "rgba(99, 114, 173, 0.16)",
+        bgcolor: coastal.colors.navigation,
         color: MEMORY_MUTED_TEXT,
         border: MEMORY_BORDER,
       };
@@ -168,16 +169,16 @@ const textFieldStyles = {
   "& .MuiOutlinedInput-root": {
     color: MEMORY_PRIMARY_TEXT,
     fontFamily: MEMORY_FONT_FAMILY,
-    backgroundColor: "rgba(6, 12, 43, 0.62)",
+    backgroundColor: coastal.colors.inputSurface,
     borderRadius: 1.5,
-    "& fieldset": { borderColor: "rgba(103, 121, 181, 0.5)" },
-    "&:hover fieldset": { borderColor: "rgba(137, 155, 211, 0.72)" },
-    "&.Mui-focused fieldset": { borderColor: "var(--primary-color)" },
+    "& fieldset": { borderColor: coastal.colors.controlBorder },
+    "&:hover fieldset": { borderColor: coastal.colors.secondary },
+    "&.Mui-focused fieldset": { borderColor: coastal.colors.focus },
   },
   "& .MuiInputLabel-root": {
-    color: "#9eaccd",
+    color: coastal.colors.secondary,
     fontFamily: MEMORY_FONT_FAMILY,
-    "&.Mui-focused": { color: "var(--primary-color)" },
+    "&.Mui-focused": { color: coastal.colors.focus },
   },
   "& .MuiSelect-icon": {
     color: MEMORY_MUTED_TEXT,
@@ -559,8 +560,7 @@ const AgentMemoryModal: React.FC<AgentMemoryModalProps> = ({
         maxWidth={false}
         sx={{
           "& .MuiBackdrop-root": {
-            bgcolor: "rgba(2, 6, 23, 0.78)",
-            backdropFilter: "blur(10px)",
+            bgcolor: coastal.colors.backdrop,
           },
         }}
         PaperProps={{
@@ -591,7 +591,7 @@ const AgentMemoryModal: React.FC<AgentMemoryModalProps> = ({
         >
           <Box sx={{ display: "flex", alignItems: "center", gap: { xs: 1.5, md: 2 } }}>
             <PsychologyIcon
-              sx={{ color: "#8fb7ff", fontSize: { xs: "2rem", md: "2.5rem" } }}
+              sx={{ color: coastal.colors.success, fontSize: { xs: "2rem", md: "2.5rem" } }}
             />
             <Box>
               <Typography
@@ -621,7 +621,7 @@ const AgentMemoryModal: React.FC<AgentMemoryModalProps> = ({
               color: MEMORY_MUTED_TEXT,
               mt: { xs: -0.5, md: -1 },
               mr: { xs: -0.5, md: -1 },
-              "&:hover": { bgcolor: "rgba(99, 114, 173, 0.16)", color: MEMORY_PRIMARY_TEXT },
+              "&:hover": { bgcolor: coastal.colors.navigation, color: MEMORY_PRIMARY_TEXT },
             }}
           >
             <CloseIcon />
@@ -634,7 +634,7 @@ const AgentMemoryModal: React.FC<AgentMemoryModalProps> = ({
           onTabChange={handleTabChange}
           containerSx={{
             px: { xs: 2.25, md: 4.5 },
-            borderColor: "rgba(99, 114, 173, 0.35)",
+            borderColor: coastal.colors.border,
           }}
           tabsSx={{
             display: "grid",
@@ -657,10 +657,10 @@ const AgentMemoryModal: React.FC<AgentMemoryModalProps> = ({
             },
           }}
           activeButtonSx={{
-            color: "var(--primary-color)",
+            color: coastal.colors.focus,
             fontWeight: 700,
             "&:hover": {
-              color: "var(--primary-color)",
+              color: coastal.colors.focus,
             },
           }}
         />
@@ -713,13 +713,13 @@ const AgentMemoryModal: React.FC<AgentMemoryModalProps> = ({
                   startIcon={<AddIcon />}
                   sx={{
                     border: MEMORY_BORDER,
-                    bgcolor: "rgba(6, 12, 43, 0.42)",
+                    bgcolor: coastal.colors.inputSurface,
                     color: MEMORY_MUTED_TEXT,
                     px: 2.5,
                     minHeight: 42,
                     flex: { xs: "1 1 0", sm: "0 0 auto" },
                     "&:hover": {
-                      bgcolor: "rgba(31, 58, 153, 0.32)",
+                      bgcolor: coastal.colors.selected,
                       color: MEMORY_PRIMARY_TEXT,
                     },
                   }}
@@ -756,10 +756,10 @@ const AgentMemoryModal: React.FC<AgentMemoryModalProps> = ({
                           }}
                           disabled={items.length === 0}
                           sx={{
-                            color: "#f87171",
-                            border: "1px solid rgba(239, 68, 68, 0.18)",
-                            bgcolor: "rgba(127, 29, 29, 0.16)",
-                            "&:hover": { bgcolor: "rgba(127, 29, 29, 0.28)" },
+                            color: coastal.colors.error,
+                            border: coastalBorder,
+                            bgcolor: coastal.colors.errorSurface,
+                            "&:hover": { bgcolor: coastal.colors.errorSurface },
                           }}
                         >
                           Confirm Clear
@@ -780,8 +780,8 @@ const AgentMemoryModal: React.FC<AgentMemoryModalProps> = ({
                         onClick={handleClearCategory}
                         disabled={items.length === 0}
                         sx={{
-                          color: "#ff8a80",
-                          "&:hover": { bgcolor: "rgba(239, 68, 68, 0.1)" },
+                          color: coastal.colors.error,
+                          "&:hover": { bgcolor: coastal.colors.errorSurface },
                         }}
                       >
                         Clear Category
@@ -799,7 +799,7 @@ const AgentMemoryModal: React.FC<AgentMemoryModalProps> = ({
                     label={statusSummaryLabel}
                     size="small"
                     sx={{
-                      bgcolor: "rgba(6, 12, 43, 0.62)",
+                      bgcolor: coastal.colors.inputSurface,
                       color: MEMORY_MUTED_TEXT,
                       border: MEMORY_BORDER,
                     }}
@@ -809,7 +809,7 @@ const AgentMemoryModal: React.FC<AgentMemoryModalProps> = ({
                   label={sortSummaryLabel}
                   size="small"
                   sx={{
-                    bgcolor: "rgba(6, 12, 43, 0.62)",
+                    bgcolor: coastal.colors.inputSurface,
                     color: MEMORY_MUTED_TEXT,
                     border: MEMORY_BORDER,
                   }}
@@ -914,11 +914,11 @@ const AgentMemoryModal: React.FC<AgentMemoryModalProps> = ({
                           }}
                           disabled={items.length === 0}
                           sx={{
-                            color: "#f87171",
-                            border: "1px solid rgba(239, 68, 68, 0.18)",
-                            bgcolor: "rgba(127, 29, 29, 0.16)",
+                            color: coastal.colors.error,
+                            border: coastalBorder,
+                            bgcolor: coastal.colors.errorSurface,
                             flex: "1 1 0",
-                            "&:hover": { bgcolor: "rgba(127, 29, 29, 0.28)" },
+                            "&:hover": { bgcolor: coastal.colors.errorSurface },
                           }}
                         >
                           Confirm Clear
@@ -940,9 +940,9 @@ const AgentMemoryModal: React.FC<AgentMemoryModalProps> = ({
                         onClick={handleClearCategory}
                         disabled={items.length === 0}
                         sx={{
-                          color: "#f87171",
+                          color: coastal.colors.error,
                           width: "100%",
-                          "&:hover": { bgcolor: "rgba(239, 68, 68, 0.1)" },
+                          "&:hover": { bgcolor: coastal.colors.errorSurface },
                         }}
                       >
                         Clear Category
@@ -970,8 +970,8 @@ const AgentMemoryModal: React.FC<AgentMemoryModalProps> = ({
               <Box
                 sx={{
                   p: 2,
-                  bgcolor: "rgba(239, 68, 68, 0.1)",
-                  border: "1px solid #ef4444",
+                  bgcolor: coastal.colors.errorSurface,
+                  border: coastalBorder,
                   borderRadius: 1,
                 }}
               >
@@ -983,12 +983,12 @@ const AgentMemoryModal: React.FC<AgentMemoryModalProps> = ({
               <Box
                 sx={{
                   p: 2,
-                  bgcolor: "rgba(56, 224, 123, 0.08)",
-                  border: "1px solid rgba(56, 224, 123, 0.24)",
+                  bgcolor: coastal.colors.successSurface,
+                  border: coastalBorder,
                   borderRadius: 1,
                 }}
               >
-                <Typography sx={{ color: "#d1fae5", fontSize: "0.9rem" }}>{syncNotice}</Typography>
+                <Typography sx={{ color: coastal.colors.success, fontSize: "0.9rem" }}>{syncNotice}</Typography>
               </Box>
             )}
 
@@ -1015,12 +1015,12 @@ const AgentMemoryModal: React.FC<AgentMemoryModalProps> = ({
                   key={item.id}
                   sx={{
                     ...memoryPanelSx,
-                    bgcolor: "rgba(8, 18, 49, 0.88)",
+                    bgcolor: coastal.colors.surface,
                     color: MEMORY_PRIMARY_TEXT,
                     transition: "border-color 160ms ease, background-color 160ms ease",
                     "&:hover": {
-                      borderColor: "rgba(127, 174, 255, 0.62)",
-                      bgcolor: "rgba(13, 25, 63, 0.86)",
+                      borderColor: coastal.colors.controlBorder,
+                      bgcolor: coastal.colors.hover,
                     },
                   }}
                 >
@@ -1046,7 +1046,7 @@ const AgentMemoryModal: React.FC<AgentMemoryModalProps> = ({
                           variant="subtitle1"
                           fontWeight="bold"
                           sx={{
-                            color: "#8fb7ff",
+                            color: coastal.colors.success,
                             fontSize: { xs: "1.1rem", md: "1.18rem" },
                             lineHeight: 1.35,
                             mb: 1.25,
@@ -1120,9 +1120,9 @@ const AgentMemoryModal: React.FC<AgentMemoryModalProps> = ({
                                 fontSize: "0.74rem",
                                 height: 30,
                                 minWidth: 78,
-                                bgcolor: "rgba(6, 12, 43, 0.9)",
+                                bgcolor: coastal.colors.inputSurface,
                                 ".MuiOutlinedInput-notchedOutline": {
-                                  borderColor: "rgba(103, 121, 181, 0.5)",
+                                  borderColor: coastal.colors.controlBorder,
                                 },
                                 ".MuiSvgIcon-root": { color: MEMORY_PRIMARY_TEXT },
                               }}
@@ -1179,7 +1179,7 @@ const AgentMemoryModal: React.FC<AgentMemoryModalProps> = ({
                     >
                       {item.content}
                     </Typography>
-                    <Divider sx={{ borderColor: "rgba(99, 114, 173, 0.28)" }} />
+                    <Divider sx={{ borderColor: coastal.colors.border }} />
                     <Box
                       sx={{
                         display: "flex",
@@ -1200,7 +1200,7 @@ const AgentMemoryModal: React.FC<AgentMemoryModalProps> = ({
                           size="small"
                           onClick={() => handleOpenForm(item)}
                           aria-label="Edit item"
-                          sx={{ color: "#9ca3af" }}
+                          sx={{ color: coastal.colors.secondary }}
                         >
                           <EditIcon fontSize="small" />
                         </IconButton>
@@ -1223,7 +1223,7 @@ const AgentMemoryModal: React.FC<AgentMemoryModalProps> = ({
                                 }
                               }}
                               aria-label="Confirm delete"
-                              sx={{ color: "#ef4444" }}
+                              sx={{ color: coastal.colors.error }}
                             >
                               <CheckIcon fontSize="small" />
                             </IconButton>
@@ -1231,7 +1231,7 @@ const AgentMemoryModal: React.FC<AgentMemoryModalProps> = ({
                               size="small"
                               onClick={() => setConfirmDeleteId(null)}
                               aria-label="Cancel delete"
-                              sx={{ color: "#9ca3af" }}
+                              sx={{ color: coastal.colors.secondary }}
                             >
                               <CloseIcon fontSize="small" />
                             </IconButton>
@@ -1241,7 +1241,7 @@ const AgentMemoryModal: React.FC<AgentMemoryModalProps> = ({
                             size="small"
                             onClick={() => handleDelete(item.id)}
                             aria-label="Delete item"
-                            sx={{ color: "#ef4444" }}
+                            sx={{ color: coastal.colors.error }}
                           >
                             <DeleteIcon fontSize="small" />
                           </IconButton>
@@ -1264,7 +1264,7 @@ const AgentMemoryModal: React.FC<AgentMemoryModalProps> = ({
               }}
             >
               <LightbulbOutlinedIcon
-                sx={{ color: "#38e07b", fontSize: "1.05rem", flexShrink: 0 }}
+                sx={{ color: coastal.colors.success, fontSize: "1.05rem", flexShrink: 0 }}
               />
               <Typography
                 variant="body2"
