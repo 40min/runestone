@@ -129,7 +129,7 @@ function App() {
     <div
       className={`${currentView === "chat" ? "h-dvh overflow-hidden" : "min-h-screen"} bg-[#060b26]`}
       style={
-        currentView === "vocabulary" || currentView === "analyzer" || currentView === "recall" || currentView === "grammar" || currentView === "chat"
+        currentView === "vocabulary" || currentView === "analyzer" || currentView === "recall" || currentView === "grammar" || currentView === "chat" || currentView === "profile"
           ? { backgroundColor: coastal.colors.background }
           : undefined
       }

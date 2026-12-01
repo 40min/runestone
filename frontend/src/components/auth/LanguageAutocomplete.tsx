@@ -1,7 +1,8 @@
 import React from "react";
-import { Autocomplete, TextField, Box } from "@mui/material";
+import { Autocomplete, TextField, Box, useTheme } from "@mui/material";
 import type { SxProps, Theme } from "@mui/material";
 import { LANGUAGES } from "../../constants";
+import { coastal, coastalBorder, coastalFieldStyles } from "../../theme/coastalStone";
 
 interface LanguageAutocompleteProps {
   label: string;
@@ -20,6 +21,7 @@ const LanguageAutocomplete: React.FC<LanguageAutocompleteProps> = ({
   helperText,
   sx = {},
 }) => {
+  const isCoastal = useTheme().coastalStone;
   const defaultSx = {
     "& .MuiOutlinedInput-root": {
       color: "white",
@@ -51,22 +53,23 @@ const LanguageAutocomplete: React.FC<LanguageAutocompleteProps> = ({
           error={error}
           helperText={helperText}
           fullWidth
-          sx={[defaultSx, ...(Array.isArray(sx) ? sx : [sx])]}
+          sx={[isCoastal ? coastalFieldStyles : defaultSx, ...(Array.isArray(sx) ? sx : [sx])]}
         />
       )}
       PaperComponent={({ children }) => (
         <Box
           sx={{
-            backgroundColor: "#0d1534",
-            border: "1px solid rgba(99, 114, 173, 0.35)",
-            color: "white",
-            fontFamily: "inherit",
+            backgroundColor: isCoastal ? coastal.colors.surface : "#0d1534",
+            border: isCoastal ? coastalBorder : "1px solid rgba(99, 114, 173, 0.35)",
+            color: isCoastal ? coastal.colors.text : "white",
+            fontFamily: isCoastal ? coastal.fonts.ui : "inherit",
             "& .MuiAutocomplete-option": {
               "&:hover": {
-                backgroundColor: "rgba(148, 163, 184, 0.08)",
+                backgroundColor: isCoastal ? coastal.colors.hover : "rgba(148, 163, 184, 0.08)",
               },
+              ...(isCoastal ? { "&.Mui-focused": { backgroundColor: coastal.colors.hover } } : {}),
               '&[aria-selected="true"]': {
-                backgroundColor: "rgba(56, 224, 123, 0.12)",
+                backgroundColor: isCoastal ? coastal.colors.selected : "rgba(56, 224, 123, 0.12)",
               },
             },
           }}

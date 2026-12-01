@@ -23,9 +23,9 @@ interface HeaderProps {
 }
 
 const Header: React.FC<HeaderProps> = ({ currentView, onViewChange }) => {
-  const activeNavBackground = currentView === "chat" ? coastal.colors.selected : coastal.colors.navigationSelected;
-  const activeNavHoverBackground = currentView === "chat" ? coastal.colors.secondaryActionHover : coastal.colors.primaryHover;
-  const activeNavPressedBackground = currentView === "chat" ? coastal.colors.secondaryActionPressed : coastal.colors.primaryPressed;
+  const activeNavBackground = (currentView === "chat" || currentView === "profile") ? coastal.colors.selected : coastal.colors.navigationSelected;
+  const activeNavHoverBackground = (currentView === "chat" || currentView === "profile") ? coastal.colors.secondaryActionHover : coastal.colors.primaryHover;
+  const activeNavPressedBackground = (currentView === "chat" || currentView === "profile") ? coastal.colors.secondaryActionPressed : coastal.colors.primaryPressed;
   const { logout } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
 
