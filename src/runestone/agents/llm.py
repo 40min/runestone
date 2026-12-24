@@ -72,8 +72,10 @@ def build_chat_model(settings: Settings, agent_name: AgentName) -> BaseChatModel
 
     if agent_settings.provider == "gemini":
         gemini_kwargs = {}
-        # Gemini 3+ supports reasoning levels directly via thinking_level.
-        if agent_settings.reasoning_level != ReasoningLevel.NONE and agent_settings.model.startswith("gemini-3"):
+        # Gemini 3+ and the helium alias support explicit thinking levels.
+        if agent_settings.reasoning_level != ReasoningLevel.NONE and (
+            agent_settings.model.startswith("gemini-3") or agent_settings.model == "gemini-helium"
+        ):
             gemini_kwargs["thinking_level"] = agent_settings.reasoning_level.value
         model = ChatGoogleGenerativeAI(
             model=agent_settings.model,
