@@ -158,6 +158,33 @@ def test_build_chat_model_gemini_3_adds_thinking_level_when_reasoning_configured
         assert call_kwargs["thinking_level"] == "minimal"
 
 
+@pytest.mark.parametrize(
+    ("model_name", "reasoning_level", "expected_level"),
+    [
+        ("gemini-helium", ReasoningLevel.MINIMAL, "MINIMAL"),
+        ("gemini-helium", ReasoningLevel.NONE, None),
+        ("gemini-3-flash-preview", ReasoningLevel.MINIMAL, "MINIMAL"),
+        ("gemini-3-flash-preview", ReasoningLevel.NONE, None),
+        ("gemini-2.5-flash", ReasoningLevel.MINIMAL, None),
+        ("gemini-helium-preview", ReasoningLevel.MINIMAL, None),
+    ],
+)
+def test_teacher_gemini_request_thinking_level(mock_settings, model_name, reasoning_level, expected_level):
+    """Teacher forwards thinking levels only for supported model names."""
+    mock_settings.get_agent_llm_settings.return_value = _make_settings(
+        provider="gemini", model=model_name, reasoning_level=reasoning_level
+    )
+    model = build_chat_model(mock_settings, "teacher")
+    request = model._prepare_request([HumanMessage(content="Explain this sentence")])
+    config = request["config"].model_dump(exclude_none=True)
+    thinking_config = config.get("thinking_config", {})
+    if expected_level is None:
+        assert "thinking_level" not in thinking_config
+    else:
+        assert thinking_config["thinking_level"] == expected_level
+    mock_settings.get_agent_llm_settings.assert_called_once_with("teacher")
+
+
 def test_build_chat_model_adds_openrouter_reasoning_when_configured(mock_settings):
     """Test reasoning is derived from config instead of hardcoded model logic."""
     mock_settings.get_agent_llm_settings.return_value = _make_settings(
